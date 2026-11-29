@@ -4,7 +4,7 @@
   <p><strong>Track Spot, Perps, Earn, Vaults, Staking, and Rewards — and execute direct on-chain actions in one fast, non-custodial Hyperliquid terminal.</strong></p>
 
   <p>
-    <a href="https://app.hypurrfolio.xyz"><strong>Launch Terminal ↗</strong></a>
+    <a href="https://hypurrfolio.xyz"><strong>Launch Terminal ↗</strong></a>
     &nbsp;·&nbsp;
     <a href="https://hypurrfolio.xyz/#features">Features</a>
     &nbsp;·&nbsp;
@@ -77,5 +77,5 @@ Yes. Hypurrfolio never holds user funds and never routes transactions through a 
 ---
 
 <div align="center">
-  <a href="https://app.hypurrfolio.xyz"><strong>Open Hypurrfolio Terminal ↗</strong></a>
+  <a href="https://hypurrfolio.xyz"><strong>Open Hypurrfolio Terminal ↗</strong></a>
 </div>
