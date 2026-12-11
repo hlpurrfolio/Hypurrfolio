@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Cat geometric wireframe -->
+  <path d="M28 22 L46 36 L82 36 L100 22 L102 62 L92 78 L64 102 L36 78 L26 62 Z"
+        stroke="#50d2c1" stroke-width="3.6" stroke-linejoin="miter" stroke-miterlimit="6"/>
+  <!-- Diagonal upward trend slash -->
+  <line x1="15" y1="87" x2="113" y2="25" stroke="#50d2c1" stroke-width="3.4" stroke-linecap="square"/>
+  <!-- Left whiskers -->
+  <line x1="13" y1="61" x2="27" y2="65" stroke="#50d2c1" stroke-width="3.0" stroke-linecap="square"/>
+  <line x1="13" y1="72" x2="27" y2="71" stroke="#50d2c1" stroke-width="3.0" stroke-linecap="square"/>
+  <!-- Right whiskers -->
+  <line x1="101" y1="65" x2="115" y2="61" stroke="#50d2c1" stroke-width="3.0" stroke-linecap="square"/>
+  <line x1="101" y1="71" x2="115" y2="72" stroke="#50d2c1" stroke-width="3.0" stroke-linecap="square"/>
+  <!-- Telemetry crosshair (+) -->
+  <line x1="39" y1="74" x2="49" y2="74" stroke="#84b8b1" stroke-width="2.4"/>
+  <line x1="44" y1="69" x2="44" y2="79" stroke="#84b8b1" stroke-width="2.4"/>
+  <!-- Candlesticks -->
+  <line x1="57" y1="45" x2="57" y2="85" stroke="#50d2c1" stroke-width="2.4"/>
+  <rect x="53.5" y="54" width="7" height="22" fill="#50d2c1"/>
+  <line x1="73" y1="50" x2="73" y2="76" stroke="#50d2c1" stroke-width="2.4"/>
+  <rect x="69.5" y="57" width="7" height="13" fill="#50d2c1"/>
+  <line x1="84" y1="54" x2="84" y2="70" stroke="#50d2c1" stroke-width="2.2"/>
+  <rect x="81.5" y="58" width="5" height="8" fill="#50d2c1"/>
+  <!-- Micro price pulse -->
+  <polyline points="49,66 57,61 65,65 73,59 84,62" stroke="#7ecbc0" stroke-width="2.0" fill="none"/>
+</svg>

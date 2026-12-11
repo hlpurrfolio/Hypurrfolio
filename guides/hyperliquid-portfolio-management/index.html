@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080f12" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <title>Managing All 6 Hyperliquid Asset Layers in One Dashboard — Hypurrfolio</title>
+    <meta
+      name="description"
+      content="Master multi-wallet Hyperliquid portfolio management across HyperCore and HyperEVM. Track PnL, positions, vaults, and HYPE staking without a backend."
+    />
+    <link rel="canonical" href="https://hypurrfolio.xyz/guides/hyperliquid-portfolio-management/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Hypurrfolio" />
+    <meta property="og:title" content="Managing All 6 Hyperliquid Asset Layers in One Dashboard" />
+    <meta
+      property="og:description"
+      content="Track Spot, Perps, Earn, Vaults, Staking, and Rewards side by side and execute 13 direct on-chain actions on Hyperliquid."
+    />
+    <meta property="og:url" content="https://hypurrfolio.xyz/guides/hyperliquid-portfolio-management/" />
+    <meta property="og:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Managing All 6 Hyperliquid Asset Layers in One Dashboard" />
+    <meta
+      name="twitter:description"
+      content="Complete guide to managing Spot, Perps, Earn, HLP Vaults, HYPE Staking, and Rewards in Hypurrfolio."
+    />
+    <meta name="twitter:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Managing All 6 Hyperliquid Asset Layers in One Dashboard",
+            "description": "A complete guide to tracking and acting across Spot, Perps, Earn, HLP Vaults, HYPE Staking, and Referral Rewards on Hyperliquid with 13 wallet-signed actions.",
+            "datePublished": "2026-12-07",
+            "dateModified": "2026-12-07",
+            "author": { "@type": "Organization", "name": "Hypurrfolio" },
+            "publisher": { "@type": "Organization", "name": "Hypurrfolio", "url": "https://hypurrfolio.xyz/" },
+            "mainEntityOfPage": "https://hypurrfolio.xyz/guides/hyperliquid-portfolio-management/"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Hypurrfolio", "item": "https://hypurrfolio.xyz/" },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Hyperliquid Portfolio Management",
+                "item": "https://hypurrfolio.xyz/guides/hyperliquid-portfolio-management/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner rail">
+        <a class="brand" href="../../" aria-label="Hypurrfolio home">
+          <img class="hypurr-logo nav-logo" src="../../assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
+          <span>Hypurr<span class="brand-accent">folio</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="../../#coverage">Coverage</a>
+          <a href="../../#architecture">Architecture</a>
+          <a href="../../#guides" class="active">Guides</a>
+          <a href="../../#faq">FAQ</a>
+        </nav>
+        <div class="topbar-right">
+          <a class="quiet-link" href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn btn-primary" href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="rail article-shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Home</a>
+        <span>/</span>
+        <span>Hyperliquid Portfolio Management</span>
+      </nav>
+
+      <h1>Managing All 6 Hyperliquid Asset Layers in One Dashboard</h1>
+      <p class="article-lead">
+        Active Hyperliquid accounts rarely live in a single perpetuals tab. Hypurrfolio consolidates Spot, Perps, Earn,
+        Vaults, Staking, and Rewards — and puts 13 direct on-chain actions beside every balance.
+      </p>
+
+      <article class="article-body">
+        <h2>The Six Hyperliquid Account Layers</h2>
+        <ul>
+          <li><strong>Spot (4 actions):</strong> View token balances, open orders, fills, and deposit/withdrawal history. Execute market sells, cancel orders, Spot ↔ Perps USDC transfers, and USDC withdrawals.</li>
+          <li><strong>Perps (2 actions):</strong> Monitor open positions, entry/mark price, margin, unrealized PnL, and trigger orders. Market close positions or cancel resting orders directly.</li>
+          <li><strong>Earn (3 actions):</strong> Track supply and borrow positions, cost basis, locked collateral, and debt. Deposit, withdraw, or repay directly from your wallet.</li>
+          <li><strong>Vaults (1 action):</strong> View active equity in Hyperliquid Provider (HLP) and community vaults along with unlock status, and redeem unlocked equity inline.</li>
+          <li><strong>Staking (2 actions):</strong> Inspect validator delegations, withdrawable HYPE, and the 7-day unbonding cooldown queue. Undelegate HYPE or withdraw unlocked stake back to Spot.</li>
+          <li><strong>Rewards (1 action):</strong> Check claimable referral rebates and cumulative referred volume, then claim rebates directly to your account.</li>
+        </ul>
+
+        <h2>Read + Execute vs. Read-Only Trackers</h2>
+        <p>
+          Standard portfolio trackers stop at read-only tables that often lag behind on-chain state. Hypurrfolio is
+          built for active portfolio operations: inspect where your capital sits, sign an action locally in your wallet,
+          and see affected balances refresh in ~0.4 seconds without reloading the page.
+        </p>
+      </article>
+
+      <div class="article-cta">
+        <div>
+          <h3>Manage your full Hyperliquid account in one view</h3>
+          <p>6 asset classes · 13 wallet-signed actions · ~0.4s incremental sync.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer"
+          >Launch App ↗</a
+        >
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="rail footer-inner">
+        <span class="footer-brand">
+          <img class="hypurr-logo footer-logo" src="../../assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
+          <span>Hypurr<span class="brand-accent">folio</span></span>
+        </span>
+        <span class="footer-note">Independent open-source project for Hyperliquid. Not affiliated with Hyperliquid Labs.</span>
+        <div class="footer-links">
+          <a href="../../">Home</a>
+          <a href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">App ↗</a>
+          <a href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

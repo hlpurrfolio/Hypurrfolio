@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080f12" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <title>Non-Custodial Security &amp; Open-Source Verification — Hypurrfolio</title>
+    <meta
+      name="description"
+      content="Understand non-custodial security on Hyperliquid: verify L1 state, avoid phishing frontends, and manage wallets safely using zero-backend tools."
+    />
+    <link rel="canonical" href="https://hypurrfolio.xyz/guides/non-custodial-security/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Hypurrfolio" />
+    <meta property="og:title" content="Non-Custodial Security &amp; Open-Source Verification" />
+    <meta
+      property="og:description"
+      content="How Hypurrfolio keeps keys in your wallet, talks directly to Hyperliquid APIs, and uses zero-backend browser security."
+    />
+    <meta property="og:url" content="https://hypurrfolio.xyz/guides/non-custodial-security/" />
+    <meta property="og:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Non-Custodial Security &amp; Open-Source Verification" />
+    <meta
+      name="twitter:description"
+      content="Zero backend custody, direct wallet signing, and full GitHub auditability."
+    />
+    <meta name="twitter:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Non-Custodial Security & Open-Source Verification",
+            "description": "Learn how Hypurrfolio executes wallet-signed Hyperliquid API actions with zero backend custody, how to verify official domains, and how to audit or self-host the source code.",
+            "datePublished": "2026-12-07",
+            "dateModified": "2026-12-07",
+            "author": { "@type": "Organization", "name": "Hypurrfolio" },
+            "publisher": { "@type": "Organization", "name": "Hypurrfolio", "url": "https://hypurrfolio.xyz/" },
+            "mainEntityOfPage": "https://hypurrfolio.xyz/guides/non-custodial-security/"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Hypurrfolio", "item": "https://hypurrfolio.xyz/" },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Non-Custodial Security",
+                "item": "https://hypurrfolio.xyz/guides/non-custodial-security/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner rail">
+        <a class="brand" href="../../" aria-label="Hypurrfolio home">
+          <img class="hypurr-logo nav-logo" src="../../assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
+          <span>Hypurr<span class="brand-accent">folio</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="../../#coverage">Coverage</a>
+          <a href="../../#architecture">Architecture</a>
+          <a href="../../#guides" class="active">Guides</a>
+          <a href="../../#faq">FAQ</a>
+        </nav>
+        <div class="topbar-right">
+          <a class="quiet-link" href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn btn-primary" href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="rail article-shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Home</a>
+        <span>/</span>
+        <span>Non-Custodial Security</span>
+      </nav>
+
+      <h1>Non-Custodial Security &amp; Open-Source Verification</h1>
+      <p class="article-lead">
+        Connecting a wallet to any third-party Web3 interface requires clear, verifiable guarantees. Hypurrfolio is
+        architected as a transparent client with zero backend custody.
+      </p>
+
+      <article class="article-body">
+        <h2>How Signing Works</h2>
+        <p>
+          Hypurrfolio runs directly in your browser. When you initiate an action — such as closing a perpetual position,
+          cancelling an order, redeeming HLP equity, or claiming referral rebates — the payload is constructed locally
+          and presented to your connected wallet for explicit signature approval before being sent directly to
+          Hyperliquid’s API endpoints.
+        </p>
+
+        <h2>Zero Backend Custody</h2>
+        <ul>
+          <li><strong>Client-side wallet signing:</strong> All actions use standard browser wallet signatures directly against Hyperliquid APIs.</li>
+          <li><strong>No custodial relayers:</strong> Funds remain strictly on Hyperliquid under your wallet’s control.</li>
+          <li><strong>Public verification material:</strong> Website, guides, security docs, and read-only tools are available at <a class="inline-link" href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">github.com/hlpurrfolio/Hypurrfolio</a>.</li>
+        </ul>
+
+        <h2>Verify Official Domains</h2>
+        <ul>
+          <li><strong>Product Website:</strong> https://hypurrfolio.xyz</li>
+          <li><strong>Web Application (DApp):</strong> https://app.hypurrfolio.xyz</li>
+          <li><strong>GitHub Repository:</strong> https://github.com/hlpurrfolio/Hypurrfolio</li>
+        </ul>
+      </article>
+
+      <div class="article-cta">
+        <div>
+          <h3>Inspect the source or launch the app</h3>
+          <p>Verify every line on GitHub or self-host your own instance.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer"
+          >View on GitHub ↗</a
+        >
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="rail footer-inner">
+        <span class="footer-brand">
+          <img class="hypurr-logo footer-logo" src="../../assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
+          <span>Hypurr<span class="brand-accent">folio</span></span>
+        </span>
+        <span class="footer-note">Independent open-source project for Hyperliquid. Not affiliated with Hyperliquid Labs.</span>
+        <div class="footer-links">
+          <a href="../../">Home</a>
+          <a href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">App ↗</a>
+          <a href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080f12" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <title>How Hyperliquid Unified Margin Accounting Works — Hypurrfolio</title>
+    <meta
+      name="description"
+      content="Learn how Hyperliquid Unified Margin works across Perps and Spot. Track collateral, margin health, and L1 account risk directly from your browser."
+    />
+    <link rel="canonical" href="https://hypurrfolio.xyz/guides/unified-margin-accounting/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Hypurrfolio" />
+    <meta property="og:title" content="How Hyperliquid Unified Margin Accounting Works" />
+    <meta
+      property="og:description"
+      content="Why shared Spot and Perps USDC collateral is frequently double-counted on Hyperliquid Unified Margin accounts, and how Hypurrfolio calculates true net equity."
+    />
+    <meta property="og:url" content="https://hypurrfolio.xyz/guides/unified-margin-accounting/" />
+    <meta property="og:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How Hyperliquid Unified Margin Accounting Works" />
+    <meta
+      name="twitter:description"
+      content="How Hypurrfolio reconciles shared Spot and Perps USDC collateral without double-counting."
+    />
+    <meta name="twitter:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How Hyperliquid Unified Margin Accounting Works",
+            "description": "Why third-party Hyperliquid portfolio trackers often double-count Spot and Perps USDC on Unified Margin accounts, and how Hypurrfolio reconciles true net equity.",
+            "datePublished": "2026-12-07",
+            "dateModified": "2026-12-07",
+            "author": { "@type": "Organization", "name": "Hypurrfolio" },
+            "publisher": { "@type": "Organization", "name": "Hypurrfolio", "url": "https://hypurrfolio.xyz/" },
+            "mainEntityOfPage": "https://hypurrfolio.xyz/guides/unified-margin-accounting/"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Hypurrfolio", "item": "https://hypurrfolio.xyz/" },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Unified Margin Accounting",
+                "item": "https://hypurrfolio.xyz/guides/unified-margin-accounting/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner rail">
+        <a class="brand" href="../../" aria-label="Hypurrfolio home">
+          <img class="hypurr-logo nav-logo" src="../../assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
+          <span>Hypurr<span class="brand-accent">folio</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="../../#coverage">Coverage</a>
+          <a href="../../#architecture">Architecture</a>
+          <a href="../../#guides" class="active">Guides</a>
+          <a href="../../#faq">FAQ</a>
+        </nav>
+        <div class="topbar-right">
+          <a class="quiet-link" href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn btn-primary" href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="rail article-shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Home</a>
+        <span>/</span>
+        <span>Unified Margin Accounting</span>
+      </nav>
+
+      <h1>How Hyperliquid Unified Margin Accounting Works</h1>
+      <p class="article-lead">
+        On Hyperliquid Unified Margin accounts, Spot and Perps share the same USDC collateral pool. Naive portfolio
+        trackers sum both endpoints and inflate your reported net worth. Here is how accurate reconciliation works.
+      </p>
+
+      <article class="article-body">
+        <h2>Standard vs. Unified Margin on Hyperliquid</h2>
+        <p>
+          In a <strong>Standard</strong> Hyperliquid account, Spot USDC and Perps margin live in separate buckets. You
+          explicitly transfer USDC between Spot and Perps, so summing Spot USDC plus Perps account value yields your
+          true USDC equity.
+        </p>
+        <p>
+          In a <strong>Unified Margin</strong> account, Spot USDC serves directly as collateral for open perpetual
+          positions. Because both the Spot clearinghouse state and the Perps clearinghouse state reference that shared
+          USDC pool, naively adding both totals counts the same dollars twice.
+        </p>
+
+        <h2>Why Withdrawable Balance Differs From Total Equity</h2>
+        <p>Even when total portfolio equity is reconciled, withdrawable USDC is typically lower because of:</p>
+        <ul>
+          <li><strong>Active Perps margin:</strong> Collateral reserved to maintain open perpetual positions.</li>
+          <li><strong>Resting Spot &amp; Perps orders:</strong> USDC committed to open limit buy orders.</li>
+          <li><strong>Vault lockups &amp; HYPE unbonding:</strong> Capital in HLP vaults or the 7-day staking cooldown queue.</li>
+        </ul>
+
+        <h2>How Hypurrfolio Reconciles Your Account</h2>
+        <p>
+          Hypurrfolio detects account mode natively from Hyperliquid’s API state. Under Unified Margin, shared USDC is
+          counted once, Perps unrealized PnL is layered on top cleanly, and withdrawable USDC is displayed separately
+          from locked margin. After any close, transfer, or claim, affected balances sync incrementally in ~0.4 seconds.
+        </p>
+      </article>
+
+      <div class="article-cta">
+        <div>
+          <h3>Inspect your true Hyperliquid net equity</h3>
+          <p>Non-custodial, open-source, and Unified Margin native.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer"
+          >Launch App ↗</a
+        >
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="rail footer-inner">
+        <span class="footer-brand">
+          <img class="hypurr-logo footer-logo" src="../../assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
+          <span>Hypurr<span class="brand-accent">folio</span></span>
+        </span>
+        <span class="footer-note">Independent open-source project for Hyperliquid. Not affiliated with Hyperliquid Labs.</span>
+        <div class="footer-links">
+          <a href="../../">Home</a>
+          <a href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">App ↗</a>
+          <a href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

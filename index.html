@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080f12" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <title>Hypurrfolio — Hyperliquid Portfolio Dashboard</title>
+    <meta
+      name="description"
+      content="Zero-backend, non-custodial Hyperliquid portfolio terminal. Track multi-wallet HyperCore &amp; HyperEVM balances and execute direct L1 actions locally."
+    />
+    <link rel="canonical" href="https://hypurrfolio.xyz/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hypurrfolio" />
+    <meta property="og:title" content="Hypurrfolio — Hyperliquid Portfolio Dashboard" />
+    <meta
+      property="og:description"
+      content="Open-source, non-custodial portfolio dashboard for Hyperliquid covering Spot, Perps, Earn, Vaults, Staking, and Rewards with 13 direct on-chain actions."
+    />
+    <meta property="og:url" content="https://hypurrfolio.xyz/" />
+    <meta property="og:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hypurrfolio — Hyperliquid Portfolio Dashboard" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hypurrfolio — Hyperliquid Portfolio Dashboard" />
+    <meta
+      name="twitter:description"
+      content="View Spot, Perps, Earn, Vaults, Staking, and Rewards side by side and execute 13 direct on-chain actions on Hyperliquid."
+    />
+    <meta name="twitter:image" content="https://hypurrfolio.xyz/og-preview.png" />
+
+    <!-- Icons -->
+    <link rel="icon" href="./assets/icons/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="./assets/icons/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="./assets/icons/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+
+    <!-- Structured Data (SEO & GEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://hypurrfolio.xyz/#website",
+            "url": "https://hypurrfolio.xyz/",
+            "name": "Hypurrfolio",
+            "description": "Open-source, non-custodial portfolio dashboard for Hyperliquid."
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://hypurrfolio.xyz/#organization",
+            "name": "Hypurrfolio",
+            "url": "https://hypurrfolio.xyz/",
+            "logo": "https://hypurrfolio.xyz/assets/icons/hypurrfolio-icon-dark-512x512.png",
+            "sameAs": ["https://github.com/hlpurrfolio/Hypurrfolio"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://hypurrfolio.xyz/#app",
+            "name": "Hypurrfolio",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Web",
+            "url": "https://app.hypurrfolio.xyz",
+            "downloadUrl": "https://github.com/hlpurrfolio/Hypurrfolio",
+            "description": "Hypurrfolio is an open-source, non-custodial portfolio dashboard for Hyperliquid that unifies Spot, Perps, Earn, Vaults, Staking, and Rewards with 13 direct on-chain actions and accurate Unified Margin accounting.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Unified portfolio view across Spot, Perps, Earn, Vaults, Staking, and Rewards",
+              "13 direct on-chain actions signed locally by your connected wallet",
+              "Standard and Unified Margin collateral reconciliation without double-counting",
+              "Incremental balance and position state sync (~0.4s after action)",
+              "Open-source, non-custodial architecture with zero backend custody"
+            ],
+            "publisher": {
+              "@id": "https://hypurrfolio.xyz/#organization"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://hypurrfolio.xyz/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Hypurrfolio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hypurrfolio is an open-source, non-custodial portfolio dashboard built for Hyperliquid. It unifies Spot, Perps, Earn, Vaults, Staking, and Rewards into one screen and lets you execute 13 direct on-chain actions from your connected wallet."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Hypurrfolio safe and non-custodial?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Hypurrfolio has no backend custody of keys or funds. Every transaction is signed locally in your wallet and sent directly to Hyperliquid APIs, and the core client is currently closed source; verify its browser requests with SECURITY.md."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Hypurrfolio handle Hyperliquid Unified Margin?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hypurrfolio natively supports both Standard and Unified Margin accounts. Shared Spot and Perps USDC collateral is reconciled automatically so total portfolio value is never double-counted."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is Hypurrfolio different from read-only Hyperliquid trackers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Read-only trackers only display balances. Hypurrfolio pairs full six-module portfolio visibility with 13 direct on-chain actions across Spot, Perps, Earn, Vaults, Staking, and Rewards — with ~0.4s incremental sync."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I audit or self-host Hypurrfolio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The public repository contains the website, guides, security material, and read-only L1 tools. The core client is currently closed source."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar-inner rail">
+        <a class="brand" href="#top" aria-label="Hypurrfolio home">
+          <img class="hypurr-logo nav-logo" src="./assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
+          <span>Hypurr<span class="brand-accent">folio</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#coverage" data-nav="coverage">Coverage</a>
+          <a href="#architecture" data-nav="architecture">Architecture</a>
+          <a href="#guides" data-nav="guides">Guides</a>
+          <a href="#faq" data-nav="faq">FAQ</a>
+        </nav>
+
+        <div class="topbar-right">
+          <a
+            class="quiet-link"
+            href="https://github.com/hlpurrfolio/Hypurrfolio"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub ↗</a
+          >
+          <a
+            class="btn btn-primary"
+            href="https://app.hypurrfolio.xyz"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Launch App ↗</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="page-frame">
+      <!-- 1. Hero -->
+      <section class="band band-hero" aria-labelledby="hero-title">
+        <div class="rail hero-grid">
+          <div class="hero-copy">
+            <div class="protocol-tag">HYPERLIQUID ECOSYSTEM · NON-CUSTODIAL · OPEN SOURCE</div>
+            <h1 id="hero-title">The portfolio dashboard built for Hyperliquid.</h1>
+            <p class="hero-lead">
+              View Spot, Perps, Earn, Vaults, Staking, and Rewards side by side. Close positions, transfer USDC, redeem
+              HLP, unstake HYPE, and claim rebates directly from your wallet.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://app.hypurrfolio.xyz"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Launch App ↗</a
+              >
+              <a
+                class="btn btn-outline btn-lg"
+                href="https://github.com/hlpurrfolio/Hypurrfolio"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View Source ↗</a
+              >
+            </div>
+            <div class="hero-footnote">
+              <span>app.hypurrfolio.xyz</span>
+              <span class="dot" aria-hidden="true">/</span>
+              <span>Direct Hyperliquid API</span>
+              <span class="dot" aria-hidden="true">/</span>
+              <span>Zero custody</span>
+            </div>
+          </div>
+
+          <aside class="schematic" aria-label="Hypurrfolio account architecture">
+            <div class="schematic-head">
+              <span>ACCOUNT LAYERS</span>
+              <span>06 MODULES · 13 ACTIONS</span>
+            </div>
+            <div class="schematic-list">
+              <a class="schematic-row" href="#coverage" data-jump="Spot">
+                <span class="s-idx">01</span>
+                <span class="s-name">Spot</span>
+                <span class="s-detail">
+                  <strong>Sell · Cancel · Transfer · Withdraw</strong>
+                  <small>Balances, open orders, fills, deposits</small>
+                </span>
+                <span class="s-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="schematic-row" href="#coverage" data-jump="Perps">
+                <span class="s-idx">02</span>
+                <span class="s-name">Perps</span>
+                <span class="s-detail">
+                  <strong>Market Close · Cancel Orders</strong>
+                  <small>Positions, margin, entry/mark, uPnL</small>
+                </span>
+                <span class="s-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="schematic-row" href="#coverage" data-jump="Earn">
+                <span class="s-idx">03</span>
+                <span class="s-name">Earn</span>
+                <span class="s-detail">
+                  <strong>Deposit · Withdraw · Repay</strong>
+                  <small>Supply, borrow, collateral, debt</small>
+                </span>
+                <span class="s-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="schematic-row" href="#coverage" data-jump="Vaults">
+                <span class="s-idx">04</span>
+                <span class="s-name">Vaults</span>
+                <span class="s-detail">
+                  <strong>Redeem Vault Equity</strong>
+                  <small>HLP &amp; vault equity, lockup status</small>
+                </span>
+                <span class="s-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="schematic-row" href="#coverage" data-jump="Staking">
+                <span class="s-idx">05</span>
+                <span class="s-name">Staking</span>
+                <span class="s-detail">
+                  <strong>Undelegate · Withdraw Stake</strong>
+                  <small>Validator delegations, 7d unbonding queue</small>
+                </span>
+                <span class="s-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="schematic-row" href="#coverage" data-jump="Rewards">
+                <span class="s-idx">06</span>
+                <span class="s-name">Rewards</span>
+                <span class="s-detail">
+                  <strong>Claim Referral Rebates</strong>
+                  <small>Claimable USDC, cumulative volume</small>
+                </span>
+                <span class="s-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="schematic-foot">
+              <span>Wallet Sign → Hyperliquid API</span>
+              <span>~0.4s Delta Sync</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. Key Metrics Strip -->
+      <section class="band band-metrics" aria-label="Key protocol metrics">
+        <div class="rail metrics-grid">
+          <div class="metric-cell">
+            <span class="metric-val">06</span>
+            <span class="metric-title">Asset Classes</span>
+            <span class="metric-sub">Spot, Perps, Earn, Vaults, Staking, Rewards</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-val">13</span>
+            <span class="metric-title">Direct Actions</span>
+            <span class="metric-sub">Wallet-signed directly against Hyperliquid</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-val">~0.4s</span>
+            <span class="metric-title">Incremental Sync</span>
+            <span class="metric-sub">Post-action state update without full reload</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-val">0%</span>
+            <span class="metric-title">Backend Custody</span>
+            <span class="metric-sub">Open-source client, keys stay in your wallet</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Coverage Explorer (All 6 panes static HTML for full SEO/GEO crawlability) -->
+      <section class="band band-section" id="coverage" aria-labelledby="coverage-title">
+        <div class="rail">
+          <div class="section-head reveal">
+            <div class="section-head-left">
+              <span class="section-code">01 / COVERAGE</span>
+              <h2 id="coverage-title">Inspect everything. Act without switching screens.</h2>
+            </div>
+            <p class="section-head-right">
+              Hyperliquid separates Spot, Perps, Vaults, Staking, and Referral views across distinct pages. Hypurrfolio
+              consolidates the full account and puts execution directly beside each position.
+            </p>
+          </div>
+
+          <div class="coverage-box reveal">
+            <div class="coverage-tabs" role="tablist" aria-label="Asset classes">
+              <button class="cov-tab active" type="button" role="tab" aria-selected="true" aria-controls="pane-Spot" data-cov="Spot">
+                Spot <span>04</span>
+              </button>
+              <button class="cov-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-Perps" data-cov="Perps">
+                Perps <span>02</span>
+              </button>
+              <button class="cov-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-Earn" data-cov="Earn">
+                Earn <span>03</span>
+              </button>
+              <button class="cov-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-Vaults" data-cov="Vaults">
+                Vaults <span>01</span>
+              </button>
+              <button class="cov-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-Staking" data-cov="Staking">
+                Staking <span>02</span>
+              </button>
+              <button class="cov-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-Rewards" data-cov="Rewards">
+                Rewards <span>01</span>
+              </button>
+            </div>
+
+            <div class="coverage-panels">
+              <div class="coverage-body" id="pane-Spot" data-pane="Spot" role="tabpanel">
+                <div class="cov-col">
+                  <span class="col-label">VIEWS &amp; TELEMETRY</span>
+                  <h3>Spot balances, orders, and transfers</h3>
+                  <p>
+                    Full Spot token balances, available vs. reserved USDC, resting limit orders, fill history, and
+                    deposit or withdrawal confirmations in one place.
+                  </p>
+                </div>
+                <div class="cov-col">
+                  <span class="col-label">WALLET-SIGNED ACTIONS (04)</span>
+                  <ul class="dash-list">
+                    <li>Market sell Spot tokens directly from the balance row</li>
+                    <li>Cancel resting Spot limit orders</li>
+                    <li>Transfer USDC between Spot and Perps</li>
+                    <li>Withdraw available USDC to your connected wallet</li>
+                  </ul>
+                </div>
+                <div class="cov-col cov-col-rule">
+                  <span class="col-label">MARGIN &amp; STATE RULE</span>
+                  <p>
+                    Shared Spot/Perps USDC under Unified Margin is reconciled automatically so total equity is never
+                    double-counted.
+                  </p>
+                </div>
+              </div>
+
+              <div class="coverage-body" id="pane-Perps" data-pane="Perps" role="tabpanel" hidden>
+                <div class="cov-col">
+                  <span class="col-label">VIEWS &amp; TELEMETRY</span>
+                  <h3>Perpetual positions, margin, and triggers</h3>
+                  <p>
+                    Track every open perpetual position with size, entry/mark price, margin allocation, unrealized PnL,
+                    resting take-profit/stop-loss orders, and fill history.
+                  </p>
+                </div>
+                <div class="cov-col">
+                  <span class="col-label">WALLET-SIGNED ACTIONS (02)</span>
+                  <ul class="dash-list">
+                    <li>Market close open perpetual positions from the row</li>
+                    <li>Cancel resting Perps limit or trigger orders</li>
+                  </ul>
+                </div>
+                <div class="cov-col cov-col-rule">
+                  <span class="col-label">MARGIN &amp; STATE RULE</span>
+                  <p>
+                    Closing a position triggers a ~0.4s delta refresh that updates margin, withdrawable USDC, and total
+                    equity in place.
+                  </p>
+                </div>
+              </div>
+
+              <div class="coverage-body" id="pane-Earn" data-pane="Earn" role="tabpanel" hidden>
+                <div class="cov-col">
+                  <span class="col-label">VIEWS &amp; TELEMETRY</span>
+                  <h3>Supply, borrow, and collateral tracking</h3>
+                  <p>
+                    Inspect supplied assets, cost basis, accrued value, locked collateral, outstanding debt, and
+                    complete supply/repay event history.
+                  </p>
+                </div>
+                <div class="cov-col">
+                  <span class="col-label">WALLET-SIGNED ACTIONS (03)</span>
+                  <ul class="dash-list">
+                    <li>Deposit assets into Earn pools</li>
+                    <li>Withdraw supplied balances back to Spot</li>
+                    <li>Repay borrowed debt directly from your wallet</li>
+                  </ul>
+                </div>
+                <div class="cov-col cov-col-rule">
+                  <span class="col-label">MARGIN &amp; STATE RULE</span>
+                  <p>Supply value and borrow liabilities are netted cleanly into your overall account equity.</p>
+                </div>
+              </div>
+
+              <div class="coverage-body" id="pane-Vaults" data-pane="Vaults" role="tabpanel" hidden>
+                <div class="cov-col">
+                  <span class="col-label">VIEWS &amp; TELEMETRY</span>
+                  <h3>HLP and Hyperliquid vault equity</h3>
+                  <p>
+                    Monitor active allocations across Hyperliquid Provider (HLP) and community vaults with live equity,
+                    lockup eligibility, and deposit/redemption history.
+                  </p>
+                </div>
+                <div class="cov-col">
+                  <span class="col-label">WALLET-SIGNED ACTIONS (01)</span>
+                  <ul class="dash-list">
+                    <li>Redeem or withdraw unlocked vault equity directly</li>
+                  </ul>
+                </div>
+                <div class="cov-col cov-col-rule">
+                  <span class="col-label">MARGIN &amp; STATE RULE</span>
+                  <p>Lockup and unlock states are surfaced inline so you know immediately when capital can be redeemed.</p>
+                </div>
+              </div>
+
+              <div class="coverage-body" id="pane-Staking" data-pane="Staking" role="tabpanel" hidden>
+                <div class="cov-col">
+                  <span class="col-label">VIEWS &amp; TELEMETRY</span>
+                  <h3>HYPE validator delegations and unbonding</h3>
+                  <p>
+                    View delegated HYPE by validator, withdrawable staked balances, and the 7-day unbonding cooldown
+                    queue in one staking overview.
+                  </p>
+                </div>
+                <div class="cov-col">
+                  <span class="col-label">WALLET-SIGNED ACTIONS (02)</span>
+                  <ul class="dash-list">
+                    <li>Undelegate HYPE from a validator</li>
+                    <li>Withdraw unlocked HYPE stake back to Spot</li>
+                  </ul>
+                </div>
+                <div class="cov-col cov-col-rule">
+                  <span class="col-label">MARGIN &amp; STATE RULE</span>
+                  <p>Delegated, unbonding, and withdrawable HYPE are separated clearly from liquid Spot balances.</p>
+                </div>
+              </div>
+
+              <div class="coverage-body" id="pane-Rewards" data-pane="Rewards" role="tabpanel" hidden>
+                <div class="cov-col">
+                  <span class="col-label">VIEWS &amp; TELEMETRY</span>
+                  <h3>Referral rebates and claim history</h3>
+                  <p>
+                    Track accrued referral rebates in USDC, cumulative referred trading volume, claim readiness, and
+                    past reward claims.
+                  </p>
+                </div>
+                <div class="cov-col">
+                  <span class="col-label">WALLET-SIGNED ACTIONS (01)</span>
+                  <ul class="dash-list">
+                    <li>Claim accrued referral rewards to your Hyperliquid account</li>
+                  </ul>
+                </div>
+                <div class="cov-col cov-col-rule">
+                  <span class="col-label">MARGIN &amp; STATE RULE</span>
+                  <p>Claimed rebates settle directly to your account and reflect in portfolio totals within ~0.4s.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="coverage-foot">
+              <span>All 13 actions execute via your wallet directly against Hyperliquid APIs</span>
+              <a class="mint-link" href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer"
+                >Open app.hypurrfolio.xyz ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Architecture Matrix -->
+      <section class="band band-section band-alt" id="architecture" aria-labelledby="arch-title">
+        <div class="rail">
+          <div class="section-head reveal">
+            <div class="section-head-left">
+              <span class="section-code">02 / ARCHITECTURE</span>
+              <h2 id="arch-title">Engineered for accuracy, speed, and verifiability.</h2>
+            </div>
+            <p class="section-head-right">
+              No custodial backend, no delayed third-party indexers, and no black-box transaction relayers.
+            </p>
+          </div>
+
+          <div class="arch-matrix reveal">
+            <article class="arch-cell">
+              <span class="arch-code">01 / MARGIN</span>
+              <h3>Standard &amp; Unified Margin native</h3>
+              <p>
+                Third-party trackers routinely double-count shared USDC collateral on Unified Margin accounts.
+                Hypurrfolio reconciles Spot balances, Perps margin, and withdrawable USDC accurately.
+              </p>
+            </article>
+            <article class="arch-cell">
+              <span class="arch-code">02 / LATENCY</span>
+              <h3>Incremental state sync (~0.4s)</h3>
+              <p>
+                After a market close, Spot transfer, or reward claim, only affected balances refresh. Switching wallets
+                updates every view cleanly in place without reloading the page.
+              </p>
+            </article>
+            <article class="arch-cell">
+              <span class="arch-code">03 / CUSTODY</span>
+              <h3>Direct wallet signing</h3>
+              <p>
+                Every action is signed locally in your connected wallet and submitted directly to Hyperliquid endpoints.
+                Standard wallet approvals only, with zero backend custody.
+              </p>
+            </article>
+            <article class="arch-cell">
+              <span class="arch-code">04 / TRANSPARENCY</span>
+              <h3>Open source &amp; self-hostable</h3>
+              <p>
+                The public repository contains the website, guides, security material, and read-only L1 tools. The core client is currently closed source.
+                <a
+                  class="inline-link"
+                  href="https://github.com/hlpurrfolio/Hypurrfolio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >github.com/hlpurrfolio/Hypurrfolio</a
+                >. Audit every Hyperliquid API call or deploy your own instance.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Technical Guides (SEO & GEO Topic Cluster) -->
+      <section class="band band-section" id="guides" aria-labelledby="guides-title">
+        <div class="rail">
+          <div class="section-head reveal">
+            <div class="section-head-left">
+              <span class="section-code">03 / GUIDES</span>
+              <h2 id="guides-title">Technical guides for Hyperliquid accounts.</h2>
+            </div>
+            <p class="section-head-right">
+              Deep dives on Unified Margin reconciliation, six-layer portfolio operations, and Hypurrfolio’s
+              non-custodial signing model.
+            </p>
+          </div>
+
+          <div class="guides-grid reveal">
+            <a class="guide-card" href="./guides/unified-margin-accounting/">
+              <span class="arch-code">GUIDE 01</span>
+              <h3>How Hyperliquid Unified Margin Accounting Works</h3>
+              <p>Why shared Spot &amp; Perps USDC is often double-counted, and how Hypurrfolio reconciles true net equity.</p>
+              <span class="mint-link">Read guide →</span>
+            </a>
+            <a class="guide-card" href="./guides/hyperliquid-portfolio-management/">
+              <span class="arch-code">GUIDE 02</span>
+              <h3>Managing All 6 Hyperliquid Asset Layers in One Dashboard</h3>
+              <p>A complete breakdown of Spot, Perps, Earn, HLP Vaults, HYPE Staking, and Referral Rewards.</p>
+              <span class="mint-link">Read guide →</span>
+            </a>
+            <a class="guide-card" href="./guides/non-custodial-security/">
+              <span class="arch-code">GUIDE 03</span>
+              <h3>Non-Custodial Security &amp; Open-Source Verification</h3>
+              <p>How wallet-signed Hyperliquid API calls work with zero backend custody and how to audit the source.</p>
+              <span class="mint-link">Read guide →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FAQ -->
+      <section class="band band-section band-alt" id="faq" aria-labelledby="faq-title">
+        <div class="rail faq-grid">
+          <div class="faq-aside reveal">
+            <span class="section-code">04 / FAQ</span>
+            <h2 id="faq-title">Common questions</h2>
+            <div class="verify-list">
+              <div>
+                <span>Website</span>
+                <strong>hypurrfolio.xyz</strong>
+              </div>
+              <div>
+                <span>Application</span>
+                <a href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">app.hypurrfolio.xyz ↗</a>
+              </div>
+              <div>
+                <span>Repository</span>
+                <a href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer"
+                  >hlpurrfolio/Hypurrfolio ↗</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-list reveal">
+            <details class="faq-item" open>
+              <summary>What is Hypurrfolio?</summary>
+              <p>
+                Hypurrfolio is an open-source, non-custodial portfolio dashboard built for Hyperliquid. It unifies Spot,
+                Perps, Earn, Vaults, Staking, and Rewards into one screen and lets you execute 13 direct on-chain actions
+                from your connected wallet.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Is Hypurrfolio safe and non-custodial?</summary>
+              <p>
+                Yes. Hypurrfolio has no backend custody of keys or funds. Every transaction is signed locally in your
+                wallet and sent directly to Hyperliquid APIs, and the core client is currently closed source; verify its browser requests with SECURITY.md.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How does Hypurrfolio handle Hyperliquid Unified Margin?</summary>
+              <p>
+                Hypurrfolio natively supports both Standard and Unified Margin accounts. Shared Spot and Perps USDC
+                collateral is reconciled automatically so total portfolio value is never double-counted.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How is Hypurrfolio different from read-only Hyperliquid trackers?</summary>
+              <p>
+                Read-only trackers only display balances. Hypurrfolio pairs full six-module portfolio visibility with 13
+                direct on-chain actions across Spot, Perps, Earn, Vaults, Staking, and Rewards — with ~0.4s incremental
+                sync.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I audit or self-host Hypurrfolio?</summary>
+              <p>
+                The public repository contains the website and read-only tools; the core client is currently closed source. See
+                <a
+                  class="inline-link"
+                  href="https://github.com/hlpurrfolio/Hypurrfolio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >github.com/hlpurrfolio/Hypurrfolio</a
+                >
+                for browser self-verification guidance.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Closing Band -->
+      <section class="band band-closing" aria-label="Launch Hypurrfolio">
+        <div class="rail closing-inner">
+          <div>
+            <span class="section-code">READY TO CONNECT</span>
+            <h2>Open the Hyperliquid portfolio dashboard.</h2>
+          </div>
+          <div class="closing-actions">
+            <a
+              class="btn btn-outline btn-lg"
+              href="https://github.com/hlpurrfolio/Hypurrfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub ↗</a
+            >
+            <a
+              class="btn btn-primary btn-lg"
+              href="https://app.hypurrfolio.xyz"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Launch App ↗</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="rail footer-inner">
+        <span class="footer-brand">
+          <img class="hypurr-logo footer-logo" src="./assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
+          <span>Hypurr<span class="brand-accent">folio</span></span>
+        </span>
+        <span class="footer-note">Independent open-source project for Hyperliquid. Not affiliated with Hyperliquid Labs.</span>
+        <div class="footer-links">
+          <a href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">App ↗</a>
+          <a href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="./guides/hyperliquid-portfolio-management/">Guides</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="#top">Top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
