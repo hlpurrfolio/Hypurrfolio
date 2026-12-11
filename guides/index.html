@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080f12" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <title>Hyperliquid Technical Guides — Hypurrfolio</title>
+    <meta
+      name="description"
+      content="Technical guides on Hyperliquid Unified Margin accounting, managing all 6 Hyperliquid asset layers, and verifying zero-backend non-custodial security."
+    />
+    <link rel="canonical" href="https://hypurrfolio.xyz/guides/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hypurrfolio" />
+    <meta property="og:title" content="Hyperliquid Technical Guides — Hypurrfolio" />
+    <meta
+      property="og:description"
+      content="Deep-dive guides on Hyperliquid Unified Margin accounting, six-layer portfolio operations, and browser-verifiable non-custodial security."
+    />
+    <meta property="og:url" content="https://hypurrfolio.xyz/guides/" />
+    <meta property="og:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hyperliquid Technical Guides — Hypurrfolio" />
+    <meta
+      name="twitter:description"
+      content="Deep-dive guides on Hyperliquid Unified Margin accounting, six-layer portfolio operations, and zero-backend security."
+    />
+    <meta name="twitter:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "name": "Hyperliquid Technical Guides",
+            "url": "https://hypurrfolio.xyz/guides/",
+            "description": "Technical guides on Hyperliquid Unified Margin accounting, managing all 6 Hyperliquid asset layers, and verifying zero-backend non-custodial security."
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Hypurrfolio", "item": "https://hypurrfolio.xyz/" },
+              { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://hypurrfolio.xyz/guides/" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner rail">
+        <a class="brand" href="../" aria-label="Hypurrfolio home">
+          <img class="hypurr-logo nav-logo" src="../assets/brand/hypurrfolio-mark.svg" alt="Hypurrfolio" />
+          <span>Hypurr<span class="brand-accent">folio</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="../#coverage">Coverage</a>
+          <a href="../#architecture">Architecture</a>
+          <a href="./" class="active">Guides</a>
+          <a href="../#faq">FAQ</a>
+        </nav>
+        <div class="topbar-right">
+          <a class="quiet-link" href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn btn-primary" href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="rail article-shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a>
+        <span>/</span>
+        <span>Technical Guides</span>
+      </nav>
+
+      <h1>Hyperliquid Technical Guides</h1>
+      <p class="article-lead">
+        Practical documentation on Hyperliquid Unified Margin accounting, six-layer portfolio operations, and
+        browser-verifiable zero-backend security.
+      </p>
+
+      <article class="article-body">
+        <h2><a class="inline-link" href="./unified-margin-accounting/">1. How Hyperliquid Unified Margin Accounting Works</a></h2>
+        <p>
+          Why shared Spot and Perps USDC collateral is frequently double-counted by naive trackers, and how Hypurrfolio
+          reconciles true net equity and withdrawable balances.
+        </p>
+
+        <h2><a class="inline-link" href="./hyperliquid-portfolio-management/">2. Manage All 6 Hyperliquid Asset Layers in One Dashboard</a></h2>
+        <p>
+          Complete breakdown of Spot, Perps, Earn, HLP Vaults, HYPE Staking, and Referral Rewards with 13 direct
+          wallet-signed L1 actions.
+        </p>
+
+        <h2><a class="inline-link" href="./non-custodial-security/">3. Non-Custodial Security &amp; Browser Verification</a></h2>
+        <p>
+          How local wallet signing works with zero backend custody and how to verify live Hyperliquid API requests in
+          browser DevTools via SECURITY.md.
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="rail footer-inner">
+        <span class="footer-brand">
+          <img class="hypurr-logo footer-logo" src="../assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
+          <span>Hypurr<span class="brand-accent">folio</span></span>
+        </span>
+        <span class="footer-note">Independent zero-backend asset dashboard for Hyperliquid. Not affiliated with Hyperliquid Labs or Hyperfolio.</span>
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer">App ↗</a>
+          <a href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

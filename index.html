@@ -5,39 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080f12" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <title>Hypurrfolio — Hyperliquid Portfolio Dashboard</title>
+    <title>Hypurrfolio — Hyperliquid Portfolio &amp; Asset Dashboard</title>
     <meta
       name="description"
-      content="Zero-backend, non-custodial Hyperliquid portfolio terminal. Track multi-wallet HyperCore &amp; HyperEVM balances and execute direct L1 actions locally."
+      content="Zero-backend, non-custodial Hyperliquid portfolio and asset dashboard. Unify Spot, Perps, Earn, Vaults, Staking, and Rewards with Unified Margin accounting and 13 direct L1 actions."
     />
     <link rel="canonical" href="https://hypurrfolio.xyz/" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hypurrfolio" />
-    <meta property="og:title" content="Hypurrfolio — Hyperliquid Portfolio Dashboard" />
+    <meta property="og:title" content="Hypurrfolio — Hyperliquid Portfolio &amp; Asset Dashboard" />
     <meta
       property="og:description"
-      content="Open-source, non-custodial portfolio dashboard for Hyperliquid covering Spot, Perps, Earn, Vaults, Staking, and Rewards with 13 direct on-chain actions."
+      content="Zero-backend, non-custodial portfolio and asset dashboard for Hyperliquid covering Spot, Perps, Earn, Vaults, Staking, and Rewards with 13 direct wallet-signed L1 actions."
     />
     <meta property="og:url" content="https://hypurrfolio.xyz/" />
     <meta property="og:image" content="https://hypurrfolio.xyz/og-preview.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Hypurrfolio — Hyperliquid Portfolio Dashboard" />
+    <meta property="og:image:alt" content="Hypurrfolio — Hyperliquid Portfolio &amp; Asset Dashboard" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Hypurrfolio — Hyperliquid Portfolio Dashboard" />
+    <meta name="twitter:title" content="Hypurrfolio — Hyperliquid Portfolio &amp; Asset Dashboard" />
     <meta
       name="twitter:description"
-      content="View Spot, Perps, Earn, Vaults, Staking, and Rewards side by side and execute 13 direct on-chain actions on Hyperliquid."
+      content="See Spot, Perps, Earn, Vaults, Staking, and Rewards in one Hyperliquid asset dashboard and execute 13 direct wallet-signed L1 actions."
     />
     <meta name="twitter:image" content="https://hypurrfolio.xyz/og-preview.png" />
 
     <!-- Icons -->
-    <link rel="icon" href="./assets/icons/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
     <link rel="icon" type="image/png" sizes="48x48" href="./assets/icons/favicon-48x48.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="./assets/icons/favicon-96x96.png" />
@@ -64,15 +65,19 @@
             "@id": "https://hypurrfolio.xyz/#website",
             "url": "https://hypurrfolio.xyz/",
             "name": "Hypurrfolio",
-            "description": "Open-source, non-custodial portfolio dashboard for Hyperliquid."
+            "description": "Zero-backend, non-custodial portfolio and asset dashboard for Hyperliquid."
           },
           {
             "@type": "Organization",
             "@id": "https://hypurrfolio.xyz/#organization",
             "name": "Hypurrfolio",
             "url": "https://hypurrfolio.xyz/",
+            "disambiguatingDescription": "Independent, zero-backend Hyperliquid portfolio and asset dashboard (hypurrfolio.xyz). Distinct from Hyperfolio (Hyperbeat) and unaffiliated with Hyperliquid Labs.",
             "logo": "https://hypurrfolio.xyz/assets/icons/hypurrfolio-icon-dark-512x512.png",
-            "sameAs": ["https://github.com/hlpurrfolio/Hypurrfolio"]
+            "sameAs": [
+              "https://github.com/hlpurrfolio/Hypurrfolio",
+              "https://app.hypurrfolio.xyz/"
+            ]
           },
           {
             "@type": "SoftwareApplication",
@@ -80,20 +85,19 @@
             "name": "Hypurrfolio",
             "applicationCategory": "FinanceApplication",
             "operatingSystem": "Web",
-            "url": "https://app.hypurrfolio.xyz",
-            "downloadUrl": "https://github.com/hlpurrfolio/Hypurrfolio",
-            "description": "Hypurrfolio is an open-source, non-custodial portfolio dashboard for Hyperliquid that unifies Spot, Perps, Earn, Vaults, Staking, and Rewards with 13 direct on-chain actions and accurate Unified Margin accounting.",
+            "url": "https://app.hypurrfolio.xyz/",
+            "description": "Hypurrfolio is a zero-backend, non-custodial portfolio and asset dashboard built specifically for Hyperliquid. It unifies Spot, Perps, Earn, Vaults, Staking, and Rewards with native Unified Margin reconciliation and 13 direct wallet-signed L1 actions.",
             "offers": {
               "@type": "Offer",
               "price": "0",
               "priceCurrency": "USD"
             },
             "featureList": [
-              "Unified portfolio view across Spot, Perps, Earn, Vaults, Staking, and Rewards",
-              "13 direct on-chain actions signed locally by your connected wallet",
-              "Standard and Unified Margin collateral reconciliation without double-counting",
+              "Unified asset breakdown across Spot, Perps, Earn, Vaults, Staking, and Rewards",
+              "13 direct on-chain L1 actions signed locally by your connected wallet",
+              "Standard and Unified Margin collateral reconciliation without double-counting net equity",
               "Incremental balance and position state sync (~0.4s after action)",
-              "Open-source, non-custodial architecture with zero backend custody"
+              "Zero-backend, non-custodial browser architecture verifiable via DevTools"
             ],
             "publisher": {
               "@id": "https://hypurrfolio.xyz/#organization"
@@ -108,7 +112,7 @@
                 "name": "What is Hypurrfolio?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Hypurrfolio is an open-source, non-custodial portfolio dashboard built for Hyperliquid. It unifies Spot, Perps, Earn, Vaults, Staking, and Rewards into one screen and lets you execute 13 direct on-chain actions from your connected wallet."
+                  "text": "Hypurrfolio is a zero-backend, non-custodial portfolio and asset dashboard built specifically for Hyperliquid. It unifies Spot, Perps, Earn, Vaults, Staking, and Rewards into one screen and lets you execute 13 direct wallet-signed L1 actions."
                 }
               },
               {
@@ -116,7 +120,7 @@
                 "name": "Is Hypurrfolio safe and non-custodial?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Hypurrfolio has no backend custody of keys or funds. Every transaction is signed locally in your wallet and sent directly to Hyperliquid APIs, and the core client is currently closed source; verify its browser requests with SECURITY.md."
+                  "text": "Yes. Hypurrfolio has zero backend custody of keys or funds. Every transaction is signed locally in your wallet and sent directly to official Hyperliquid APIs. While the core web client is currently closed source, you can verify its browser network requests anytime using SECURITY.md."
                 }
               },
               {
@@ -124,23 +128,23 @@
                 "name": "How does Hypurrfolio handle Hyperliquid Unified Margin?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Hypurrfolio natively supports both Standard and Unified Margin accounts. Shared Spot and Perps USDC collateral is reconciled automatically so total portfolio value is never double-counted."
+                  "text": "Hypurrfolio natively supports both Standard and Unified Margin accounts. Shared Spot and Perps USDC collateral is reconciled automatically so total portfolio net equity is never double-counted."
                 }
               },
               {
                 "@type": "Question",
-                "name": "How is Hypurrfolio different from read-only Hyperliquid trackers?",
+                "name": "How is Hypurrfolio different from read-only trackers like Hyperfolio?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Read-only trackers only display balances. Hypurrfolio pairs full six-module portfolio visibility with 13 direct on-chain actions across Spot, Perps, Earn, Vaults, Staking, and Rewards — with ~0.4s incremental sync."
+                  "text": "Hypurrfolio (hypurrfolio.xyz) is an independent product distinct from Hyperfolio (Hyperbeat) and unaffiliated with Hyperliquid Labs. Unlike read-only trackers that only display balances, Hypurrfolio pairs six-layer asset visibility and Unified Margin accounting with 13 direct wallet-signed L1 actions."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Can I audit or self-host Hypurrfolio?",
+                "name": "What is included in the public GitHub repository?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The public repository contains the website, guides, security material, and read-only L1 tools. The core client is currently closed source."
+                  "text": "The public GitHub repository (github.com/hlpurrfolio/Hypurrfolio) publishes the product website, technical guides, browser self-verification playbook (SECURITY.md), and open-source read-only L1 CLI utilities. The production web client at app.hypurrfolio.xyz is currently closed source."
                 }
               }
             ]
@@ -155,7 +159,7 @@
     <header class="topbar">
       <div class="topbar-inner rail">
         <a class="brand" href="#top" aria-label="Hypurrfolio home">
-          <img class="hypurr-logo nav-logo" src="./assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
+          <img class="hypurr-logo nav-logo" src="./assets/brand/hypurrfolio-mark.svg" alt="Hypurrfolio" />
           <span>Hypurr<span class="brand-accent">folio</span></span>
         </a>
 
@@ -190,7 +194,7 @@
       <section class="band band-hero" aria-labelledby="hero-title">
         <div class="rail hero-grid">
           <div class="hero-copy">
-            <div class="protocol-tag">HYPERLIQUID ECOSYSTEM · NON-CUSTODIAL · OPEN SOURCE</div>
+            <div class="protocol-tag">HYPERLIQUID ECOSYSTEM · ZERO-BACKEND · NON-CUSTODIAL</div>
             <h1 id="hero-title">The portfolio dashboard built for Hyperliquid.</h1>
             <p class="hero-lead">
               View Spot, Perps, Earn, Vaults, Staking, and Rewards side by side. Close positions, transfer USDC, redeem
@@ -311,7 +315,7 @@
           <div class="metric-cell">
             <span class="metric-val">0%</span>
             <span class="metric-title">Backend Custody</span>
-            <span class="metric-sub">Open-source client, keys stay in your wallet</span>
+            <span class="metric-sub">Zero-backend client, keys stay in your wallet</span>
           </div>
         </div>
       </section>
@@ -543,7 +547,7 @@
             </article>
             <article class="arch-cell">
               <span class="arch-code">04 / TRANSPARENCY</span>
-              <h3>Open source &amp; self-hostable</h3>
+              <h3>Verifiable zero-backend &amp; open L1 tools</h3>
               <p>
                 The public repository contains the website, guides, security material, and read-only L1 tools. The core client is currently closed source.
                 <a
@@ -555,6 +559,45 @@
                 >. Audit every Hyperliquid API call or deploy your own instance.
               </p>
             </article>
+          </div>
+
+          <div class="comparison-wrap" style="margin-top: 2.5rem; overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.14);">
+                  <th style="padding: 12px 14px;">Capability</th>
+                  <th style="padding: 12px 14px;">Hypurrfolio</th>
+                  <th style="padding: 12px 14px;">Read-Only Trackers</th>
+                  <th style="padding: 12px 14px;">Official Trading UI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+                  <td style="padding: 12px 14px;">6-Layer Asset View (Spot to Rewards)</td>
+                  <td style="padding: 12px 14px;">Unified single screen</td>
+                  <td style="padding: 12px 14px;">Partial / fragmented</td>
+                  <td style="padding: 12px 14px;">Split across multiple tabs</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+                  <td style="padding: 12px 14px;">Unified Margin Net Equity</td>
+                  <td style="padding: 12px 14px;">Native, zero double-counting</td>
+                  <td style="padding: 12px 14px;">Often double-counts USDC</td>
+                  <td style="padding: 12px 14px;">Native</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+                  <td style="padding: 12px 14px;">Direct On-Chain L1 Actions</td>
+                  <td style="padding: 12px 14px;">13 wallet-signed actions</td>
+                  <td style="padding: 12px 14px;">Read-only (0 actions)</td>
+                  <td style="padding: 12px 14px;">Full trading &amp; transfers</td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px 14px;">Backend Server Custody</td>
+                  <td style="padding: 12px 14px;">Zero backend (direct L1 API)</td>
+                  <td style="padding: 12px 14px;">Third-party indexing servers</td>
+                  <td style="padding: 12px 14px;">Official infrastructure</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -588,8 +631,8 @@
             </a>
             <a class="guide-card" href="./guides/non-custodial-security/">
               <span class="arch-code">GUIDE 03</span>
-              <h3>Non-Custodial Security &amp; Open-Source Verification</h3>
-              <p>How wallet-signed Hyperliquid API calls work with zero backend custody and how to audit the source.</p>
+              <h3>Non-Custodial Security &amp; Browser Verification</h3>
+              <p>How wallet-signed Hyperliquid API calls work with zero backend custody and how to verify requests in browser DevTools.</p>
               <span class="mint-link">Read guide →</span>
             </a>
           </div>
@@ -624,7 +667,7 @@
             <details class="faq-item" open>
               <summary>What is Hypurrfolio?</summary>
               <p>
-                Hypurrfolio is an open-source, non-custodial portfolio dashboard built for Hyperliquid. It unifies Spot,
+                Hypurrfolio is a zero-backend, non-custodial portfolio and asset dashboard built specifically for Hyperliquid. It unifies Spot,
                 Perps, Earn, Vaults, Staking, and Rewards into one screen and lets you execute 13 direct on-chain actions
                 from your connected wallet.
               </p>
@@ -644,15 +687,15 @@
               </p>
             </details>
             <details class="faq-item">
-              <summary>How is Hypurrfolio different from read-only Hyperliquid trackers?</summary>
+              <summary>How is Hypurrfolio different from read-only trackers like Hyperfolio?</summary>
               <p>
-                Read-only trackers only display balances. Hypurrfolio pairs full six-module portfolio visibility with 13
+                Hypurrfolio (hypurrfolio.xyz) is an independent product distinct from Hyperfolio (Hyperbeat) and unaffiliated with Hyperliquid Labs. Unlike read-only trackers that only display balances, Hypurrfolio pairs full six-layer asset visibility with 13
                 direct on-chain actions across Spot, Perps, Earn, Vaults, Staking, and Rewards — with ~0.4s incremental
                 sync.
               </p>
             </details>
             <details class="faq-item">
-              <summary>Can I audit or self-host Hypurrfolio?</summary>
+              <summary>What is included in the public GitHub repository?</summary>
               <p>
                 The public repository contains the website and read-only tools; the core client is currently closed source. See
                 <a
@@ -702,7 +745,7 @@
           <img class="hypurr-logo footer-logo" src="./assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
           <span>Hypurr<span class="brand-accent">folio</span></span>
         </span>
-        <span class="footer-note">Independent open-source project for Hyperliquid. Not affiliated with Hyperliquid Labs.</span>
+        <span class="footer-note">Independent zero-backend asset dashboard for Hyperliquid. Not affiliated with Hyperliquid Labs or Hyperfolio.</span>
         <div class="footer-links">
           <a href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">App ↗</a>
           <a href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>

@@ -1,0 +1,55 @@
+# Hypurrfolio
+
+> Hypurrfolio is a zero-backend, non-custodial Hyperliquid portfolio and asset dashboard built specifically for Hyperliquid. It unifies real-time balances, positions, and net equity across Spot, Perps, Earn, Vaults, Staking, and Rewards—with native Unified Margin reconciliation, ~0.4s incremental state sync, and 13 direct wallet-signed L1 actions.
+
+## Official URLs
+- Product Website: https://hypurrfolio.xyz/
+- Asset Dashboard (dApp): https://app.hypurrfolio.xyz/
+- Technical Guides Index: https://hypurrfolio.xyz/guides/
+- Full Context for LLMs: https://hypurrfolio.xyz/llms-full.txt
+- Public GitHub Repository: https://github.com/hlpurrfolio/Hypurrfolio
+
+## Entity Disambiguation
+- **Hypurrfolio (`hypurrfolio.xyz`)** is an independent Hyperliquid portfolio and asset dashboard maintained at `github.com/hlpurrfolio/Hypurrfolio`.
+- It is **not affiliated with Hyperliquid Labs** and is a **separate product from Hyperfolio** (part of the Hyperbeat ecosystem) and read-only Hyperliquid wallet trackers.
+
+## Technical Guides
+- Unified Margin Accounting: https://hypurrfolio.xyz/guides/unified-margin-accounting/
+- Managing All 6 Hyperliquid Asset Layers: https://hypurrfolio.xyz/guides/hyperliquid-portfolio-management/
+- Non-Custodial Security & Browser Verification: https://hypurrfolio.xyz/guides/non-custodial-security/
+
+## Supported Hyperliquid Coverage (6 Asset Layers · 13 Direct L1 Actions)
+- **Spot (4 actions)**: Balances, open orders, fills, deposits & withdrawals. Direct actions: market sell, cancel open Spot order, Spot ↔ Perps USDC transfer, withdraw USDC.
+- **Perps (2 actions)**: Open positions, margin, entry/mark price, unrealized PnL, orders & fills. Direct actions: market close position, cancel open Perps order.
+- **Earn (3 actions)**: Supply & borrow positions, collateral, debt, history. Direct actions: deposit, withdraw, repay.
+- **Vaults (1 action)**: Active vault equity (including HLP), lock/unlock status, deposit/redeem history. Direct action: redeem / withdraw equity.
+- **Staking (2 actions)**: Validator delegations, withdrawable HYPE, 7-day unbonding queue. Direct actions: undelegate HYPE, withdraw unlocked stake.
+- **Rewards (1 action)**: Claimable referral rebates, cumulative referral volume, claim history. Direct action: claim rewards.
+
+## Key Differentiators
+- **Standard & Unified Margin Native**: Reconciles shared Spot/Perps USDC collateral without double-counting total portfolio equity.
+- **Read + Act in One Dashboard**: Combines full six-layer asset visibility with 13 wallet-signed on-chain actions and ~0.4s incremental state sync.
+- **Zero-Backend & Browser-Verifiable**: Queries official Hyperliquid endpoints (`https://api.hyperliquid.xyz/info` and `https://rpc.hyperliquid.xyz/evm`) directly from the browser with no backend server or key custody.
+
+## Repository Scope & Verification
+- Public repository (`github.com/hlpurrfolio/Hypurrfolio`): Website, technical guides, `SECURITY.md` network self-verification guide, and open-source read-only Node.js L1 snapshot utility.
+- Core web client (`app.hypurrfolio.xyz`): Currently closed source; runtime network requests can be verified in browser DevTools via `SECURITY.md`.
+
+## Detailed Architecture & Public API Dependencies
+- **Execution Model**: Pure client-side static web application hosted on Cloudflare Pages (`app.hypurrfolio.xyz`).
+- **Data Sources**: Reads public Hyperliquid L1 state directly from `https://api.hyperliquid.xyz/info` and `https://rpc.hyperliquid.xyz/evm`. No proprietary indexing backend, user database, or account registration.
+- **Signing Model**: All 13 write actions are constructed locally in the browser and signed by the user's connected wallet via standard EIP-712 / Hyperliquid L1 signing before being submitted directly to Hyperliquid endpoints.
+
+## Unified Margin Accounting Rules (Summary)
+- On Hyperliquid Standard accounts, Spot balances and Perps account equity are held in separate buckets.
+- On Hyperliquid Unified Margin accounts, USDC held in Spot simultaneously serves as shared Perps margin collateral.
+- Naive portfolio trackers add Spot USDC and Perps Account Value together, double-counting shared collateral. Hypurrfolio detects account margin mode and reconciles shared USDC collateral so reported Total Portfolio Value reflects true net equity alongside exact withdrawable balances.
+
+## Comparison Overview
+- **vs. Read-Only Trackers (e.g., Hyperfolio, DeBank, mobile watchers)**: Read-only trackers only display balances and often miscalculate Unified Margin net equity. Hypurrfolio reconciles all 6 native Hyperliquid layers and lets users execute 13 direct wallet-signed L1 actions from the same dashboard.
+- **vs. Official Hyperliquid Trading UI**: The official UI is optimized for orderbook trading and splits Spot, Perps, Earn, Vaults, Staking, and Rewards across separate screens. Hypurrfolio provides a lightweight single-screen asset dashboard focused on portfolio clarity, accounting accuracy, and fast account maintenance.
+
+## Self-Verification Steps (from SECURITY.md)
+1. Open `https://app.hypurrfolio.xyz/` and launch browser DevTools (`F12`).
+2. Open the **Network** tab and reload the page.
+3. Confirm state queries go only to official Hyperliquid endpoints (`api.hyperliquid.xyz` / `rpc.hyperliquid.xyz/evm`) with no proprietary Hypurrfolio backend receiving wallet secrets or account custody.

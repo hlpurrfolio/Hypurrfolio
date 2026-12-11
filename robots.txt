@@ -1,3 +1,5 @@
+# Machine-readable summary: https://hypurrfolio.xyz/llms.txt
+# Full markdown context: https://hypurrfolio.xyz/llms-full.txt
 User-agent: *
 Allow: /
 
