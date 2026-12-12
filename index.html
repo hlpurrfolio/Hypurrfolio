@@ -8,7 +8,7 @@
     <title>Hypurrfolio — Hyperliquid Portfolio &amp; Asset Dashboard</title>
     <meta
       name="description"
-      content="Zero-backend, non-custodial Hyperliquid portfolio and asset dashboard. Unify Spot, Perps, Earn, Vaults, Staking, and Rewards with Unified Margin accounting and 13 direct L1 actions."
+      content="Zero-backend Hyperliquid portfolio dashboard. Inspect any 0x address or Live Demo across 6 asset layers with Unified Margin accounting and 13 direct L1 actions."
     />
     <link rel="canonical" href="https://hypurrfolio.xyz/" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="Hypurrfolio — Hyperliquid Portfolio &amp; Asset Dashboard" />
     <meta
       property="og:description"
-      content="Zero-backend, non-custodial portfolio and asset dashboard for Hyperliquid covering Spot, Perps, Earn, Vaults, Staking, and Rewards with 13 direct wallet-signed L1 actions."
+      content="Inspect any Hyperliquid 0x address or Live Demo across Spot, Perps, Earn, Vaults, Staking, and Rewards—no wallet required until you execute 13 direct L1 actions."
     />
     <meta property="og:url" content="https://hypurrfolio.xyz/" />
     <meta property="og:image" content="https://hypurrfolio.xyz/og-preview.png" />
@@ -33,7 +33,7 @@
     <meta name="twitter:title" content="Hypurrfolio — Hyperliquid Portfolio &amp; Asset Dashboard" />
     <meta
       name="twitter:description"
-      content="See Spot, Perps, Earn, Vaults, Staking, and Rewards in one Hyperliquid asset dashboard and execute 13 direct wallet-signed L1 actions."
+      content="Inspect any Hyperliquid 0x address or Live Demo across all 6 asset layers. Connect only when executing 13 direct wallet-signed L1 actions."
     />
     <meta name="twitter:image" content="https://hypurrfolio.xyz/og-preview.png" />
 
@@ -86,13 +86,14 @@
             "applicationCategory": "FinanceApplication",
             "operatingSystem": "Web",
             "url": "https://app.hypurrfolio.xyz/",
-            "description": "Hypurrfolio is a zero-backend, non-custodial portfolio and asset dashboard built specifically for Hyperliquid. It unifies Spot, Perps, Earn, Vaults, Staking, and Rewards with native Unified Margin reconciliation and 13 direct wallet-signed L1 actions.",
+            "description": "Hypurrfolio is a zero-backend, non-custodial portfolio and asset dashboard built specifically for Hyperliquid. Inspect any 0x address, Explorer link, or Live Mainnet Demo without connecting a wallet across Spot, Perps, Earn, Vaults, Staking, and Rewards with native Unified Margin reconciliation, and connect only when executing 13 direct wallet-signed L1 actions.",
             "offers": {
               "@type": "Offer",
               "price": "0",
               "priceCurrency": "USD"
             },
             "featureList": [
+              "Watch-Only mode for any 0x address or Hyperliquid Explorer link, plus Live Mainnet Demo samples and shareable deep-links (?address=&tab=)",
               "Unified asset breakdown across Spot, Perps, Earn, Vaults, Staking, and Rewards",
               "13 direct on-chain L1 actions signed locally by your connected wallet",
               "Standard and Unified Margin collateral reconciliation without double-counting net equity",
@@ -112,7 +113,15 @@
                 "name": "What is Hypurrfolio?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Hypurrfolio is a zero-backend, non-custodial portfolio and asset dashboard built specifically for Hyperliquid. It unifies Spot, Perps, Earn, Vaults, Staking, and Rewards into one screen and lets you execute 13 direct wallet-signed L1 actions."
+                  "text": "Hypurrfolio is a zero-backend, non-custodial portfolio and asset dashboard built specifically for Hyperliquid. It unifies Spot, Perps, Earn, Vaults, Staking, and Rewards into one screen—supporting read-first Watch-Only inspection and Live Demo samples without a wallet, plus 13 direct wallet-signed L1 actions when you connect."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to connect a wallet to inspect a Hyperliquid portfolio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Hypurrfolio follows a Read First, Connect When Acting model. You can paste any 0x address or Hyperliquid Explorer URL, open a Live Mainnet Demo sample (Unified Account or Standard Account), and share read-only deep-links (?address=0x...&tab=perps) without connecting a wallet or loading Web3 wallet SDKs. A wallet is only required when you execute L1 write actions."
                 }
               },
               {
@@ -136,7 +145,7 @@
                 "name": "How is Hypurrfolio different from read-only trackers like Hyperfolio?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Hypurrfolio (hypurrfolio.xyz) is an independent product distinct from Hyperfolio (Hyperbeat) and unaffiliated with Hyperliquid Labs. Unlike read-only trackers that only display balances, Hypurrfolio pairs six-layer asset visibility and Unified Margin accounting with 13 direct wallet-signed L1 actions."
+                  "text": "Hypurrfolio (hypurrfolio.xyz) is an independent product distinct from Hyperfolio (Hyperbeat) and unaffiliated with Hyperliquid Labs. While Hypurrfolio supports zero-friction Watch-Only address lookup and Live Demo inspection, it goes beyond read-only trackers by pairing six-layer Unified Margin accounting with 13 direct wallet-signed L1 actions."
                 }
               },
               {
@@ -197,8 +206,8 @@
             <div class="protocol-tag">HYPERLIQUID ECOSYSTEM · ZERO-BACKEND · NON-CUSTODIAL</div>
             <h1 id="hero-title">The portfolio dashboard built for Hyperliquid.</h1>
             <p class="hero-lead">
-              View Spot, Perps, Earn, Vaults, Staking, and Rewards side by side. Close positions, transfer USDC, redeem
-              HLP, unstake HYPE, and claim rebates directly from your wallet.
+              Inspect any 0x address or live mainnet sample across Spot, Perps, Earn, Vaults, Staking, and Rewards—no
+              wallet required until you close positions, transfer USDC, redeem HLP, unstake HYPE, or claim rebates.
             </p>
             <div class="hero-actions">
               <a
@@ -210,14 +219,14 @@
               >
               <a
                 class="btn btn-outline btn-lg"
-                href="https://github.com/hlpurrfolio/Hypurrfolio"
+                href="https://app.hypurrfolio.xyz/?address=0x24fb6523036ebcb3cc51deff138066dccf6bed0f"
                 target="_blank"
                 rel="noopener noreferrer"
-                >View Source ↗</a
+                >Try Live Demo ↗</a
               >
             </div>
             <div class="hero-footnote">
-              <span>app.hypurrfolio.xyz</span>
+              <span>Watch-only 0x &amp; Live Demo</span>
               <span class="dot" aria-hidden="true">/</span>
               <span>Direct Hyperliquid API</span>
               <span class="dot" aria-hidden="true">/</span>
@@ -498,7 +507,7 @@
             </div>
 
             <div class="coverage-foot">
-              <span>All 13 actions execute via your wallet directly against Hyperliquid APIs</span>
+              <span>Inspect any 0x address read-only · Connect only when executing 13 wallet-signed L1 actions</span>
               <a class="mint-link" href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer"
                 >Open app.hypurrfolio.xyz ↗</a
               >
@@ -556,7 +565,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   >github.com/hlpurrfolio/Hypurrfolio</a
-                >. Audit every Hyperliquid API call or deploy your own instance.
+                >. Verify every Hyperliquid API call in browser DevTools via SECURITY.md.
               </p>
             </article>
           </div>
@@ -572,6 +581,12 @@
                 </tr>
               </thead>
               <tbody>
+                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+                  <td style="padding: 12px 14px;">Zero-Wallet Inspection</td>
+                  <td style="padding: 12px 14px;">Watch-Only 0x, Explorer URL &amp; Live Demo</td>
+                  <td style="padding: 12px 14px;">Address lookup only</td>
+                  <td style="padding: 12px 14px;">Requires wallet connect</td>
+                </tr>
                 <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
                   <td style="padding: 12px 14px;">6-Layer Asset View (Spot to Rewards)</td>
                   <td style="padding: 12px 14px;">Unified single screen</td>
@@ -668,8 +683,16 @@
               <summary>What is Hypurrfolio?</summary>
               <p>
                 Hypurrfolio is a zero-backend, non-custodial portfolio and asset dashboard built specifically for Hyperliquid. It unifies Spot,
-                Perps, Earn, Vaults, Staking, and Rewards into one screen and lets you execute 13 direct on-chain actions
-                from your connected wallet.
+                Perps, Earn, Vaults, Staking, and Rewards into one screen—supporting read-first Watch-Only inspection and Live Demo samples without a wallet,
+                plus 13 direct on-chain actions from your connected wallet.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Do I need to connect a wallet to inspect a Hyperliquid portfolio?</summary>
+              <p>
+                No. Hypurrfolio follows a Read First, Connect When Acting flow. Paste any 0x address or Hyperliquid Explorer link, try a Live Mainnet Demo
+                sample (Unified Account or Standard Account), or share read-only deep-links (<code>?address=0x...&amp;tab=perps</code>) without connecting a wallet.
+                Web3 wallet SDKs load on demand only when you choose to connect and execute L1 actions.
               </p>
             </details>
             <details class="faq-item">
@@ -689,9 +712,9 @@
             <details class="faq-item">
               <summary>How is Hypurrfolio different from read-only trackers like Hyperfolio?</summary>
               <p>
-                Hypurrfolio (hypurrfolio.xyz) is an independent product distinct from Hyperfolio (Hyperbeat) and unaffiliated with Hyperliquid Labs. Unlike read-only trackers that only display balances, Hypurrfolio pairs full six-layer asset visibility with 13
-                direct on-chain actions across Spot, Perps, Earn, Vaults, Staking, and Rewards — with ~0.4s incremental
-                sync.
+                Hypurrfolio (hypurrfolio.xyz) is an independent product distinct from Hyperfolio (Hyperbeat) and unaffiliated with Hyperliquid Labs.
+                While Hypurrfolio supports zero-friction Watch-Only address lookup and Live Demo inspection, it goes beyond read-only trackers by pairing
+                six-layer Unified Margin accounting with 13 direct on-chain actions across Spot, Perps, Earn, Vaults, Staking, and Rewards — with ~0.4s incremental sync.
               </p>
             </details>
             <details class="faq-item">
@@ -716,16 +739,16 @@
       <section class="band band-closing" aria-label="Launch Hypurrfolio">
         <div class="rail closing-inner">
           <div>
-            <span class="section-code">READY TO CONNECT</span>
-            <h2>Open the Hyperliquid portfolio dashboard.</h2>
+            <span class="section-code">INSPECT OR CONNECT</span>
+            <h2>Inspect any Hyperliquid address—or connect to act.</h2>
           </div>
           <div class="closing-actions">
             <a
               class="btn btn-outline btn-lg"
-              href="https://github.com/hlpurrfolio/Hypurrfolio"
+              href="https://app.hypurrfolio.xyz/?address=0x24fb6523036ebcb3cc51deff138066dccf6bed0f"
               target="_blank"
               rel="noopener noreferrer"
-              >GitHub ↗</a
+              >Try Live Demo ↗</a
             >
             <a
               class="btn btn-primary btn-lg"

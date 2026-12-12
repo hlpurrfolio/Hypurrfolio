@@ -5,6 +5,7 @@
 ## Official URLs
 - Product Website: https://hypurrfolio.xyz/
 - Asset Dashboard (dApp): https://app.hypurrfolio.xyz/
+- Live Mainnet Demo (Unified Account Sample): https://app.hypurrfolio.xyz/?address=0x24fb6523036ebcb3cc51deff138066dccf6bed0f
 - Technical Guides Index: https://hypurrfolio.xyz/guides/
 - Full Context for LLMs: https://hypurrfolio.xyz/llms-full.txt
 - Public GitHub Repository: https://github.com/hlpurrfolio/Hypurrfolio
@@ -27,6 +28,7 @@
 - **Rewards (1 action)**: Claimable referral rebates, cumulative referral volume, claim history. Direct action: claim rewards.
 
 ## Key Differentiators
+- **Watch-Only, Live Demo & Shareable Deep-Links**: Inspect any Hyperliquid `0x` address or pasted Hyperliquid Explorer URL with zero wallet connection, try built-in Live Mainnet Demo samples (Unified Account & Standard Account), and share read-only links (`https://app.hypurrfolio.xyz/?address=<0x>&tab=<layer>`). Web3 wallet SDKs lazy-load only when connecting to sign actions.
 - **Standard & Unified Margin Native**: Reconciles shared Spot/Perps USDC collateral without double-counting total portfolio equity.
 - **Read + Act in One Dashboard**: Combines full six-layer asset visibility with 13 wallet-signed on-chain actions and ~0.4s incremental state sync.
 - **Zero-Backend & Browser-Verifiable**: Queries official Hyperliquid endpoints (`https://api.hyperliquid.xyz/info` and `https://rpc.hyperliquid.xyz/evm`) directly from the browser with no backend server or key custody.

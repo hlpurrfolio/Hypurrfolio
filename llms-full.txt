@@ -5,6 +5,7 @@
 ## Official URLs
 - Product Website: https://hypurrfolio.xyz/
 - Asset Dashboard (dApp): https://app.hypurrfolio.xyz/
+- Live Mainnet Demo (Unified Account Sample): https://app.hypurrfolio.xyz/?address=0x24fb6523036ebcb3cc51deff138066dccf6bed0f
 - Technical Guides Index: https://hypurrfolio.xyz/guides/
 - Full Context for LLMs: https://hypurrfolio.xyz/llms-full.txt
 - Public GitHub Repository: https://github.com/hlpurrfolio/Hypurrfolio
@@ -27,6 +28,7 @@
 - **Rewards (1 action)**: Claimable referral rebates, cumulative referral volume, claim history. Direct action: claim rewards.
 
 ## Key Differentiators
+- **Watch-Only, Live Demo & Shareable Deep-Links**: Inspect any Hyperliquid `0x` address or pasted Hyperliquid Explorer URL without connecting a wallet, open built-in Live Mainnet Demo samples (Unified Account & Standard Account), and share read-only deep-links (`?address=<0x>&tab=<layer>`). Wallet connection SDKs load on demand only when signing.
 - **Standard & Unified Margin Native**: Reconciles shared Spot/Perps USDC collateral without double-counting total portfolio equity.
 - **Read + Act in One Dashboard**: Combines full six-layer asset visibility with 13 wallet-signed on-chain actions and ~0.4s incremental state sync.
 - **Zero-Backend & Browser-Verifiable**: Queries official Hyperliquid endpoints (`https://api.hyperliquid.xyz/info` and `https://rpc.hyperliquid.xyz/evm`) directly from the browser with no backend server or key custody.
@@ -34,6 +36,12 @@
 ## Repository Scope & Verification
 - Public repository (`github.com/hlpurrfolio/Hypurrfolio`): Website, technical guides, `SECURITY.md` network self-verification guide, and open-source read-only Node.js L1 snapshot utility.
 - Core web client (`app.hypurrfolio.xyz`): Currently closed source; runtime network requests can be verified in browser DevTools via `SECURITY.md`.
+
+## Watch-Only Mode, Live Demo & URL Deep-Links
+- **Read First, Connect When Acting**: Cold visitors land on an address command bar with zero forced wallet prompt and zero upfront Web3 SDK bundle cost.
+- **Address & Explorer URL Lookup**: Paste either a bare 42-character `0x` EVM address or a full Hyperliquid Explorer address URL (`https://app.hyperliquid.xyz/explorer/address/0x...`) to inspect live on-chain state across all 6 layers.
+- **Live Mainnet Samples**: Includes two live mainnet demo profiles—a Unified Account sample (`0x24fb6523036ebcb3cc51deff138066dccf6bed0f`) and a Standard Account reference sample (`0x677d831aef5328190852e24f13c46cac05f984e7`)—queried in real time from official public Hyperliquid endpoints.
+- **Shareable Deep-Links**: Read-only views sync cleanly with `?address=<0x>&tab=<spot|perps|earn|vaults|staking|rewards>` (and optional `&network=testnet` when enabled). One-click `Share` copies the current view link; clicking any write action in read-only mode prompts to connect a wallet or switch back to the connected owner wallet.
 
 ## Detailed Architecture & Public API Dependencies
 - **Execution Model**: Pure client-side static web application hosted on Cloudflare Pages (`app.hypurrfolio.xyz`).
