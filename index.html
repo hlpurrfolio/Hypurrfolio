@@ -235,70 +235,81 @@
             </div>
           </div>
 
-          <aside class="schematic" aria-label="Hypurrfolio account architecture">
-            <div class="schematic-head">
-              <span>ACCOUNT LAYERS</span>
-              <span>06 MODULES · 13 ACTIONS</span>
-            </div>
-            <div class="schematic-list">
-              <a class="schematic-row" href="#coverage" data-jump="Spot">
-                <span class="s-idx">01</span>
-                <span class="s-name">Spot</span>
-                <span class="s-detail">
-                  <strong>Sell · Cancel · Transfer · Withdraw</strong>
-                  <small>Balances, open orders, fills, deposits</small>
-                </span>
-                <span class="s-arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="schematic-row" href="#coverage" data-jump="Perps">
-                <span class="s-idx">02</span>
-                <span class="s-name">Perps</span>
-                <span class="s-detail">
-                  <strong>Market Close · Cancel Orders</strong>
-                  <small>Positions, margin, entry/mark, uPnL</small>
-                </span>
-                <span class="s-arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="schematic-row" href="#coverage" data-jump="Earn">
-                <span class="s-idx">03</span>
-                <span class="s-name">Earn</span>
-                <span class="s-detail">
-                  <strong>Deposit · Withdraw · Repay</strong>
-                  <small>Supply, borrow, collateral, debt</small>
-                </span>
-                <span class="s-arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="schematic-row" href="#coverage" data-jump="Vaults">
-                <span class="s-idx">04</span>
-                <span class="s-name">Vaults</span>
-                <span class="s-detail">
-                  <strong>Redeem Vault Equity</strong>
-                  <small>HLP &amp; vault equity, lockup status</small>
-                </span>
-                <span class="s-arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="schematic-row" href="#coverage" data-jump="Staking">
-                <span class="s-idx">05</span>
-                <span class="s-name">Staking</span>
-                <span class="s-detail">
-                  <strong>Undelegate · Withdraw Stake</strong>
-                  <small>Validator delegations, 7d unbonding queue</small>
-                </span>
-                <span class="s-arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="schematic-row" href="#coverage" data-jump="Rewards">
-                <span class="s-idx">06</span>
-                <span class="s-name">Rewards</span>
-                <span class="s-detail">
-                  <strong>Claim Referral Rebates</strong>
-                  <small>Claimable USDC, cumulative volume</small>
-                </span>
-                <span class="s-arrow" aria-hidden="true">→</span>
+          <aside class="hero-preview" aria-label="Live Hypurrfolio dashboard preview">
+            <div class="hp-chrome">
+              <span class="hp-url">app.hypurrfolio.xyz</span>
+              <a
+                class="hp-live-link"
+                href="https://app.hypurrfolio.xyz/?address=0x24fb6523036ebcb3cc51deff138066dccf6bed0f"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="hp-live-dot" aria-hidden="true"></span>
+                Live Demo ↗
               </a>
             </div>
-            <div class="schematic-foot">
-              <span>Wallet Sign → Hyperliquid API</span>
-              <span>~0.4s Delta Sync</span>
+
+            <a
+              class="hp-body"
+              href="https://app.hypurrfolio.xyz/?address=0x24fb6523036ebcb3cc51deff138066dccf6bed0f"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open live Unified Margin portfolio demo in Hypurrfolio"
+            >
+              <div class="hp-snapshot">
+                <div class="hp-equity-col">
+                  <span class="hp-kicker">TOTAL PORTFOLIO VALUE</span>
+                  <strong class="hp-equity">$1,654,257<span class="hp-cents">.25</span></strong>
+                </div>
+                <div class="hp-meta-col">
+                  <span class="hp-demo-pill">DEMO · 0x24fb…</span>
+                  <span class="hp-mode-tag">Unified Account</span>
+                </div>
+              </div>
+
+              <div class="hp-allocation">
+                <div class="hp-donut-wrap" aria-hidden="true">
+                  <svg class="hp-donut" viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#1a2b33" stroke-width="8.5" />
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#50d2c1" stroke-width="8.5" stroke-dasharray="158 289" stroke-dashoffset="0" />
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#4f8ef7" stroke-width="8.5" stroke-dasharray="92 289" stroke-dashoffset="-161" />
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#8b7cf6" stroke-width="8.5" stroke-dasharray="25 289" stroke-dashoffset="-256" />
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#d4a94e" stroke-width="8.5" stroke-dasharray="10 289" stroke-dashoffset="-283" />
+                  </svg>
+                  <div class="hp-donut-center">
+                    <strong>54.7%</strong>
+                    <span>LIQUID</span>
+                  </div>
+                </div>
+
+                <div class="hp-ledger">
+                  <div class="hp-ledger-row">
+                    <span class="hp-ledger-label"><i class="hp-bar" style="background: #50d2c1;"></i>Liquid Cash</span>
+                    <span class="hp-ledger-val">$919,401</span>
+                  </div>
+                  <div class="hp-ledger-row">
+                    <span class="hp-ledger-label"><i class="hp-bar" style="background: #4f8ef7;"></i>Spot Assets</span>
+                    <span class="hp-ledger-val">$547,919</span>
+                  </div>
+                  <div class="hp-ledger-row">
+                    <span class="hp-ledger-label"><i class="hp-bar" style="background: #8b7cf6;"></i>Active Collateral</span>
+                    <span class="hp-ledger-val">$152,011</span>
+                  </div>
+                  <div class="hp-ledger-row">
+                    <span class="hp-ledger-label"><i class="hp-bar" style="background: #d4a94e;"></i>HYPE Staking</span>
+                    <span class="hp-ledger-val">$61,477</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <div class="hp-tabs" aria-label="Jump to asset layer details">
+              <a class="hp-tab is-active" href="#coverage" data-jump="Spot">Spot <span>7</span></a>
+              <a class="hp-tab" href="#coverage" data-jump="Perps">Perps <span>3</span></a>
+              <a class="hp-tab" href="#coverage" data-jump="Earn">Earn <span>0</span></a>
+              <a class="hp-tab" href="#coverage" data-jump="Vaults">Vaults <span>1</span></a>
+              <a class="hp-tab" href="#coverage" data-jump="Staking">Staking <span>6</span></a>
+              <a class="hp-tab" href="#coverage" data-jump="Rewards">Rewards</a>
             </div>
           </aside>
         </div>
