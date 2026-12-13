@@ -290,94 +290,6 @@ section[id] {
   color: var(--line-strong);
 }
 
-/* Schematic */
-.schematic {
-  border: 1px solid var(--line-strong);
-  background: var(--bg-alt);
-}
-
-.schematic-head,
-.schematic-foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 11px 18px;
-  font: 500 10.5px var(--mono);
-  letter-spacing: 0.07em;
-  color: var(--ink-3);
-}
-
-.schematic-head {
-  border-bottom: 1px solid var(--line);
-}
-
-.schematic-foot {
-  border-top: 1px solid var(--line);
-  color: var(--ink-2);
-}
-
-.schematic-row {
-  display: grid;
-  grid-template-columns: 26px 72px minmax(0, 1fr) 16px;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 18px;
-  border-bottom: 1px solid var(--line);
-  border-left: 2px solid transparent;
-  transition: background 0.14s, border-color 0.14s;
-}
-
-.schematic-row:last-child {
-  border-bottom: 0;
-}
-
-.schematic-row:hover {
-  background: var(--bg-surface);
-  border-left-color: var(--mint);
-}
-
-.s-idx {
-  font: 400 11px var(--mono);
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.s-name {
-  font: 500 13px var(--mono);
-  color: var(--ink);
-}
-
-.s-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.s-detail strong {
-  font: 500 12px var(--mono);
-  color: var(--mint-mid);
-}
-
-.s-detail small {
-  font-size: 12px;
-  color: var(--ink-3);
-}
-
-.s-arrow {
-  font: 12px var(--mono);
-  color: var(--ink-3);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.14s, transform 0.14s, color 0.14s;
-}
-
-.schematic-row:hover .s-arrow {
-  opacity: 1;
-  transform: translateX(0);
-  color: var(--mint);
-}
-
 /* Hero Live Dashboard Preview Card (Option C) */
 .hero-preview {
   border-radius: 8px;
@@ -1300,17 +1212,18 @@ section[id] {
   .coverage-foot {
     padding: 12px 20px;
   }
+}
 
-  .schematic-row {
-    grid-template-columns: 24px minmax(0, 1fr) 14px;
+@media (max-width: 520px) {
+  .hp-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 10px;
+    overflow-x: visible;
   }
 
-  .s-name {
-    grid-column: 2;
-  }
-
-  .s-detail {
-    grid-column: 2;
+  .hp-tab {
+    justify-content: flex-start;
   }
 }
 
