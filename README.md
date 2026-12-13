@@ -28,6 +28,7 @@
 ## Watch-Only Mode & Shareable Deep-Links
 
 - **Zero-Wallet Lookup:** Paste any Hyperliquid `0x` address or Explorer URL (`https://app.hyperliquid.xyz/explorer/address/0x...`) to view live balances, positions, open orders, vaults, staking, and rewards immediately.
+- **Capital Allocation & Liquidity Breakdown:** Visual donut chart and reconciled 6-layer ledger separating withdrawable cash, active margin collateral, Spot assets, locked Vaults/Earn capital (net of debt), HYPE staking/cooldown queues, and claimable rewards.
 - **Shareable Deep-Links:** Share specific portfolio views via `https://app.hypurrfolio.xyz/?address=<0x>&tab=<layer>` (`spot`, `perps`, `earn`, `vaults`, `staking`, `rewards`). Wallet SDKs stay unloaded until you choose to connect and sign.
 
 ## Supported Coverage (6 Asset Layers · 13 Direct L1 Actions)

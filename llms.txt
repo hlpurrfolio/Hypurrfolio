@@ -29,6 +29,7 @@
 
 ## Key Differentiators
 - **Watch-Only, Live Demo & Shareable Deep-Links**: Inspect any Hyperliquid `0x` address or pasted Hyperliquid Explorer URL with zero wallet connection, try built-in Live Mainnet Demo samples (Unified Account & Standard Account), and share read-only links (`https://app.hypurrfolio.xyz/?address=<0x>&tab=<layer>`). Web3 wallet SDKs lazy-load only when connecting to sign actions.
+- **Capital Allocation & Liquidity Breakdown**: Visual donut chart and reconciled 6-layer ledger separating withdrawable liquid cash, active Perps margin collateral, Spot assets, locked Vaults/Earn capital (net of borrow debt), HYPE staking/cooldown queues, and claimable rewards.
 - **Standard & Unified Margin Native**: Reconciles shared Spot/Perps USDC collateral without double-counting total portfolio equity.
 - **Read + Act in One Dashboard**: Combines full six-layer asset visibility with 13 wallet-signed on-chain actions and ~0.4s incremental state sync.
 - **Zero-Backend & Browser-Verifiable**: Queries official Hyperliquid endpoints (`https://api.hyperliquid.xyz/info` and `https://rpc.hyperliquid.xyz/evm`) directly from the browser with no backend server or key custody.
