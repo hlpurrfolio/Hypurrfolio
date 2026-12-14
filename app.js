@@ -51,7 +51,7 @@ const trackedSections = navLinks
   .filter(Boolean);
 
 if ('IntersectionObserver' in window) {
-  document.documentElement.classList.add('js-ready');
+  const revealTargets = [...document.querySelectorAll('.reveal')];
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -64,7 +64,29 @@ if ('IntersectionObserver' in window) {
     { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
   );
 
-  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+  // Mark elements already in or above the viewport visible BEFORE enabling
+  // .js-ready so deferred script execution never hides painted content.
+  const revealAboveFold = () => {
+    const cutoff = window.innerHeight * 0.96;
+    revealTargets.forEach((el) => {
+      if (el.classList.contains('is-visible')) return;
+      if (el.getBoundingClientRect().top < cutoff) {
+        el.classList.add('is-visible');
+        revealObserver.unobserve(el);
+      }
+    });
+  };
+
+  revealAboveFold();
+  revealTargets.forEach((el) => {
+    if (!el.classList.contains('is-visible')) {
+      revealObserver.observe(el);
+    }
+  });
+  document.documentElement.classList.add('js-ready');
+  window.addEventListener('hashchange', () => {
+    window.requestAnimationFrame(revealAboveFold);
+  });
 
   const navObserver = new IntersectionObserver(
     (entries) => {
