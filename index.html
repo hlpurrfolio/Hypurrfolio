@@ -8,7 +8,7 @@
     <title>Hypurrfolio — Hyperliquid Portfolio &amp; Asset Dashboard</title>
     <meta
       name="description"
-      content="Zero-backend Hyperliquid portfolio dashboard. Inspect any 0x address or Live Demo across 6 asset layers with Unified Margin accounting and 13 direct L1 actions."
+      content="Zero-backend Hyperliquid dashboard. Inspect any 0x address across 6 layers, HIP-3 multi-DEX Perps, and sub-accounts with Unified Margin accounting."
     />
     <link rel="canonical" href="https://hypurrfolio.xyz/" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -107,9 +107,11 @@
             },
             "featureList": [
               "Watch-Only mode for any 0x address or Hyperliquid Explorer link, plus Live Mainnet Demo samples and shareable deep-links (?address=&tab=)",
+              "HIP-3 multi-DEX Perps inspection (read-only) with DEX filtering, Standard Idle DEX Collateral tracking, and Unified Margin shared USDC reconciliation",
+              "Sub-account inspection (Master, Combined, and individual sub-account scopes, read-only) with per-sub-account Standard and Unified mode detection across Perps and Spot",
               "Visual Capital Allocation and liquidity state breakdown (withdrawable cash, active margin collateral, Spot assets, locked Vaults/Earn, HYPE staking, and rewards)",
               "Unified asset breakdown across Spot, Perps, Earn, Vaults, Staking, and Rewards",
-              "13 direct on-chain L1 actions signed locally by your connected wallet",
+              "13 direct on-chain L1 actions signed locally by your connected wallet (Master account default DEX)",
               "Standard and Unified Margin collateral reconciliation without double-counting net equity",
               "Incremental balance and position state sync (~0.4s after action)",
               "Zero-backend, non-custodial browser architecture verifiable via DevTools"
@@ -151,7 +153,15 @@
                 "name": "How does Hypurrfolio handle Hyperliquid Unified Margin?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Hypurrfolio natively supports both Standard and Unified Margin accounts. Shared Spot and Perps USDC collateral is reconciled automatically so total portfolio net equity is never double-counted."
+                  "text": "Hypurrfolio natively supports both Standard and Unified Margin accounts. Shared Spot and Perps USDC collateral is reconciled automatically—including across active HIP-3 USDC DEXs—so total portfolio net equity is never double-counted."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Hypurrfolio support HIP-3 multi-DEX Perps and Hyperliquid sub-accounts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Hypurrfolio provides read-only inspection across active HIP-3 Perps DEXs (with DEX filtering, Standard Idle DEX Collateral tracking, and Unified Margin reconciliation) as well as Master, Combined, and individual sub-account scopes covering Perps and Spot. Vaults, Earn, Staking, Rewards, and all 13 wallet-signed L1 actions remain scoped to the Master account."
                 }
               },
               {
@@ -421,24 +431,25 @@
               <div class="coverage-body" id="pane-Perps" data-pane="Perps" role="tabpanel" hidden>
                 <div class="cov-col">
                   <span class="col-label">VIEWS &amp; TELEMETRY</span>
-                  <h3>Perpetual positions, margin, and triggers</h3>
+                  <h3>Main &amp; HIP-3 multi-DEX Perps, margin, and triggers</h3>
                   <p>
-                    Track every open perpetual position with size, entry/mark price, margin allocation, unrealized PnL,
-                    resting take-profit/stop-loss orders, and fill history.
+                    Track open perpetual positions across the main DEX and active HIP-3 DEXs (read-only) with DEX
+                    filtering, size, entry/mark price, margin allocation, Standard Idle DEX Collateral, unrealized PnL,
+                    and Master open orders &amp; fills.
                   </p>
                 </div>
                 <div class="cov-col">
-                  <span class="col-label">WALLET-SIGNED ACTIONS (02)</span>
+                  <span class="col-label">WALLET-SIGNED ACTIONS (02 · MASTER DEFAULT DEX)</span>
                   <ul class="dash-list">
-                    <li>Market close open perpetual positions from the row</li>
-                    <li>Cancel resting Perps limit or trigger orders</li>
+                    <li>Market close open Master default-DEX perpetual positions from the row</li>
+                    <li>Cancel resting Master Perps limit or trigger orders</li>
                   </ul>
                 </div>
                 <div class="cov-col cov-col-rule">
                   <span class="col-label">MARGIN &amp; STATE RULE</span>
                   <p>
-                    Closing a position triggers a ~0.4s delta refresh that updates margin, withdrawable USDC, and total
-                    equity in place.
+                    Standard mode sums main and HIP-3 DEX equity independently; Unified Margin reconciles shared USDC
+                    without double-counting. Closing a Master position refreshes state in ~0.4s.
                   </p>
                 </div>
               </div>
@@ -632,6 +643,12 @@
                   <td style="padding: 12px 14px;">No cross-layer breakdown</td>
                 </tr>
                 <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+                  <td style="padding: 12px 14px;">HIP-3 Multi-DEX &amp; Sub-Accounts</td>
+                  <td style="padding: 12px 14px;">HIP-3 Perps + Master / Combined / Sub scopes (read-only)</td>
+                  <td style="padding: 12px 14px;">Main DEX or single address only</td>
+                  <td style="padding: 12px 14px;">Separate DEX &amp; account switching</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
                   <td style="padding: 12px 14px;">Direct On-Chain L1 Actions</td>
                   <td style="padding: 12px 14px;">13 wallet-signed actions</td>
                   <td style="padding: 12px 14px;">Read-only (0 actions)</td>
@@ -738,7 +755,17 @@
               <summary>How does Hypurrfolio handle Hyperliquid Unified Margin?</summary>
               <p>
                 Hypurrfolio natively supports both Standard and Unified Margin accounts. Shared Spot and Perps USDC
-                collateral is reconciled automatically so total portfolio value is never double-counted.
+                collateral is reconciled automatically—including across active HIP-3 USDC DEXs—so total portfolio value is
+                never double-counted.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Does Hypurrfolio support HIP-3 multi-DEX Perps and Hyperliquid sub-accounts?</summary>
+              <p>
+                Yes. Hypurrfolio provides read-only inspection across active HIP-3 Perps DEXs (with DEX filtering,
+                Standard Idle DEX Collateral tracking, and Unified Margin reconciliation) as well as Master, Combined,
+                and individual sub-account scopes covering Perps and Spot. Vaults, Earn, Staking, Rewards, and all 13
+                wallet-signed L1 actions remain scoped to the Master account.
               </p>
             </details>
             <details class="faq-item">

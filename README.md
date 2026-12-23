@@ -29,6 +29,8 @@
 
 - **Zero-Wallet Lookup:** Paste any Hyperliquid `0x` address or Explorer URL (`https://app.hyperliquid.xyz/explorer/address/0x...`) to view live balances, positions, open orders, vaults, staking, and rewards immediately.
 - **Capital Allocation & Liquidity Breakdown:** Visual donut chart and reconciled 6-layer ledger separating withdrawable cash, active margin collateral, Spot assets, locked Vaults/Earn capital (net of debt), HYPE staking/cooldown queues, and claimable rewards.
+- **HIP-3 Multi-DEX Perps (Read-Only):** Inspect positions and collateral across the main DEX and active HIP-3 DEXs with DEX filtering, Standard Idle DEX Collateral tracking, and Unified Margin zero double-counting.
+- **Sub-Account Inspection (Read-Only):** Switch between **Master**, **Combined**, and individual **Sub-account** scopes across Perps and Spot with independent per-sub-account Standard/Unified mode detection (Vaults, Earn, Staking, Rewards, and L1 write actions remain Master-only).
 - **Shareable Deep-Links:** Share specific portfolio views via `https://app.hypurrfolio.xyz/?address=<0x>&tab=<layer>` (`spot`, `perps`, `earn`, `vaults`, `staking`, `rewards`). Wallet SDKs stay unloaded until you choose to connect and sign.
 
 ## Supported Coverage (6 Asset Layers · 13 Direct L1 Actions)
@@ -36,7 +38,7 @@
 | Asset Layer | Read Visibility | Direct Wallet-Signed Actions |
 | :--- | :--- | :--- |
 | **Spot** | Balances, open orders, fills, deposits & withdrawals | Market sell, cancel order, Spot ↔ Perps USDC transfer, withdraw USDC |
-| **Perps** | Positions, margin, entry/mark price, unrealized PnL | Market close position, cancel open Perps order |
+| **Perps** | Main & HIP-3 multi-DEX positions (read-only), DEX filter, Idle DEX Collateral, margin, entry/mark price, unrealized PnL | Market close position, cancel open Perps order (Master default DEX) |
 | **Earn** | Supply & borrow positions, collateral, debt, history | Deposit, withdraw, repay |
 | **Vaults** | HLP & vault equity, lock/unlock status, history | Redeem / withdraw vault equity |
 | **Staking** | Validator delegations, 7-day unbonding queue | Undelegate HYPE, withdraw unlocked stake |

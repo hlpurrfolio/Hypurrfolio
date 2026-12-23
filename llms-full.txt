@@ -21,7 +21,7 @@
 
 ## Supported Hyperliquid Coverage (6 Asset Layers · 13 Direct L1 Actions)
 - **Spot (4 actions)**: Balances, open orders, fills, deposits & withdrawals. Direct actions: market sell, cancel open Spot order, Spot ↔ Perps USDC transfer, withdraw USDC.
-- **Perps (2 actions)**: Open positions, margin, entry/mark price, unrealized PnL, orders & fills. Direct actions: market close position, cancel open Perps order.
+- **Perps (2 actions)**: Open positions across the main DEX and active HIP-3 multi-DEX Perps (read-only), DEX filtering, Standard Idle DEX Collateral, margin, entry/mark price, unrealized PnL, orders & fills. Direct actions (Master default DEX): market close position, cancel open Perps order.
 - **Earn (3 actions)**: Supply & borrow positions, collateral, debt, history. Direct actions: deposit, withdraw, repay.
 - **Vaults (1 action)**: Active vault equity (including HLP), lock/unlock status, deposit/redeem history. Direct action: redeem / withdraw equity.
 - **Staking (2 actions)**: Validator delegations, withdrawable HYPE, 7-day unbonding queue. Direct actions: undelegate HYPE, withdraw unlocked stake.
@@ -30,7 +30,9 @@
 ## Key Differentiators
 - **Watch-Only, Live Demo & Shareable Deep-Links**: Inspect any Hyperliquid `0x` address or pasted Hyperliquid Explorer URL without connecting a wallet, open built-in Live Mainnet Demo samples (Unified Account & Standard Account), and share read-only deep-links (`?address=<0x>&tab=<layer>`). Wallet connection SDKs load on demand only when signing.
 - **Capital Allocation & Liquidity Breakdown**: Visual donut chart and reconciled 6-layer ledger separating withdrawable liquid cash, active Perps margin collateral, Spot assets, locked Vaults/Earn capital (net of borrow debt), HYPE staking/cooldown queues, and claimable rewards—with one-click drill-down into each layer.
-- **Standard & Unified Margin Native**: Reconciles shared Spot/Perps USDC collateral without double-counting total portfolio equity.
+- **HIP-3 Multi-DEX Perps (Read-Only)**: Inspect positions and collateral across the main DEX and active HIP-3 DEXs with DEX filtering, independent Standard Idle DEX Collateral tracking, and Unified Margin shared USDC reconciliation.
+- **Sub-Account Scope Switching (Read-Only)**: Switch seamlessly between Master, Combined (Master + sub-accounts), and individual sub-account views across Perps and Spot, with independent Standard/Unified account-mode detection per sub-account. Vaults, Earn, Staking, Rewards, and L1 write actions remain isolated to the Master account.
+- **Standard & Unified Margin Native**: Reconciles shared Spot/Perps USDC collateral (including across HIP-3 USDC DEXs) without double-counting total portfolio equity.
 - **Read + Act in One Dashboard**: Combines full six-layer asset visibility with 13 wallet-signed on-chain actions and ~0.4s incremental state sync.
 - **Zero-Backend & Browser-Verifiable**: Queries official Hyperliquid endpoints (`https://api.hyperliquid.xyz/info` and `https://rpc.hyperliquid.xyz/evm`) directly from the browser with no backend server or key custody.
 
@@ -49,10 +51,11 @@
 - **Data Sources**: Reads public Hyperliquid L1 state directly from `https://api.hyperliquid.xyz/info` and `https://rpc.hyperliquid.xyz/evm`. No proprietary indexing backend, user database, or account registration.
 - **Signing Model**: All 13 write actions are constructed locally in the browser and signed by the user's connected wallet via standard EIP-712 / Hyperliquid L1 signing before being submitted directly to Hyperliquid endpoints.
 
-## Unified Margin Accounting Rules (Summary)
-- On Hyperliquid Standard accounts, Spot balances and Perps account equity are held in separate buckets.
-- On Hyperliquid Unified Margin accounts, USDC held in Spot simultaneously serves as shared Perps margin collateral.
+## Unified Margin, HIP-3 Multi-DEX & Sub-Account Accounting Rules (Summary)
+- On Hyperliquid Standard accounts, Spot balances and Perps account equity are held in separate buckets; across HIP-3 DEXs, each DEX holds independent equity and idle collateral (surfaced in the Idle DEX Collateral view) summed without overlap.
+- On Hyperliquid Unified Margin accounts, USDC held in Spot simultaneously serves as shared Perps margin collateral across the main DEX and active HIP-3 USDC DEXs.
 - Naive portfolio trackers add Spot USDC and Perps Account Value together, double-counting shared collateral. Hypurrfolio detects account margin mode, reconciles shared USDC collateral so reported net equity is never double-counted, and visualizes capital state across withdrawable cash, active margin collateral, locked Vaults/Earn, and HYPE staking.
+- Sub-account inspection supports Master, Combined, and individual sub-account scopes for Perps and Spot, detecting each sub-account's Standard or Unified mode independently. HIP-3 positions and sub-account views are strictly read-only; Vaults, Earn, Staking, Rewards, and all 13 wallet-signed L1 actions remain scoped to the Master account's default DEX.
 
 ## Comparison Overview
 - **vs. Read-Only Trackers (e.g., Hyperfolio, DeBank, mobile watchers)**: Read-only trackers only display balances and often miscalculate Unified Margin net equity. Hypurrfolio reconciles all 6 native Hyperliquid layers and lets users execute 13 direct wallet-signed L1 actions from the same dashboard.
