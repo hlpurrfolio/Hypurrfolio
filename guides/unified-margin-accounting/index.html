@@ -8,15 +8,15 @@
     <title>Hyperliquid Unified Margin Accounting — Hypurrfolio</title>
     <meta
       name="description"
-      content="Learn how Hyperliquid Unified Margin works across Perps and Spot. Track collateral, margin health, and L1 account risk directly from your browser."
+      content="Learn how Hyperliquid Unified Margin works across Spot, Perps, and HIP-3 DEXs—stop double-counting shared USDC and uPnL via the official /info API."
     />
     <link rel="canonical" href="https://hypurrfolio.xyz/guides/unified-margin-accounting/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Hypurrfolio" />
-    <meta property="og:title" content="How Hyperliquid Unified Margin Accounting Works" />
+    <meta property="og:title" content="How Hyperliquid Unified Margin Accounting Works (Zero Double-Counting Guide)" />
     <meta
       property="og:description"
-      content="Why shared Spot and Perps USDC collateral is frequently double-counted on Hyperliquid Unified Margin accounts, and how Hypurrfolio calculates true net equity."
+      content="Mainnet-verified rules for Hyperliquid Unified Margin accounting: why Spot USDC already includes Perps uPnL, how tokenToAvailableAfterMaintenance works, and how to reconcile all 6 layers."
     />
     <meta property="og:url" content="https://hypurrfolio.xyz/guides/unified-margin-accounting/" />
     <meta property="og:image" content="https://hypurrfolio.xyz/og-preview.png" />
@@ -26,9 +26,10 @@
     <meta name="twitter:title" content="How Hyperliquid Unified Margin Accounting Works" />
     <meta
       name="twitter:description"
-      content="How Hypurrfolio reconciles shared Spot and Perps USDC collateral without double-counting."
+      content="Stop double-counting shared USDC and unrealized PnL on Hyperliquid Unified Margin accounts. Full /info API field contract and TypeScript reconciliation guide."
     />
     <meta name="twitter:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,11 +58,18 @@
           {
             "@type": "TechArticle",
             "headline": "How Hyperliquid Unified Margin Accounting Works",
-            "description": "Why third-party Hyperliquid portfolio trackers often double-count Spot and Perps USDC on Unified Margin accounts, and how Hypurrfolio reconciles true net equity.",
+            "description": "Mainnet-verified engineering guide to Hyperliquid Unified Margin (unifiedAccount) accounting: stopping shared USDC and unrealized PnL double-counting across Spot, Perps, HIP-3 multi-DEXs, Earn, Vaults, Staking, and Rewards via the official /info API.",
             "datePublished": "2026-12-07",
             "dateModified": "2026-12-25",
+            "proficiencyLevel": "Expert",
+            "about": [
+              "Hyperliquid Unified Margin",
+              "Hyperliquid /info API",
+              "HIP-3 Multi-DEX Perpetuals",
+              "Non-Custodial DeFi Portfolio Accounting"
+            ],
             "image": "https://hypurrfolio.xyz/og-preview.png",
-            "author": { "@type": "Organization", "name": "Hypurrfolio" },
+            "author": { "@type": "Organization", "name": "Hypurrfolio", "url": "https://hypurrfolio.xyz/" },
             "publisher": { "@type": "Organization", "name": "Hypurrfolio", "url": "https://hypurrfolio.xyz/" },
             "mainEntityOfPage": "https://hypurrfolio.xyz/guides/unified-margin-accounting/"
           },
@@ -75,6 +83,59 @@
                 "position": 3,
                 "name": "Unified Margin Accounting",
                 "item": "https://hypurrfolio.xyz/guides/unified-margin-accounting/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why do portfolio trackers double-count USDC on Hyperliquid Unified Margin accounts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "On a Hyperliquid Unified Account (unifiedAccount), Spot USDC serves directly as shared collateral for Perpetual positions across the main DEX and USDC-collateralized HIP-3 DEXs. Both spotClearinghouseState and clearinghouseState reference that same pool, so naively summing Spot USDC plus Perps accountValue counts your collateral twice."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should you add Perps unrealized PnL on top of Spot USDC on a Unified Account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Mainnet delta verification proves that on Hyperliquid unifiedAccount addresses, spotClearinghouseState.balances[USDC].total already incorporates live Perps unrealized PnL across the main DEX and shared USDC HIP-3 DEXs. Adding perpsUnrealizedPnl on top of spotUsdcTotal double-counts your unrealized PnL."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is my Hyperliquid withdrawable USDC lower than Spot total minus hold?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "On a Unified Account, active Perpetual maintenance margin constrains how much shared Spot USDC can actually leave the account. Use the top-level tokenToAvailableAfterMaintenance field from spotClearinghouseState rather than total minus hold, and check for resting limit orders, Earn borrow collateral, HLP lockups, and the 7-day HYPE unbonding queue."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the official Hyperliquid portfolio API already include HLP Vault equity?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The official portfolio endpoint accountValueHistory series already includes Spot balances, Perps unrealized PnL, and Vault equity (including HLP). Never add userVaultEquities on top of the official portfolio total, or Vault capital will be counted twice. Staking and Borrow/Lend debt still require independent reconciliation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How should HIP-3 multi-DEX Perps collateral be reconciled in Standard vs. Unified mode?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Standard mode (default or disabled), each active HIP-3 DEX holds an independent collateral bucket—including Standard Idle DEX Collateral with zero open positions—that should be priced by allPerpMetas[i].collateralToken and summed without overlap. In Unified mode, USDC-collateralized HIP-3 DEXs share Spot USDC and must never be added on top of spotUsdcTotal."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens if an account uses portfolioMargin or userAbstraction fails to load?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Never fall back silently to Standard mode when userAbstraction fails or returns portfolioMargin or dexAbstraction. Hypurrfolio and its open-source l1-snapshot.mjs CLI fail closed by excluding Perps equity from the aggregated total and marking the snapshot partial until the account abstraction mode is confirmed."
+                }
               }
             ]
           }
@@ -97,7 +158,7 @@
         </nav>
         <div class="topbar-right">
           <a class="quiet-link" href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="btn btn-primary" href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
+          <a class="btn btn-primary" href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
         </div>
       </div>
     </header>
@@ -112,44 +173,647 @@
       </nav>
 
       <h1>How Hyperliquid Unified Margin Accounting Works</h1>
+
+      <div class="article-trust-bar">
+        <span>Last updated: <time datetime="2026-12-25">2026-12-25</time></span>
+        <span class="trust-dot" aria-hidden="true">·</span>
+        <span class="trust-badge">Verified against Hyperliquid Mainnet /info API</span>
+        <span class="trust-dot" aria-hidden="true">·</span>
+        <span>11 min read</span>
+      </div>
+
       <p class="article-lead">
-        On Hyperliquid Unified Margin accounts, Spot and Perps share the same USDC collateral pool. Naive portfolio
-        trackers sum both endpoints and inflate your reported net worth. Here is how accurate reconciliation works.
+        <strong>Hyperliquid Unified Margin (<code>unifiedAccount</code>)</strong> merges Spot USDC and Perpetual margin
+        into a single shared collateral pool across the main DEX and USDC-collateralized HIP-3 DEXs—meaning naive
+        portfolio trackers that sum Spot USDC plus Perps <code>accountValue</code> double-count collateral, while
+        semi-naive scripts that add Perps unrealized PnL on top of Spot USDC double-count every dollar of open profit or
+        loss.
       </p>
 
-      <article class="article-body">
-        <h2>Standard vs. Unified Margin on Hyperliquid</h2>
+      <aside class="tldr-box" aria-label="Answer-First Summary">
+        <span class="tldr-kicker">Answer-First Summary (Reconciliation Rules)</span>
         <p>
-          In a <strong>Standard</strong> Hyperliquid account, Spot USDC and Perps margin live in separate buckets. You
-          explicitly transfer USDC between Spot and Perps, so summing Spot USDC plus Perps account value yields your
-          true USDC equity.
+          To compute accurate net equity and true withdrawable liquidity directly from
+          <code>POST https://api.hyperliquid.xyz/info</code> with zero backend:
+        </p>
+        <ul>
+          <li>
+            <strong>Always query <code>userAbstraction</code> first:</strong> Branch strictly on
+            <code>unifiedAccount</code> vs. Standard (<code>default</code> / <code>disabled</code>). Fail closed if the
+            query errors or returns <code>portfolioMargin</code> / <code>dexAbstraction</code>.
+          </li>
+          <li>
+            <strong>Under <code>unifiedAccount</code>, count shared Spot USDC once—and do not add uPnL:</strong>
+            Mainnet delta testing confirms <code>spotClearinghouseState</code> USDC <code>total</code> already reflects
+            live Perps unrealized PnL across shared USDC DEXs. Use <code>sharedPool = spotUsdcTotal</code>.
+          </li>
+          <li>
+            <strong>Read <code>tokenToAvailableAfterMaintenance</code> for liquid cash:</strong> Do not use
+            <code>total - hold</code> as withdrawable USDC when Perpetual positions are open.
+          </li>
+          <li>
+            <strong>Never stack <code>userVaultEquities</code> onto <code>portfolio</code>:</strong> The official
+            <code>portfolio</code> time series already includes Vault equity (including HLP), whereas HYPE Staking and
+            Earn Borrow/Lend debt require dedicated reconciliation.
+          </li>
+        </ul>
+      </aside>
+
+      <nav class="article-toc" aria-label="Table of contents">
+        <span class="article-toc-title">In This Guide</span>
+        <ol>
+          <li><a href="#standard-vs-unified">Standard vs. Unified Account</a></li>
+          <li><a href="#query-user-abstraction">Step 1: Query userAbstraction First</a></li>
+          <li><a href="#upnl-double-count-trap">The Second Bug: uPnL Double-Counting</a></li>
+          <li><a href="#withdrawable-vs-equity">Why total - hold Lies on Liquidity</a></li>
+          <li><a href="#hip3-and-six-layers">HIP-3 Multi-DEX &amp; All 6 L1 Layers</a></li>
+          <li><a href="#typescript-reconciliation">Audited TypeScript &amp; CLI Verification</a></li>
+          <li><a href="#scope-and-boundaries">Scope &amp; Honest Accounting Boundaries</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+        </ol>
+      </nav>
+
+      <article class="article-body">
+        <h2 id="standard-vs-unified">1. Standard vs. Unified Account: Why Shared USDC Gets Double-Counted</h2>
+        <p>
+          Hyperliquid supports multiple account abstraction modes that fundamentally change how Spot and Perpetual
+          balances relate on L1. On a legacy Standard account, Spot USDC and Perps margin live in separate accounting
+          buckets; on a Unified Account, Spot USDC acts directly as shared collateral for Perpetual positions, causing
+          <code>Spot USDC + Perps accountValue</code> sums to inflate net worth by up to 100% of active collateral.
         </p>
         <p>
-          In a <strong>Unified Margin</strong> account, Spot USDC serves directly as collateral for open perpetual
-          positions. Because both the Spot clearinghouse state and the Perps clearinghouse state reference that shared
-          USDC pool, naively adding both totals counts the same dollars twice.
+          If you have ever pasted an active Hyperliquid address into a generic portfolio tracker or written a quick
+          PnL script against <code>api.hyperliquid.xyz/info</code>, you have almost certainly encountered one of two
+          symptoms: phantom equity spikes whenever you hold USDC alongside Perps positions, or a "MAX" withdrawable
+          number that immediately rejects on-chain. Both bugs stem from assuming every Hyperliquid address behaves like
+          a legacy isolated-bucket Standard account.
         </p>
 
-        <h2>Why Withdrawable Balance Differs From Total Equity</h2>
-        <p>Even when total portfolio equity is reconciled, withdrawable USDC is typically lower because of:</p>
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Accounting Dimension</th>
+                <th>Standard Account (<code>default</code> / <code>disabled</code>)</th>
+                <th>Unified Account (<code>unifiedAccount</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>USDC Collateral Pool</strong></td>
+                <td>Spot USDC and Perps USDC live in <strong>separate buckets</strong>; explicit <code>usdClassTransfer</code> moves cash between them.</td>
+                <td>Spot USDC acts <strong>directly as shared collateral</strong> across the main Perps DEX and USDC-collateralized HIP-3 DEXs.</td>
+              </tr>
+              <tr>
+                <td><strong>Naive Sum (<code>Spot USDC + Perps AV</code>)</strong></td>
+                <td>Accurate for isolated Spot + Perps USDC buckets.</td>
+                <td><strong>Double-counts shared USDC collateral</strong> (often inflating reported equity by +30% to +100%).</td>
+              </tr>
+              <tr>
+                <td><strong>Perps Unrealized PnL (uPnL)</strong></td>
+                <td>Included inside each DEX's <code>marginSummary.accountValue</code>, separate from Spot USDC.</td>
+                <td><strong>Already reflected inside <code>spotClearinghouseState</code> USDC <code>total</code></strong> for shared USDC DEXs.</td>
+              </tr>
+              <tr>
+                <td><strong>HIP-3 Multi-DEX Collateral</strong></td>
+                <td>Each HIP-3 DEX holds independent equity and potential <strong>Idle DEX Collateral</strong>; sum across active DEXs.</td>
+                <td>USDC-collateralized HIP-3 DEXs draw from the same Spot USDC pool; never add their <code>accountValue</code> onto Spot USDC.</td>
+              </tr>
+              <tr>
+                <td><strong>Spot ↔ Perps Transfer</strong></td>
+                <td>Required before using Spot USDC as Perps margin or bridging Perps USDC out via Spot.</td>
+                <td>Not applicable—funds are already unified in one pool.</td>
+              </tr>
+              <tr>
+                <td><strong>True Withdrawable Liquidity</strong></td>
+                <td><code>Spot free USDC + clamped Perps withdrawable</code> across active DEXs.</td>
+                <td>Constrained by protocol-computed <code>tokenToAvailableAfterMaintenance</code> after open Perps margin and holds.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="query-user-abstraction">2. Step 1: Query <code>userAbstraction</code> Before Summing Anything</h2>
+        <p>
+          Before aggregating a single dollar of Hyperliquid equity, query <code>{"type": "userAbstraction", "user": "0x..."}</code>
+          from the official Info API. Never coerce a failed, stale, or unrecognized mode response into
+          <code>"default"</code>; silent fallback to Standard mode during a transient network error immediately triggers
+          2x balance spikes on Unified Account wallets.
+        </p>
+
+        <pre><code>curl -s -X POST https://api.hyperliquid.xyz/info \
+  -H "Content-Type: application/json" \
+  -d '{
+    "type": "userAbstraction",
+    "user": "0x24fb6523036ebcb3cc51deff138066dccf6bed0f"
+  }'</code></pre>
+
+        <p>
+          The endpoint returns a raw JSON string describing the address's active abstraction contract. Production
+          accounting code must explicitly handle all five protocol values rather than a binary boolean check:
+        </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th><code>userAbstraction</code> Value</th>
+                <th>Protocol Meaning</th>
+                <th>Safe Accounting Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>"default"</code> / <code>"disabled"</code></td>
+                <td>Standard Account (separate Spot and per-DEX Perps pools)</td>
+                <td>Sum Spot USDC and each active Perps DEX's USD-converted <code>accountValue</code> independently.</td>
+              </tr>
+              <tr>
+                <td><code>"unifiedAccount"</code></td>
+                <td>Unified Margin Account (shared Spot/Perps USDC pool)</td>
+                <td>Use <code>spotUsdcTotal</code> as the shared USDC pool (preserve negative balances); do not add Perps <code>accountValue</code> or shared-DEX uPnL.</td>
+              </tr>
+              <tr>
+                <td><code>"portfolioMargin"</code></td>
+                <td>Portfolio Margin abstraction (multi-asset cross-collateral &amp; borrow)</td>
+                <td><strong>Fail closed</strong> unless full Portfolio Margin collateral haircuts and borrow states are implemented; do not treat as Standard.</td>
+              </tr>
+              <tr>
+                <td><code>"dexAbstraction"</code></td>
+                <td>Specialized DEX abstraction mode</td>
+                <td><strong>Fail closed</strong>; surface mode badge and exclude Perps aggregation rather than guessing.</td>
+              </tr>
+              <tr>
+                <td><em>Network error / invalid</em></td>
+                <td>Unconfirmed account mode</td>
+                <td>Mark snapshot <code>partial</code>, keep Spot visible, exclude Perps from total, and block positive write-action MAX shortcuts.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-box callout-warn">
+          <span class="callout-title">Sub-Account Caveat: Per-Sub-Account Mode Detection</span>
+          <p>
+            Hyperliquid sub-accounts do not automatically inherit the master account's abstraction mode. A
+            <code>unifiedAccount</code> master wallet frequently owns legacy <code>default</code> sub-accounts (or vice
+            versa). When querying <code>subAccounts2</code>, read each sub-account's own <code>abstraction</code> field
+            (omitted means <code>"default"</code> per the SDK contract) and reconcile each sub-account independently
+            before summing Combined Net Equity.
+          </p>
+        </div>
+
+        <h2 id="upnl-double-count-trap">3. The Second Bug Most Scripts Miss: Double-Counting Unrealized PnL</h2>
+        <p>
+          Fixing the obvious <code>Spot USDC + Perps accountValue</code> bug is only half the battle. A subtler error
+          breaks many custom scripts: dropping <code>perpsAccountValue</code> and writing
+          <code>spotUsdcTotal + perpsUnrealizedPnl</code>. Controlled mainnet delta experiments prove that under
+          <code>unifiedAccount</code>, Hyperliquid's clearing engine already settles live Perps unrealized PnL into
+          <code>spotClearinghouseState</code> USDC <code>total</code> in real time.
+        </p>
+        <p>
+          To verify this empirically rather than relying on assumptions, we ran four consecutive synchronized mainnet
+          snapshots (12 seconds apart) on a live <code>unifiedAccount</code> address holding 9 open perpetual positions
+          across both the main DEX (5 positions) and the HIP-3 <code>xyz</code> DEX (4 positions), with
+          <strong>zero trades (<code>szi</code> unchanged) and zero deposits or withdrawals</strong> across the entire
+          window, and zero non-USDC Spot, Vault, Earn, or Staking balances:
+        </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Controlled Mainnet Interval</th>
+                <th><code>Δ totalPerpUpnl</code> (Main + <code>xyz</code>)</th>
+                <th><code>Δ spotUsdcTotal</code></th>
+                <th><code>Δ totalPerpAv</code></th>
+                <th><code>Δ portfolio.day</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Snapshot #0 → #1 (positive tick)</td>
+                <td><strong>+$1.34</strong></td>
+                <td><strong>+$1.33</strong></td>
+                <td>+$1.33</td>
+                <td>+$1.34</td>
+              </tr>
+              <tr>
+                <td>Snapshot #1 → #2 (negative tick)</td>
+                <td><strong>-$4.45</strong></td>
+                <td><strong>-$4.44</strong></td>
+                <td>-$4.44</td>
+                <td>-$4.45</td>
+              </tr>
+              <tr>
+                <td>Snapshot #2 → #3 (negative tick)</td>
+                <td><strong>-$8.27</strong></td>
+                <td><strong>-$8.27</strong></td>
+                <td>-$8.27</td>
+                <td>-$8.26</td>
+              </tr>
+              <tr>
+                <td><strong>Cumulative #0 → #3</strong></td>
+                <td><strong>-$11.38</strong></td>
+                <td><strong>-$11.38</strong></td>
+                <td><strong>-$11.38</strong></td>
+                <td><strong>-$11.37</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          The identity <code>ΔspotUsdcTotal ≡ ΔtotalPerpUpnl</code> held to the cent across every interval—including a
+          second multi-DEX mainnet test with negative Main Perps uPnL (<code>-$607</code> to <code>-$779</code>) and
+          large positive HIP-3 <code>xyz</code> uPnL (<code>+$22,495</code> to <code>+$22,700</code>). On that larger
+          account, summing <code>spotUsdcTotal + spotNonUsdcUsd + stakingUsd</code> produced <strong>$223,678.22</strong>
+          against the official <code>portfolio.day</code> reference of <strong>$223,712.35</strong> (a 0.015% price-tick
+          difference), whereas adding <code>+ perpsUpnlUsd</code> inflated reported net worth to
+          <strong>$245,690.51</strong>—an error of <strong>+$21,978</strong>.
+        </p>
+
+        <div class="callout-box">
+          <span class="callout-title">Production Reconciliation Invariant (Unified Account)</span>
+          <p>
+            For any confirmed <code>unifiedAccount</code> address, set <code>sharedPool = spotUsdcTotal</code> (falling
+            back to <code>perpsAccountValue</code> only if the Spot request fails, while marking the snapshot
+            <code>partial</code>). Display <code>perpsUpnlUsd</code> as a secondary risk/performance annotation inside
+            Active Collateral—<strong>never add it back into <code>netEquityUsd</code></strong>. Also preserve negative
+            <code>spotUsdcTotal</code> values as a <code>negativeEquityDeficitUsd</code> deduction rather than clamping
+            at zero.
+          </p>
+        </div>
+
+        <h2 id="withdrawable-vs-equity">4. Why <code>total - hold</code> Is Not Your True Withdrawable Balance</h2>
+        <p>
+          Even when total portfolio net equity is reconciled cleanly, spendable cash is almost always lower than
+          <code>balances[].total - balances[].hold</code> on a Unified Account. Because open perpetual positions consume
+          cross-domain maintenance margin against the shared Spot USDC pool, accurate dashboards must separate total
+          equity into <strong>Liquid Cash</strong> and <strong>Active Collateral</strong> using the protocol's
+          <code>tokenToAvailableAfterMaintenance</code> field.
+        </p>
+
+        <pre><code>curl -s -X POST https://api.hyperliquid.xyz/info \
+  -H "Content-Type: application/json" \
+  -d '{
+    "type": "spotClearinghouseState",
+    "user": "0x24fb6523036ebcb3cc51deff138066dccf6bed0f"
+  }'</code></pre>
+
+        <p>Inspect three distinct fields in the JSON payload and preserve each one separately during normalization:</p>
+        <ol>
+          <li>
+            <strong><code>balances[].total</code>:</strong> Total token units owned in Spot. For USDC (token ID
+            <code>0</code>) on a Unified Account, this is the entire shared collateral pool (already including live
+            Perps uPnL on USDC DEXs).
+          </li>
+          <li>
+            <strong><code>balances[].spotHold</code> vs. <code>balances[].hold</code>:</strong> Funds committed to
+            resting Spot orders or protocol holds. When <code>spotHold</code> is present, prefer it over generic
+            <code>hold</code> so Perps collateral reservations are not confused with Spot limit order holds.
+          </li>
+          <li>
+            <strong>Top-level <code>tokenToAvailableAfterMaintenance</code>:</strong> An array of
+            <code>[tokenId, decimalString]</code> tuples (for example, <code>[[0, "919401.12"]]</code> for USDC).
+            Hyperliquid's risk engine pre-computes this figure after accounting for active Perpetual maintenance margin
+            across your positions.
+          </li>
+        </ol>
+
+        <p>
+          With <code>spotUsdcAvail = min(positivePool, tokenToAvailableAfterMaintenance[0])</code>, your shared USDC
+          pool splits cleanly with exact conservation:
+        </p>
         <ul>
-          <li><strong>Active Perps margin:</strong> Collateral reserved to maintain open perpetual positions.</li>
-          <li><strong>Resting Spot &amp; Perps orders:</strong> USDC committed to open limit buy orders.</li>
-          <li><strong>Vault lockups &amp; HYPE unbonding:</strong> Capital in HLP vaults or the 7-day staking cooldown queue.</li>
+          <li><strong>Liquid Cash (Withdrawable):</strong> <code>liquidCashUsd = spotUsdcAvail</code></li>
+          <li>
+            <strong>Active Collateral &amp; Holds:</strong>
+            <code>activeCollateralUsd = max(0, positivePool - liquidCashUsd)</code> (captures Perps maintenance margin
+            plus resting Spot order holds without losing or inventing a single cent).
+          </li>
         </ul>
 
-        <h2>How Hypurrfolio Reconciles Your Account</h2>
+        <h2 id="hip3-and-six-layers">5. Reconciling HIP-3 Multi-DEX Perps and All 6 Native Asset Layers</h2>
         <p>
-          Hypurrfolio detects account mode natively from Hyperliquid’s API state. Under Unified Margin, shared USDC is
-          counted once, Perps unrealized PnL is layered on top cleanly, and withdrawable USDC is displayed separately
-          from locked margin. After any close, transfer, or claim, affected balances sync incrementally in ~0.4 seconds.
+          Full-stack Hyperliquid accounts span six independent native L1 layers plus multi-DEX HIP-3 perpetual markets
+          (such as Trade[XYZ] equity and index perpetuals). Accurate portfolio accounting requires discovering active
+          HIP-3 DEXs via <code>perpDexs</code> + <code>allPerpMetas</code>, pricing collateral tokens dynamically, and
+          avoiding the official <code>portfolio</code> endpoint's Vault double-count trap.
         </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Asset Layer</th>
+                <th>Official <code>/info</code> Request <code>type</code></th>
+                <th>Accounting Rule &amp; Common Pitfall</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Spot</strong></td>
+                <td><code>spotClearinghouseState</code> + <code>spotMeta</code> + <code>allMids</code></td>
+                <td>USDC (token <code>0</code>) is the shared pool under <code>unifiedAccount</code>. Price non-USDC tokens via Spot-USDC pair mids; mark unpriced tokens explicitly rather than valuing at <code>$0</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Perps &amp; HIP-3</strong></td>
+                <td><code>perpDexs</code> + <code>allPerpMetas</code> + <code>clearinghouseState</code> (per active <code>dex</code>)</td>
+                <td>Filter out delisted-only zombie DEXs using <code>universe[].isDelisted</code>. Map each DEX's <code>collateralToken</code> from <code>allPerpMetas[i]</code>. In Standard mode, track <strong>Idle DEX Collateral</strong> (positive AV, 0 positions) and sum across DEXs.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Earn (Borrow/Lend)</strong></td>
+                <td><code>borrowLendUserState</code></td>
+                <td>Read <code>tokenToState[].supply.value</code> (gross asset) and <code>borrow.value</code> (liability deducted from net equity). Withdrawals also depend on reserve liquidity and <code>healthFactor</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Vaults (incl. HLP)</strong></td>
+                <td><code>userVaultEquities</code> (+ <code>vaultDetails</code>)</td>
+                <td>Sum <code>equity</code> and inspect <code>lockedUntilTimestamp</code> / <code>lockupUntil</code> to separate locked vs. redeemable capital. <strong>Trap:</strong> Never add Vault equity on top of <code>portfolio.day</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>5. HYPE Staking</strong></td>
+                <td><code>delegatorSummary</code> + <code>delegations</code></td>
+                <td>Include <code>delegated + undelegated + totalPendingWithdrawal</code> (7-day unbonding queue) priced at live HYPE mid, while displaying cooldown funds separately from liquid Spot HYPE.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Referral Rewards</strong></td>
+                <td><code>referral</code></td>
+                <td>Read <code>unclaimedRewards</code> as claimable USDC until settled on-chain; do not assume unclaimed rebates appear inside Spot USDC.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>The Official <code>portfolio</code> Endpoint Trap</h3>
+        <p>
+          Hyperliquid's <code>{"type": "portfolio", "user": "0x..."}</code> endpoint returns 15-minute (and
+          deposit/withdrawal-triggered) historical equity series across <code>day</code>, <code>week</code>,
+          <code>month</code>, <code>allTime</code>, and <code>perp*</code> windows. Per Hyperliquid's documentation and
+          mainnet verification on the official reference address <code>0x677d831aef5328190852e24f13c46cac05f984e7</code>,
+          the broad <code>accountValueHistory</code> series <strong>already includes Vault equity (including HLP)</strong>
+          alongside Spot and Perps unrealized PnL.
+        </p>
+        <p>
+          Use <code>portfolio</code> as a historical curve or sanity-check reference—never add
+          <code>userVaultEquities</code> on top of it, and never assume it automatically reflects every HYPE Staking
+          delegation, Borrow/Lend liability, or unclaimed referral rebate.
+        </p>
+
+        <h3>HIP-3 Non-USDC Collateral Guardrail Under Unified Mode</h3>
+        <p>
+          Not every HIP-3 DEX settles in USDC; some builder-deployed DEXs specify alternative collateral tokens via
+          <code>allPerpMetas[i].collateralToken</code>. While Standard mode sums each DEX's USD-priced collateral
+          independently without ambiguity, cross-DEX non-USDC collateral sharing under <code>unifiedAccount</code>
+          cannot safely be assumed 1:1 with Spot USDC. Hypurrfolio enforces a fail-closed rule: if an active non-USDC
+          HIP-3 DEX appears on a Unified Account, it is surfaced transparently in the Perps view and excluded from
+          aggregated net equity with a partial-reconciliation warning until confirmed.
+        </p>
+
+        <h2 id="typescript-reconciliation">6. Audited Zero-Backend TypeScript Formula &amp; Open-Source CLI</h2>
+        <p>
+          The following zero-dependency TypeScript snippet mirrors the audited production reconciliation logic used in
+          Hypurrfolio and its open-source CLI. You can paste it into Node.js 20+ or a browser DevTools console to verify
+          any public Hyperliquid <code>0x</code> address directly against official endpoints.
+        </p>
+
+        <pre><code>const INFO_URL = "https://api.hyperliquid.xyz/info";
+
+async function hlInfo&lt;T&gt;(body: Record&lt;string, unknown&gt;): Promise&lt;T&gt; {
+  const res = await fetch(INFO_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`Hyperliquid /info HTTP ${res.status}`);
+  return (await res.json()) as T;
+}
+
+export async function reconcileHyperliquidMaster(user: string) {
+  const [mode, spot, mainPerps, vaults, staking, referral] = await Promise.all([
+    hlInfo&lt;string&gt;({ type: "userAbstraction", user }),
+    hlInfo&lt;any&gt;({ type: "spotClearinghouseState", user }),
+    hlInfo&lt;any&gt;({ type: "clearinghouseState", user }),
+    hlInfo&lt;any[]&gt;({ type: "userVaultEquities", user }),
+    hlInfo&lt;any&gt;({ type: "delegatorSummary", user }),
+    hlInfo&lt;any&gt;({ type: "referral", user }),
+  ]);
+
+  const isUnified = mode === "unifiedAccount";
+  const isStandard = mode === "default" || mode === "disabled";
+
+  const spotUsdc = (spot.balances ?? []).find((b: any) =&gt; b.coin === "USDC" || b.token === 0);
+  const spotUsdcTotal = Number(spotUsdc?.total ?? 0);
+
+  // Prefer protocol-computed tokenToAvailableAfterMaintenance for true spendable USDC
+  const maintMap = new Map&lt;number, string&gt;(spot.tokenToAvailableAfterMaintenance ?? []);
+  const maintAvail = spotUsdc ? Number(maintMap.get(spotUsdc.token) ?? NaN) : NaN;
+  const fallbackHold = Number(spotUsdc?.spotHold ?? spotUsdc?.hold ?? 0);
+  const spotUsdcAvail = Number.isFinite(maintAvail)
+    ? Math.min(Math.max(0, spotUsdcTotal), Math.max(0, maintAvail))
+    : Math.max(0, Math.max(0, spotUsdcTotal) - fallbackHold);
+
+  const perpAccountValue = Number(mainPerps.marginSummary?.accountValue ?? 0);
+  const perpWithdrawable = Math.max(0, Number(mainPerps.withdrawable ?? 0));
+  const perpUnrealizedPnl = (mainPerps.assetPositions ?? []).reduce(
+    (sum: number, entry: any) =&gt; sum + Number(entry?.position?.unrealizedPnl ?? 0),
+    0
+  );
+
+  // Core zero-double-count rule:
+  // - Unified: spotUsdcTotal ALREADY reflects live Perps uPnL across shared USDC DEXs.
+  // - Standard: Spot USDC and Perps accountValue are separate pools.
+  // - Unsupported/unknown (e.g. portfolioMargin): fail closed, exclude Perps equity.
+  let liquidCashUsd = 0;
+  let activeCollateralUsd = 0;
+  let negativeDeficitUsd = 0;
+
+  if (isUnified) {
+    negativeDeficitUsd = Math.max(0, -spotUsdcTotal);
+    const positivePool = Math.max(0, spotUsdcTotal);
+    liquidCashUsd = Math.min(positivePool, spotUsdcAvail);
+    activeCollateralUsd = Math.max(0, positivePool - liquidCashUsd);
+  } else if (isStandard) {
+    negativeDeficitUsd = Math.max(0, -perpAccountValue) + Math.max(0, -spotUsdcTotal);
+    const positivePerps = Math.max(0, perpAccountValue);
+    const clampedPerpsWd = Math.min(positivePerps, perpWithdrawable);
+    liquidCashUsd = spotUsdcAvail + clampedPerpsWd;
+    activeCollateralUsd = Math.max(0, Math.max(0, spotUsdcTotal) - spotUsdcAvail) + (positivePerps - clampedPerpsWd);
+  } else {
+    negativeDeficitUsd = Math.max(0, -spotUsdcTotal);
+    const positiveSpot = Math.max(0, spotUsdcTotal);
+    liquidCashUsd = Math.min(positiveSpot, spotUsdcAvail);
+    activeCollateralUsd = Math.max(0, positiveSpot - liquidCashUsd);
+  }
+
+  const vaultEquityUsd = (vaults ?? []).reduce((sum, v) =&gt; sum + Math.max(0, Number(v?.equity ?? 0)), 0);
+  const unclaimedRewardsUsd = Math.max(0, Number(referral?.unclaimedRewards ?? 0));
+  const naiveSpotPerpsSum = spotUsdcTotal + perpAccountValue;
+  const reconciledSpotPerpsUsd = liquidCashUsd + activeCollateralUsd - negativeDeficitUsd;
+
+  return {
+    accountMode: mode,
+    partial: !isUnified &amp;&amp; !isStandard,
+    liquidCashUsd,
+    activeCollateralUsd,
+    reconciledSpotPerpsUsd,
+    naiveSpotPerpsSum,
+    doubleCountDeltaUsd: isUnified ? naiveSpotPerpsSum - reconciledSpotPerpsUsd : 0,
+    perpUnrealizedPnlAnnotationOnly: perpUnrealizedPnl,
+    vaultEquityUsd,
+    unclaimedRewardsUsd,
+    stakingHypeTotal:
+      Number(staking?.delegated ?? 0) +
+      Number(staking?.undelegated ?? 0) +
+      Number(staking?.totalPendingWithdrawal ?? 0),
+  };
+}</code></pre>
+
+        <h3>Verify Any Address in One Command With Our Open-Source CLI</h3>
+        <p>
+          If you want full 6-layer reconciliation—including live Spot token pricing, HIP-3 active DEX discovery,
+          sub-account aggregation, and an automatic <code>Naive Sum</code> vs. <code>Reconciled Net Equity</code>
+          double-count report—run our MIT-licensed, zero-dependency Node.js CLI from the
+          <a class="inline-link" href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer"
+            >public Hypurrfolio repository</a
+          >:
+        </p>
+
+        <pre><code># Full 6-layer audit + HIP-3 DEX discovery + Unified Margin double-count delta
+node scripts/l1-snapshot.mjs 0x24fb6523036ebcb3cc51deff138066dccf6bed0f --reconcile
+
+# Include Sub-Accounts (Perps &amp; Spot only) and output structured JSON
+node scripts/l1-snapshot.mjs 0x677d831aef5328190852e24f13c46cac05f984e7 --reconcile --subs --json</code></pre>
+
+        <h3>Three Production Guardrails Before Shipping Your Own Integration</h3>
+        <ul>
+          <li>
+            <strong>Distinguish <code>missing</code> from confirmed <code>0</code>:</strong> Never coerce an omitted
+            field or failed endpoint into <code>0</code>. Block positive "MAX" shortcuts whenever required margin or
+            mode inputs are unconfirmed.
+          </li>
+          <li>
+            <strong>Isolate partial module failures:</strong> If <code>borrowLendUserState</code> or a single HIP-3
+            DEX times out, flag that layer stale while keeping Spot, Perps, Vaults, and Staking responsive.
+          </li>
+          <li>
+            <strong>Use exact decimal parsing for write payloads:</strong> Avoid IEEE-754 floating-point rounding drift
+            when constructing EIP-712 / Hyperliquid L1 signing payloads for transfers, withdrawals, or order closes.
+          </li>
+        </ul>
+
+        <h2 id="scope-and-boundaries">7. Scope, Limitations, and Objective Boundaries</h2>
+        <p>
+          Clear accounting boundaries matter as much as formulas. Hypurrfolio (<code>hypurrfolio.xyz</code>) is built
+          strictly as a zero-backend Hyperliquid portfolio and asset dashboard—not an orderbook trading terminal and not
+          a multi-chain EVM indexer. The table below states exactly what is live, what is read-only, and where
+          fail-closed boundaries apply.
+        </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Capability Area</th>
+                <th>Current Hypurrfolio Scope</th>
+                <th>Explicit Boundary / When to Use Another Tool</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Standard &amp; Unified Accounts</strong></td>
+                <td>Full 6-layer reconciliation, visual Capital Allocation breakdown, and 13 direct wallet-signed L1 actions (~0.4s incremental sync).</td>
+                <td>All 13 write actions execute on the <strong>Master account default DEX</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>HIP-3 Multi-DEX &amp; Sub-Accounts</strong></td>
+                <td>Read-only inspection with DEX filtering, Standard Idle DEX Collateral tracking, and Master / Combined / Individual Sub-Account switching.</td>
+                <td>HIP-3 and sub-account write actions remain on <code>app.hyperliquid.xyz</code>. Sub-accounts cover Perps &amp; Spot only; Vaults, Earn, Staking, and Rewards are Master-only.</td>
+              </tr>
+              <tr>
+                <td><strong>Portfolio Margin Mode</strong></td>
+                <td>Detected explicitly via <code>userAbstraction</code>; fails closed without misreporting Perps equity.</td>
+                <td>Full <code>portfolioMargin</code> write-action adaptation is outside current workspace scope.</td>
+              </tr>
+              <tr>
+                <td><strong>Verification &amp; Source Scope</strong></td>
+                <td>Website, guides, <code>SECURITY.md</code>, and <code>scripts/l1-snapshot.mjs</code> CLI are MIT open source.</td>
+                <td>The production web client at <code>app.hypurrfolio.xyz</code> is currently closed source; verify every live browser API call directly in DevTools via <a class="inline-link" href="../non-custodial-security/">our Non-Custodial Security guide</a>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </article>
+
+      <section class="article-faq" id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Why do portfolio trackers double-count USDC on Hyperliquid Unified Margin accounts?</summary>
+            <p>
+              On a Hyperliquid Unified Account (<code>unifiedAccount</code>), Spot USDC serves directly as shared
+              collateral for Perpetual positions across the main DEX and USDC-collateralized HIP-3 DEXs. Both
+              <code>spotClearinghouseState</code> and <code>clearinghouseState</code> reference that same pool, so
+              naively summing Spot USDC plus Perps <code>accountValue</code> counts your collateral twice.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Should you add Perps unrealized PnL on top of Spot USDC on a Unified Account?</summary>
+            <p>
+              No. Mainnet delta verification proves that on Hyperliquid <code>unifiedAccount</code> addresses,
+              <code>spotClearinghouseState.balances[USDC].total</code> already incorporates live Perps unrealized PnL
+              across the main DEX and shared USDC HIP-3 DEXs. Adding <code>perpsUnrealizedPnl</code> on top of
+              <code>spotUsdcTotal</code> double-counts your unrealized PnL.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Why is my Hyperliquid withdrawable USDC lower than Spot total minus hold?</summary>
+            <p>
+              On a Unified Account, active Perpetual maintenance margin constrains how much shared Spot USDC can
+              actually leave the account. Use the top-level <code>tokenToAvailableAfterMaintenance</code> field from
+              <code>spotClearinghouseState</code> rather than <code>total - hold</code>, and check for resting limit
+              orders, Earn borrow collateral, HLP lockups, and the 7-day HYPE unbonding queue.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Does the official Hyperliquid portfolio API already include HLP Vault equity?</summary>
+            <p>
+              Yes. The official <code>portfolio</code> endpoint <code>accountValueHistory</code> series already includes
+              Spot balances, Perps unrealized PnL, and Vault equity (including HLP). Never add
+              <code>userVaultEquities</code> on top of the official <code>portfolio</code> total, or Vault capital will
+              be counted twice. Staking and Borrow/Lend debt still require independent reconciliation.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How should HIP-3 multi-DEX Perps collateral be reconciled in Standard vs. Unified mode?</summary>
+            <p>
+              In Standard mode (<code>default</code> or <code>disabled</code>), each active HIP-3 DEX holds an
+              independent collateral bucket—including Standard Idle DEX Collateral with zero open positions—that should
+              be priced by <code>allPerpMetas[i].collateralToken</code> and summed without overlap. In Unified mode,
+              USDC-collateralized HIP-3 DEXs share Spot USDC and must never be added on top of
+              <code>spotUsdcTotal</code>.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens if an account uses portfolioMargin or userAbstraction fails to load?</summary>
+            <p>
+              Never fall back silently to Standard mode when <code>userAbstraction</code> fails or returns
+              <code>portfolioMargin</code> or <code>dexAbstraction</code>. Hypurrfolio and its open-source
+              <code>l1-snapshot.mjs</code> CLI fail closed by excluding Perps equity from the aggregated total and
+              marking the snapshot partial until the account abstraction mode is confirmed.
+            </p>
+          </details>
+        </div>
+      </section>
 
       <div class="article-cta">
         <div>
-          <h3>Inspect your true Hyperliquid net equity</h3>
-          <p>Non-custodial, zero-backend, watch-only ready, and Unified Margin native.</p>
+          <h3>Inspect reconciled Unified Margin equity live—no wallet required</h3>
+          <p>
+            Open a real mainnet Unified Account watch-only sample or paste any 0x address to verify all 6 layers
+            directly from official Hyperliquid endpoints.
+          </p>
         </div>
         <div class="article-cta-actions">
           <a
@@ -159,11 +823,33 @@
             rel="noopener noreferrer"
             >Try Live Demo (Unified) ↗</a
           >
-          <a class="btn btn-outline btn-lg" href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer"
+          <a class="btn btn-outline btn-lg" href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer"
             >Launch App ↗</a
           >
         </div>
       </div>
+
+      <section class="related-guides" aria-label="Related Technical Guides">
+        <span class="related-guides-title">Continue Reading</span>
+        <div class="related-grid">
+          <a class="related-card" href="../hyperliquid-portfolio-management/">
+            <h3>Managing All 6 Hyperliquid Asset Layers in One Dashboard</h3>
+            <p>
+              Full breakdown of Spot, Perps, Earn, HLP Vaults, HYPE Staking, and Referral Rewards alongside 13 direct
+              wallet-signed L1 maintenance actions.
+            </p>
+            <span class="mint-link">Read guide →</span>
+          </a>
+          <a class="related-card" href="../non-custodial-security/">
+            <h3>Non-Custodial Security &amp; 60-Second Browser Verification</h3>
+            <p>
+              How to audit any Hyperliquid dashboard in Chrome DevTools, verify zero-backend direct L1 requests, and
+              inspect EIP-712 signing payloads safely.
+            </p>
+            <span class="mint-link">Read guide →</span>
+          </a>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
@@ -172,10 +858,14 @@
           <img class="hypurr-logo footer-logo" src="../../assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
           <span>Hypurr<span class="brand-accent">folio</span></span>
         </span>
-        <span class="footer-note">Independent zero-backend asset dashboard for Hyperliquid. Not affiliated with Hyperliquid Labs or Hyperfolio.</span>
+        <span class="footer-note">
+          Independent zero-backend asset dashboard for Hyperliquid. Unaffiliated with Hyperliquid Labs and distinct from
+          Hyperfolio (Hyperbeat / hyperfolio.xyz) and Hyperfolio (hyperfolio.fun).
+        </span>
         <div class="footer-links">
           <a href="../../">Home</a>
-          <a href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">App ↗</a>
+          <a href="../">Guides</a>
+          <a href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer">App ↗</a>
           <a href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </div>
