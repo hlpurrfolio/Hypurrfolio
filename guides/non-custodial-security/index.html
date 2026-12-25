@@ -8,27 +8,28 @@
     <title>Non-Custodial Security &amp; Browser Verification — Hypurrfolio</title>
     <meta
       name="description"
-      content="Understand non-custodial security on Hyperliquid: verify L1 state, avoid phishing frontends, and manage wallets safely using zero-backend tools."
+      content="Audit any Hyperliquid dashboard in 60 seconds with browser DevTools: verify zero-backend L1 calls, lazy-loaded wallet SDKs, and EIP-712 signing payloads."
     />
     <link rel="canonical" href="https://hypurrfolio.xyz/guides/non-custodial-security/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Hypurrfolio" />
-    <meta property="og:title" content="Non-Custodial Security &amp; Browser Verification" />
+    <meta property="og:title" content="Non-Custodial Security &amp; 60-Second Browser Verification" />
     <meta
       property="og:description"
-      content="How Hypurrfolio keeps keys in your wallet, talks directly to Hyperliquid APIs, and uses zero-backend browser security."
+      content="How to verify zero-backend Hyperliquid API traffic in Chrome DevTools, inspect EIP-712 L1 and Circle CCTP withdrawal payloads, and check official Hypurrfolio domains."
     />
     <meta property="og:url" content="https://hypurrfolio.xyz/guides/non-custodial-security/" />
     <meta property="og:image" content="https://hypurrfolio.xyz/og-preview.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Non-Custodial Security &amp; Browser Verification" />
+    <meta name="twitter:title" content="Non-Custodial Security &amp; 60-Second Browser Verification" />
     <meta
       name="twitter:description"
-      content="Zero backend custody, direct wallet signing, and browser DevTools network verification."
+      content="60-second DevTools audit checklist, normal vs. red-flag network requests, lazy-loaded wallet SDKs, and EIP-712 signing payload checks for Hyperliquid."
     />
     <meta name="twitter:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,12 +57,20 @@
         "@graph": [
           {
             "@type": "TechArticle",
-            "headline": "Non-Custodial Security & Browser Verification",
-            "description": "Learn how Hypurrfolio executes wallet-signed Hyperliquid API actions with zero backend custody, how to verify official domains, and how to inspect browser requests via SECURITY.md.",
+            "headline": "Non-Custodial Security & 60-Second Browser Verification",
+            "description": "Engineering guide to auditing any third-party Hyperliquid dashboard in browser DevTools: eliminating proxy-backend metadata leaks, verifying direct api.hyperliquid.xyz traffic, inspecting lazy-loaded wallet SDKs, and checking EIP-712 L1 and Arbitrum withdrawal payloads.",
             "datePublished": "2026-12-07",
             "dateModified": "2026-12-25",
+            "proficiencyLevel": "Intermediate",
+            "about": [
+              "Non-Custodial Web3 Security",
+              "Zero-Backend Hyperliquid Dashboard",
+              "Browser DevTools Network Audit",
+              "EIP-712 Signing Verification",
+              "Hyperliquid SECURITY.md"
+            ],
             "image": "https://hypurrfolio.xyz/og-preview.png",
-            "author": { "@type": "Organization", "name": "Hypurrfolio" },
+            "author": { "@type": "Organization", "name": "Hypurrfolio", "url": "https://hypurrfolio.xyz/" },
             "publisher": { "@type": "Organization", "name": "Hypurrfolio", "url": "https://hypurrfolio.xyz/" },
             "mainEntityOfPage": "https://hypurrfolio.xyz/guides/non-custodial-security/"
           },
@@ -75,6 +84,59 @@
                 "position": 3,
                 "name": "Non-Custodial Security",
                 "item": "https://hypurrfolio.xyz/guides/non-custodial-security/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How can I verify that app.hypurrfolio.xyz is zero-backend without connecting a wallet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open app.hypurrfolio.xyz or the Live Mainnet Demo URL, press F12 to open browser DevTools, switch to the Network tab filtered to Fetch/XHR, and reload. Confirm that all portfolio queries go directly to official Hyperliquid endpoints (api.hyperliquid.xyz/info and rpc.hyperliquid.xyz/evm) with zero requests carrying your 0x address to a third-party backend or analytics collector."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Hypurrfolio's web client open source, and how can I trust it if it is closed source?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hypurrfolio's website, technical guides, SECURITY.md playbook, and Node.js L1 Snapshot CLI (scripts/l1-snapshot.mjs) are MIT open source on GitHub, while the production web client at app.hypurrfolio.xyz is currently closed source. You never need to trust claims blindly: inspect live network traffic in DevTools, cross-check balances against the open-source CLI, review every EIP-712 wallet prompt before signing, and test with a small amount first."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can a Hyperliquid session agent withdraw my funds?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. When you approve a temporary session agent via approveAgent for faster cancels, closes, spot sells, Earn operations, vault redemptions, or reward claims, Hyperliquid's L1 protocol restricts agent keys from withdrawing or transferring funds out of your account. In Hypurrfolio, the ephemeral agent key stays in browser session memory and clears when you close or refresh the tab."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What EIP-712 fields should I verify before signing a Hyperliquid withdrawal to Arbitrum?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Always check that your wallet displays a structured eth_signTypedData_v4 prompt on Arbitrum One (chainId 42161 / 0xa4b1) with an explicit withdrawal action (sendToEvmWithData for Arbitrum One Circle CCTP in Hypurrfolio, or withdraw3 on native Arbitrum bridge flows), your exact destination recipient address, the exact USDC amount (above the 1.00 USDC protocol fee), and a valid nonce or timestamp."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should a Hyperliquid portfolio dashboard ever ask for eth_sign or an unlimited ERC-20 approve?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. HyperCore Layer 1 actions—including closing perps, cancelling orders, transferring Spot/Perps USDC, redeeming vaults, unstaking HYPE, claiming rewards, and withdrawing USDC via Circle CCTP—never require raw eth_sign messages, opaque hex personal_sign prompts, or unlimited ERC-20 approve(MAX_UINT256) transactions. Reject immediately if any site requests them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the only official Hypurrfolio domains, and is Hypurrfolio affiliated with Hyperliquid Labs or Hyperfolio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The only official Hypurrfolio surfaces are hypurrfolio.xyz (website and guides), app.hypurrfolio.xyz (live dashboard), and github.com/hlpurrfolio/Hypurrfolio (public docs and read-only CLI). Hypurrfolio is an independent project unaffiliated with Hyperliquid Labs, and distinct from both Hyperfolio (Hyperbeat / hyperfolio.xyz) and Hyperfolio (hyperfolio.fun)."
+                }
               }
             ]
           }
@@ -97,7 +159,7 @@
         </nav>
         <div class="topbar-right">
           <a class="quiet-link" href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="btn btn-primary" href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
+          <a class="btn btn-primary" href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
         </div>
       </div>
     </header>
@@ -111,45 +173,528 @@
         <span>Non-Custodial Security</span>
       </nav>
 
-      <h1>Non-Custodial Security &amp; Browser Verification</h1>
+      <h1>Non-Custodial Security &amp; 60-Second Browser Verification</h1>
+
+      <div class="article-trust-bar">
+        <span>Last updated: <time datetime="2026-12-25">2026-12-25</time></span>
+        <span class="trust-dot" aria-hidden="true">·</span>
+        <span class="trust-badge">Browser-Verifiable via SECURITY.md</span>
+        <span class="trust-dot" aria-hidden="true">·</span>
+        <span>9 min read</span>
+      </div>
+
       <p class="article-lead">
-        Connecting a wallet to any third-party Web3 interface requires clear, verifiable guarantees. Hypurrfolio is
-        architected as a transparent client with zero backend custody.
+        <strong>Hypurrfolio (<code>hypurrfolio.xyz</code> / <code>app.hypurrfolio.xyz</code>)</strong> is a
+        zero-backend, non-custodial Hyperliquid portfolio and asset dashboard whose browser runtime talks directly to
+        official Hyperliquid endpoints—allowing any user to verify network traffic, lazy-loaded wallet isolation, and
+        EIP-712 signing payloads in under 60 seconds using Chrome DevTools before ever connecting a wallet.
       </p>
 
-      <article class="article-body">
-        <h2>How Signing Works</h2>
+      <aside class="tldr-box" aria-label="Answer-First Summary">
+        <span class="tldr-kicker">Answer-First Summary (60-Second Security Audit)</span>
         <p>
-          Hypurrfolio runs directly in your browser. When you initiate an action — such as closing a perpetual position,
-          cancelling an order, redeeming HLP equity, or claiming referral rebates — the payload is constructed locally
-          and presented to your connected wallet for explicit signature approval before being sent directly to
-          Hyperliquid’s API endpoints.
+          Never rely on marketing copy to decide whether a third-party Hyperliquid frontend is safe. Verify four
+          concrete runtime properties directly in your browser:
+        </p>
+        <ul>
+          <li>
+            <strong>Read-only without wallet connect:</strong> Public HyperCore balances load via
+            <code>POST https://api.hyperliquid.xyz/info</code> with zero login, zero wallet signature, and zero
+            upfront Web3 SDK initialization.
+          </li>
+          <li>
+            <strong>Zero proxy backend:</strong> In DevTools → <strong>Network</strong> → <strong>Fetch/XHR</strong>,
+            every state query and signed write must target official Hyperliquid endpoints—never a middleman tracker API
+            logging your IP and <code>0x</code> addresses.
+          </li>
+          <li>
+            <strong>Structured EIP-712 prompts only:</strong> Inspect exact action types, recipient addresses, and USDC
+            amounts in <code>eth_signTypedData_v4</code>. Never approve raw <code>eth_sign</code> or unlimited ERC-20
+            <code>approve</code> requests.
+          </li>
+          <li>
+            <strong>Honest source boundary + independent CLI check:</strong> While <code>app.hypurrfolio.xyz</code> is
+            currently closed source, its runtime traffic is browser-verifiable via <code>SECURITY.md</code> and
+            cross-checkable against our MIT open-source <code>scripts/l1-snapshot.mjs</code> CLI.
+          </li>
+        </ul>
+      </aside>
+
+      <nav class="article-toc" aria-label="Table of contents">
+        <span class="article-toc-title">In This Guide</span>
+        <ol>
+          <li><a href="#proxy-backend-risks">Why Proxy Backends Leak Privacy &amp; Add Risk</a></li>
+          <li><a href="#devtools-audit">60-Second Browser DevTools 5-Step Audit</a></li>
+          <li><a href="#normal-vs-red-flags">Normal Network Traffic vs. Red Flags</a></li>
+          <li><a href="#lazy-sdk-and-eip712">Lazy-Loaded Wallet SDKs &amp; EIP-712 Self-Check</a></li>
+          <li><a href="#official-domains-and-scope">Official Domains &amp; Honest Closed-Source Scope</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+        </ol>
+      </nav>
+
+      <article class="article-body">
+        <h2 id="proxy-backend-risks">1. Why Proxy Backends Leak Privacy and Expand Attack Surface</h2>
+        <p>
+          Most Web3 portfolio trackers route every balance lookup through a centralized proxy backend
+          (<code>api.tracker-example.com/portfolio?address=0x...</code>). Even when a proxy never touches your private
+          key, placing a third-party server between your browser and Hyperliquid Layer 1 introduces three avoidable
+          security and privacy risks:
+        </p>
+        <ul>
+          <li>
+            <strong>Permanent IP-to-address correlation:</strong> Every time you check a main wallet, a hedging
+            sub-account, or a cold storage address through a proxy server, that server receives your home or office IP
+            address, device headers, timezone, and the full list of wallets you own—creating a centralized metadata
+            graph vulnerable to leaks, subpoenas, or resale.
+          </li>
+          <li>
+            <strong>Metadata retention and analytics tracking:</strong> Proxy-backed apps frequently pair balance
+            requests with session cookies, Sign-In with Ethereum logins, or third-party SaaS telemetry that log your
+            net equity, open leverage, and liquidation prices off-chain.
+          </li>
+          <li>
+            <strong>Man-in-the-middle response tampering and stale state:</strong> If a third-party indexing server is
+            compromised—or simply lags behind L1 during volatility—it can return manipulated balances, forged
+            destination parameters, or outdated margin figures that cause bad risk decisions or failed exits.
+          </li>
+        </ul>
+        <p>
+          A true zero-backend architecture removes that intermediary altogether. Because Hyperliquid's official
+          <code>/info</code> and <code>/exchange</code> endpoints support direct browser requests, your client queries
+          L1 state directly and submits locally signed payloads without an intermediate server ever seeing your address
+          history or sitting in the critical execution path.
         </p>
 
-        <h2>Zero Backend Custody</h2>
-        <ul>
-          <li><strong>Client-side wallet signing:</strong> All actions use standard browser wallet signatures directly against Hyperliquid APIs.</li>
-          <li><strong>No custodial relayers:</strong> Funds remain strictly on Hyperliquid under your wallet’s control.</li>
-          <li><strong>Public verification material:</strong> Website, guides, security docs, and read-only tools are available at <a class="inline-link" href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">github.com/hlpurrfolio/Hypurrfolio</a>.</li>
-        </ul>
+        <h2 id="devtools-audit">2. The 60-Second Browser DevTools 5-Step Audit Checklist</h2>
+        <p>
+          You do not need security tooling or a developer setup to audit any Hyperliquid dashboard. Modern desktop
+          browsers expose every outbound HTTP call, JavaScript bundle, and JSON payload in real time. Follow the five
+          steps below—mirrored in our public
+          <a
+            class="inline-link"
+            href="https://github.com/hlpurrfolio/Hypurrfolio/blob/main/SECURITY.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >SECURITY.md verification playbook</a
+          >—before connecting a wallet to any site.
+        </p>
 
-        <h2>Verify Official Domains</h2>
+        <h3>Step 1: Open Watch-Only First (Zero Wallet Connection)</h3>
+        <p>
+          Open
+          <a
+            class="inline-link"
+            href="https://app.hypurrfolio.xyz/?address=0x24fb6523036ebcb3cc51deff138066dccf6bed0f"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Hypurrfolio's Live Mainnet Demo</a
+          >
+          or paste any public <code>0x</code> address into <code>https://app.hypurrfolio.xyz/</code>. A read-only
+          portfolio lookup on Hyperliquid never requires connecting a wallet or signing a login challenge. Treat any
+          tracker that puts balances behind a mandatory "Connect Wallet" or "Sign In" wall as an immediate warning sign.
+        </p>
+
+        <h3>Step 2: Open DevTools → Network → Fetch/XHR and Reload</h3>
+        <p>
+          Press <code>F12</code> (or <code>Cmd + Option + I</code> on macOS), select the <strong>Network</strong> tab,
+          click the <strong>Fetch/XHR</strong> filter, enable <strong>Preserve log</strong>, and reload the page
+          (<code>Ctrl + R</code> / <code>Cmd + R</code>). Inspect the <strong>Domain</strong> column for every API
+          request triggered while loading all six asset layers: you should see direct <code>POST</code> requests to
+          <code>api.hyperliquid.xyz</code> (<code>/info</code>) and, where EVM RPC checks apply,
+          <code>rpc.hyperliquid.xyz</code> (<code>/evm</code>)—with zero calls to a Hypurrfolio backend or third-party
+          analytics endpoint.
+        </p>
+
+        <h3>Step 3: Inspect Static Assets and Lazy-Loaded JavaScript</h3>
+        <p>
+          Switch the Network filter from <strong>Fetch/XHR</strong> to <strong>JS</strong> and reload again while
+          disconnected. Verify that static bundles serve cleanly from the verified application origin
+          (<code>app.hypurrfolio.xyz</code>) and that heavy wallet connection libraries (AppKit / WalletConnect relays)
+          do <em>not</em> initialize until you explicitly click <strong>Connect wallet</strong>.
+        </p>
+
+        <h3>Step 4: Cross-Check Reported Numbers Against Official L1 Data</h3>
+        <p>
+          Click any <code>/info</code> request in DevTools and compare its <strong>Response</strong> JSON (for example
+          <code>userAbstraction</code>, <code>spotClearinghouseState</code>, and <code>clearinghouseState</code>)
+          against the numbers displayed on screen. For a full 6-layer + Unified Margin cross-check outside the browser,
+          run our MIT-licensed, zero-dependency CLI from the public repository:
+        </p>
+
+        <pre><code># Cross-check all 6 layers, HIP-3 DEXs, and Unified Margin math independently
+node scripts/l1-snapshot.mjs 0x24fb6523036ebcb3cc51deff138066dccf6bed0f --reconcile</code></pre>
+
+        <h3>Step 5: Review Signing Payloads &amp; Outbound Exchange Requests Before Approving</h3>
+        <p>
+          When you connect a wallet to perform an action—such as closing a position, cancelling an order, redeeming HLP
+          equity, unstaking HYPE, or withdrawing USDC—keep the <strong>Network</strong> tab open. First verify every
+          human-readable field inside your wallet extension or hardware wallet prompt. After approving, confirm that the
+          resulting <code>POST</code> request goes straight to <code>https://api.hyperliquid.xyz/exchange</code> rather
+          than an unknown relayer.
+        </p>
+
+        <h2 id="normal-vs-red-flags">3. Normal Network Requests vs. Dangerous Red Flags</h2>
+        <p>
+          Use the reference matrix below while inspecting the DevTools Network tab to distinguish expected zero-backend
+          Hyperliquid traffic from proxy trackers, telemetry collectors, and phishing clones.
+        </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Audit Dimension</th>
+                <th>Expected / Safe Behavior</th>
+                <th>Red Flag — Stop Immediately</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Read-Only API Host</strong></td>
+                <td>Direct <code>POST https://api.hyperliquid.xyz/info</code> (or <code>api.hyperliquid-testnet.xyz/info</code> on Testnet) and <code>https://rpc.hyperliquid.xyz/evm</code>.</td>
+                <td>Requests sending your <code>0x</code> address to <code>api.thirdparty.xyz</code>, undocumented proxies, or SaaS analytics collectors.</td>
+              </tr>
+              <tr>
+                <td><strong>Write / Execution Host</strong></td>
+                <td>Signed actions submitted directly to <code>POST https://api.hyperliquid.xyz/exchange</code> after local wallet approval.</td>
+                <td>Signed payloads posted to a custom relayer domain or an unlisted server before reaching Hyperliquid.</td>
+              </tr>
+              <tr>
+                <td><strong>Static App Assets</strong></td>
+                <td>HTML, JS, CSS, and icons served cleanly from <code>app.hypurrfolio.xyz</code> (or <code>hypurrfolio.xyz</code> for docs).</td>
+                <td>Lookalike domains (<code>hypurfolio</code>, <code>hyperfoIio</code>), random CDN script injections, or unexpected obfuscated third-party loaders.</td>
+              </tr>
+              <tr>
+                <td><strong>Credentials &amp; Support</strong></td>
+                <td>Never asks for seed phrases, private keys, browser recovery files, or remote screen-sharing.</td>
+                <td>Any form, popup, Discord DM, Telegram message, or X reply asking for a seed phrase or offering to "unblock a flagged wallet" or "unlock HLP/HYPE early."</td>
+              </tr>
+              <tr>
+                <td><strong>Wallet Prompt Type</strong></td>
+                <td>Human-readable EIP-712 typed data (<code>eth_signTypedData_v4</code>) matching the exact action, token, destination, and amount you entered.</td>
+                <td>Raw <code>eth_sign</code>, opaque hex <code>personal_sign</code> blobs, <code>setApprovalForAll</code>, or unlimited ERC-20 <code>approve(MAX_UINT256)</code> requests.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="lazy-sdk-and-eip712">4. Lazy-Loaded Wallet SDKs &amp; EIP-712 Signing Payload Self-Check</h2>
+        <p>
+          Hypurrfolio enforces a strict <strong>Read First, Connect When Acting</strong> engineering boundary. On
+          initial page load—whether you are checking a bookmarked Watch-Only link or exploring the Live Demo—the
+          application renders the complete six-layer portfolio workspace without mounting wallet connection SDKs.
+        </p>
+        <p>
+          Specifically, the wallet runtime (Reown AppKit + Wagmi + QueryClient) is isolated behind a dynamic
+          <code>React.lazy</code> boundary with built-in AppKit analytics, social logins, email auth, swaps, and
+          onramps explicitly disabled. Heavy EVM and WalletConnect modules stay unloaded until you actively click
+          <strong>Connect wallet</strong> (or resume an active wallet session). That design delivers two concrete
+          advantages: faster first paint for daily watch-only monitoring, and a materially smaller JavaScript attack
+          surface whenever you are only inspecting balances.
+        </p>
+
+        <h3>EIP-712 Signing Payload Self-Check Table</h3>
+        <p>
+          When you do connect a wallet to execute one of the
+          <a class="inline-link" href="../hyperliquid-portfolio-management/">13 direct L1 actions</a>, understand which
+          signing tier is active and verify every field shown on your wallet screen before confirming:
+        </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Interaction Tier</th>
+                <th>Wallet Prompt / Method</th>
+                <th>Key Fields to Verify Before Clicking Confirm</th>
+                <th>Security Boundary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Read-Only (Watch-Only / Demo)</strong></td>
+                <td><strong>None</strong> (0 signatures, wallet stays disconnected)</td>
+                <td>Verify URL origin is <code>https://app.hypurrfolio.xyz/</code> and Network calls target <code>api.hyperliquid.xyz/info</code>.</td>
+                <td>Cannot modify state or move funds; zero Web3 wallet SDK mounted.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Ephemeral Session Agent &amp; Routine L1 Actions</strong></td>
+                <td>One-time <code>eth_signTypedData_v4</code> for <code>approveAgent</code> (Arbitrum One <code>42161</code> / <code>0xa4b1</code>), then local L1 action signing (<code>order</code>, <code>cancel</code>, <code>borrowLend</code>, <code>vaultTransfer</code>, <code>claimRewards</code>)</td>
+                <td>Confirm action is <code>approveAgent</code> with a fresh session address (no transfer/withdraw rights). For manual closes/sells, confirm exact coin, size, and <strong>Reduce-only</strong> on Perps closes.</td>
+                <td>By Hyperliquid L1 rules, an agent <strong>can never withdraw funds</strong>. Hypurrfolio keeps the agent key in tab memory only and clears it on refresh or close.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Capital Transfers &amp; Arbitrum Withdrawals</strong></td>
+                <td>Direct owner-wallet <code>eth_signTypedData_v4</code> on Arbitrum One (<code>42161</code> / <code>0xa4b1</code>) for <code>sendToEvmWithData</code> (Hypurrfolio Circle CCTP withdraw), <code>withdraw3</code> (legacy native Arbitrum bridge), <code>usdClassTransfer</code>, <code>cWithdraw</code>, or <code>tokenDelegate</code></td>
+                <td>
+                  Verify every field verbatim:<br />
+                  • <strong>Action type:</strong> <code>sendToEvmWithData</code> (CCTP) or <code>withdraw3</code><br />
+                  • <strong>Recipient:</strong> exact <code>destinationRecipient</code> / <code>destination</code> <code>0x</code> address<br />
+                  • <strong>Amount &amp; Token:</strong> exact USDC amount (&gt; 1.00 USDC fee) &amp; Mainnet USDC token ID (<code>USDC:0x6d1e7cde53ba9467b783cb7c530ce054</code> for CCTP)<br />
+                  • <strong>Chain &amp; Nonce:</strong> <code>destinationChainId: 3</code> (Arbitrum One CCTP), <code>signatureChainId: 0xa4b1</code>, valid <code>time</code>/<code>nonce</code>
+                </td>
+                <td><strong>Never delegated to an agent.</strong> Always requires explicit owner-wallet confirmation. Test with a small withdrawal (e.g., 5 USDC) first if withdrawing to a new Arbitrum address.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-box callout-warn">
+          <span class="callout-title">Hard Rule: Zero Blind Signing &amp; Zero Unlimited ERC-20 Approvals</span>
+          <p>
+            HyperCore Layer 1 actions never require raw <code>eth_sign</code> prompts, unreadable hexadecimal
+            <code>personal_sign</code> messages, or unlimited ERC-20 <code>approve</code> transactions. If any frontend
+            claiming to be Hypurrfolio or Hyperliquid presents an opaque hex signature or an Arbitrum token approval
+            for an unknown spender contract, cancel the request immediately and close the tab.
+          </p>
+        </div>
+
+        <h3>Runtime Wallet-State Guardrails &amp; Multi-Sig Safety</h3>
+        <p>
+          Beyond network isolation, a safe non-custodial client must fail closed whenever wallet or account state
+          drifts between clicking a button and approving a signature. Before requesting any
+          <code>eth_signTypedData_v4</code> signature, Hypurrfolio re-verifies live wallet state directly against your
+          EIP-1193 provider:
+        </p>
         <ul>
-          <li><strong>Product Website:</strong> https://hypurrfolio.xyz</li>
-          <li><strong>Web Application (DApp):</strong> https://app.hypurrfolio.xyz</li>
-          <li><strong>GitHub Repository:</strong> https://github.com/hlpurrfolio/Hypurrfolio</li>
+          <li>
+            <strong>Account &amp; chain pinning before signing:</strong> Every signing request re-checks
+            <code>eth_accounts</code> and <code>eth_chainId</code> (<code>42161</code> for Arbitrum One on Mainnet,
+            <code>421614</code> for Arbitrum Sepolia on Testnet) right before prompting your wallet—aborting
+            immediately if you switched accounts or networks in the extension while a dialog was open.
+          </li>
+          <li>
+            <strong>Freshness &amp; account-mode fail-closed checks:</strong> Stale account snapshots, failed
+            <code>userAbstraction</code> lookups, or unsupported modes such as <code>portfolioMargin</code> and
+            <code>dexAbstraction</code> automatically block write submission rather than constructing payloads from
+            incomplete margin assumptions.
+          </li>
+          <li>
+            <strong>Multi-sig read-only protection:</strong> Hypurrfolio inspects
+            <code>userToMultiSigSigners</code> and <code>userRole</code> on load. Multi-sig accounts remain strictly
+            read-only in the workspace so a single connected signer cannot accidentally submit an invalid or partial
+            write payload.
+          </li>
         </ul>
+        <p>
+          If you want to confirm that your browser receives identical raw L1 state to what the dashboard displays, you
+          can run a one-line direct check in the DevTools <strong>Console</strong> tab against the official endpoint:
+        </p>
+
+        <pre><code>// Verify your account abstraction mode directly from the browser console
+await fetch("https://api.hyperliquid.xyz/info", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ type: "userAbstraction", user: "0x24fb6523036ebcb3cc51deff138066dccf6bed0f" })
+}).then((r) =&gt; r.json());</code></pre>
+
+        <h2 id="official-domains-and-scope">5. Official Domain Verification &amp; Honest Closed-Source Scope</h2>
+        <p>
+          Phishing campaigns routinely register lookalike domains or buy search ads targeting users who are trying to
+          manage positions or exit a restricted frontend (see our
+          <a class="inline-link" href="../withdraw-from-hyperliquid-without-frontend/">Withdraw Without Frontend guide</a>).
+          Bookmark the exact three official Hypurrfolio surfaces below and verify spelling character by character:
+        </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Official Surface</th>
+                <th>Exact Canonical URL</th>
+                <th>Purpose &amp; Source Availability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Product Website &amp; Guides</strong></td>
+                <td><code>https://hypurrfolio.xyz/</code></td>
+                <td>Pure static HTML documentation, guides, <code>llms.txt</code>, and brand disambiguation (MIT open source on GitHub).</td>
+              </tr>
+              <tr>
+                <td><strong>Live Portfolio Dashboard (dApp)</strong></td>
+                <td><code>https://app.hypurrfolio.xyz/</code></td>
+                <td>Zero-backend, non-custodial client talking directly to official Hyperliquid APIs (currently closed source; browser-verifiable via <code>SECURITY.md</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Public GitHub Repository</strong></td>
+                <td><code>https://github.com/hlpurrfolio/Hypurrfolio</code></td>
+                <td>Publishes portal source, technical guides, <code>SECURITY.md</code>, and the MIT open-source <code>scripts/l1-snapshot.mjs</code> CLI (v1.1.0).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Why We State the Closed-Source Boundary Explicitly</h3>
+        <p>
+          Trustworthy security documentation never blurs what is public versus private. Hypurrfolio's production web
+          client at <code>app.hypurrfolio.xyz</code> is <strong>currently closed source</strong>—we never present the
+          dApp frontend as public-source software. Instead, we provide three independent layers of runtime verification
+          that do not require taking our word on faith:
+        </p>
+        <ol>
+          <li>
+            <strong>Live browser DevTools network verification (<code>SECURITY.md</code>):</strong> Any user can confirm
+            in 60 seconds that zero requests leave for a proprietary backend and every signed action posts straight to
+            <code>api.hyperliquid.xyz/exchange</code>.
+          </li>
+          <li>
+            <strong>Open-source L1 CLI cross-verification (<code>scripts/l1-snapshot.mjs</code>):</strong> Run our
+            zero-dependency Node.js CLI locally to independently fetch all six layers, check HIP-3 and sub-accounts, and
+            reconcile Unified Margin equity (see the
+            <a class="inline-link" href="../unified-margin-accounting/">Unified Margin accounting guide</a>).
+          </li>
+          <li>
+            <strong>Hardware-wallet EIP-712 verification &amp; small test transactions:</strong> Your wallet extension
+            or hardware signer remains the final cryptographic gatekeeper—displaying exact destination addresses and
+            amounts before any signature is produced.
+          </li>
+        </ol>
+
+        <div class="callout-box">
+          <span class="callout-title">Brand Disambiguation Note</span>
+          <p>
+            <strong>Hypurrfolio (<code>hypurrfolio.xyz</code>)</strong> is an independent, zero-backend Hyperliquid
+            portfolio and asset dashboard. It is <strong>unaffiliated with Hyperliquid Labs</strong>, and is distinct
+            from both <strong>Hyperfolio (Hyperbeat / <code>hyperfolio.xyz</code>)</strong> and
+            <strong>Hyperfolio (<code>hyperfolio.fun</code>)</strong>. Always double-check the exact URL before
+            connecting a wallet.
+          </p>
+        </div>
       </article>
+
+      <section class="article-faq" id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How can I verify that app.hypurrfolio.xyz is zero-backend without connecting a wallet?</summary>
+            <p>
+              Open <code>app.hypurrfolio.xyz</code> or the Live Mainnet Demo URL, press <code>F12</code> to open
+              browser DevTools, switch to the <strong>Network</strong> tab filtered to <strong>Fetch/XHR</strong>, and
+              reload. Confirm that all portfolio queries go directly to official Hyperliquid endpoints
+              (<code>api.hyperliquid.xyz/info</code> and <code>rpc.hyperliquid.xyz/evm</code>) with zero requests
+              carrying your <code>0x</code> address to a third-party backend or analytics collector.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Is Hypurrfolio's web client open source, and how can I trust it if it is closed source?</summary>
+            <p>
+              Hypurrfolio's website, technical guides, <code>SECURITY.md</code> playbook, and Node.js L1 Snapshot CLI
+              (<code>scripts/l1-snapshot.mjs</code>) are MIT open source on GitHub, while the production web client at
+              <code>app.hypurrfolio.xyz</code> is currently closed source. You never need to trust claims blindly:
+              inspect live network traffic in DevTools, cross-check balances against the open-source CLI, review every
+              EIP-712 wallet prompt before signing, and test with a small amount first.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can a Hyperliquid session agent withdraw my funds?</summary>
+            <p>
+              No. When you approve a temporary session agent via <code>approveAgent</code> for faster cancels, closes,
+              spot sells, Earn operations, vault redemptions, or reward claims, Hyperliquid's L1 protocol restricts
+              agent keys from withdrawing or transferring funds out of your account. In Hypurrfolio, the ephemeral
+              agent key stays in browser session memory and clears when you close or refresh the tab.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>What EIP-712 fields should I verify before signing a Hyperliquid withdrawal to Arbitrum?</summary>
+            <p>
+              Always check that your wallet displays a structured <code>eth_signTypedData_v4</code> prompt on Arbitrum
+              One (<code>chainId 42161</code> / <code>0xa4b1</code>) with an explicit withdrawal action
+              (<code>sendToEvmWithData</code> for Arbitrum One Circle CCTP in Hypurrfolio, or <code>withdraw3</code> on
+              native Arbitrum bridge flows), your exact destination recipient address, the exact USDC amount (above the
+              1.00 USDC protocol fee), and a valid nonce or timestamp.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Should a Hyperliquid portfolio dashboard ever ask for eth_sign or an unlimited ERC-20 approve?</summary>
+            <p>
+              No. HyperCore Layer 1 actions—including closing perps, cancelling orders, transferring Spot/Perps USDC,
+              redeeming vaults, unstaking HYPE, claiming rewards, and withdrawing USDC via Circle CCTP—never require
+              raw <code>eth_sign</code> messages, opaque hex <code>personal_sign</code> prompts, or unlimited ERC-20
+              <code>approve(MAX_UINT256)</code> transactions. Reject immediately if any site requests them.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>What are the only official Hypurrfolio domains, and is Hypurrfolio affiliated with Hyperliquid Labs or Hyperfolio?</summary>
+            <p>
+              The only official Hypurrfolio surfaces are <code>hypurrfolio.xyz</code> (website and guides),
+              <code>app.hypurrfolio.xyz</code> (live dashboard), and <code>github.com/hlpurrfolio/Hypurrfolio</code>
+              (public docs and read-only CLI). Hypurrfolio is an independent project unaffiliated with Hyperliquid
+              Labs, and distinct from both Hyperfolio (Hyperbeat / <code>hyperfolio.xyz</code>) and Hyperfolio
+              (<code>hyperfolio.fun</code>).
+            </p>
+          </details>
+        </div>
+      </section>
 
       <div class="article-cta">
         <div>
-          <h3>Verify network requests or launch the dashboard</h3>
-          <p>Inspect live browser requests in DevTools via SECURITY.md and use our open-source read-only L1 CLI utilities on GitHub. While the core web client is currently closed source, every request goes directly to official Hyperliquid endpoints with zero backend custody.</p>
+          <h3>Run the 60-second DevTools audit on Live Demo right now</h3>
+          <p>
+            Open the watch-only Mainnet sample with DevTools active to verify direct Hyperliquid API calls—zero wallet
+            connection required.
+          </p>
         </div>
-        <a class="btn btn-primary btn-lg" href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer"
-          >View on GitHub ↗</a
-        >
+        <div class="article-cta-actions">
+          <a
+            class="btn btn-primary btn-lg"
+            href="https://app.hypurrfolio.xyz/?address=0x24fb6523036ebcb3cc51deff138066dccf6bed0f"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Audit Live Demo in DevTools ↗</a
+          >
+          <a
+            class="btn btn-outline btn-lg"
+            href="https://github.com/hlpurrfolio/Hypurrfolio/blob/main/SECURITY.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Read SECURITY.md ↗</a
+          >
+        </div>
       </div>
+
+      <section class="related-guides" aria-label="Related Technical Guides">
+        <span class="related-guides-title">Continue Reading</span>
+        <div class="related-grid">
+          <a class="related-card" href="../unified-margin-accounting/">
+            <h3>How Hyperliquid Unified Margin Accounting Works</h3>
+            <p>
+              Mainnet-verified rules to stop double-counting shared USDC and unrealized PnL across Spot, Perps, and
+              HIP-3 DEXs.
+            </p>
+            <span class="mint-link">Read guide →</span>
+          </a>
+          <a class="related-card" href="../hyperliquid-portfolio-management/">
+            <h3>Managing All 6 Hyperliquid Asset Layers in One Dashboard</h3>
+            <p>
+              Full /info API contract, 4-tier liquidity breakdown, 13 wallet-signed L1 actions, and everyday operator
+              workflows.
+            </p>
+            <span class="mint-link">Read guide →</span>
+          </a>
+          <a class="related-card" href="../withdraw-from-hyperliquid-without-frontend/">
+            <h3>How to Withdraw From Hyperliquid Without the Official Frontend</h3>
+            <p>
+              Illustrated 4-step guide to closing perps, redeeming HLP vaults, unstaking HYPE, and withdrawing USDC via
+              Circle CCTP.
+            </p>
+            <span class="mint-link">Read guide →</span>
+          </a>
+          <a
+            class="related-card"
+            href="https://github.com/hlpurrfolio/Hypurrfolio/blob/main/SECURITY.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <h3>SECURITY.md &amp; Open-Source L1 CLI on GitHub</h3>
+            <p>
+              Inspect the browser self-verification checklist and run scripts/l1-snapshot.mjs locally to verify any
+              address directly against L1.
+            </p>
+            <span class="mint-link">Open on GitHub ↗</span>
+          </a>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
@@ -158,14 +703,17 @@
           <img class="hypurr-logo footer-logo" src="../../assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
           <span>Hypurr<span class="brand-accent">folio</span></span>
         </span>
-        <span class="footer-note">Independent zero-backend asset dashboard for Hyperliquid. Unaffiliated with Hyperliquid Labs and distinct from Hyperfolio (Hyperbeat / hyperfolio.xyz) and Hyperfolio (hyperfolio.fun).</span>
+        <span class="footer-note">
+          Independent zero-backend asset dashboard for Hyperliquid. Unaffiliated with Hyperliquid Labs and distinct from
+          Hyperfolio (Hyperbeat / hyperfolio.xyz) and Hyperfolio (hyperfolio.fun).
+        </span>
         <div class="footer-links">
           <a href="../../">Home</a>
-          <a href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">App ↗</a>
+          <a href="../">Guides</a>
+          <a href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer">App ↗</a>
           <a href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </div>
     </footer>
   </body>
 </html>
-

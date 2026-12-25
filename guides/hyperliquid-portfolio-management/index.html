@@ -8,7 +8,7 @@
     <title>Manage All 6 Hyperliquid Asset Layers — Hypurrfolio</title>
     <meta
       name="description"
-      content="Manage all 6 Hyperliquid asset layers in one zero-backend dashboard. Track Spot, Perps, Earn, HLP Vaults, HYPE Staking, and Rewards with 13 direct L1 actions."
+      content="Master Hyperliquid portfolio management across Spot, Perps, Earn, HLP Vaults, HYPE Staking, and Rewards—with 4-tier liquidity rules and 13 direct L1 actions."
     />
     <link rel="canonical" href="https://hypurrfolio.xyz/guides/hyperliquid-portfolio-management/" />
     <meta property="og:type" content="article" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="Managing All 6 Hyperliquid Asset Layers in One Dashboard" />
     <meta
       property="og:description"
-      content="Track Spot, Perps, Earn, Vaults, Staking, and Rewards side by side and execute 13 direct on-chain actions on Hyperliquid."
+      content="Complete operational guide to Hyperliquid's 6 native asset layers, 4-tier capital liquidity framework, HIP-3 and sub-account scopes, and 13 wallet-signed L1 actions."
     />
     <meta property="og:url" content="https://hypurrfolio.xyz/guides/hyperliquid-portfolio-management/" />
     <meta property="og:image" content="https://hypurrfolio.xyz/og-preview.png" />
@@ -26,9 +26,10 @@
     <meta name="twitter:title" content="Managing All 6 Hyperliquid Asset Layers in One Dashboard" />
     <meta
       name="twitter:description"
-      content="Complete guide to managing Spot, Perps, Earn, HLP Vaults, HYPE Staking, and Rewards in Hypurrfolio."
+      content="Track Spot, Perps, Earn, HLP Vaults, HYPE Staking, and Rewards with 4-tier liquidity classification and 13 direct wallet-signed L1 actions."
     />
     <meta name="twitter:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,11 +58,19 @@
           {
             "@type": "TechArticle",
             "headline": "Managing All 6 Hyperliquid Asset Layers in One Dashboard",
-            "description": "A complete guide to tracking and acting across Spot, Perps, Earn, HLP Vaults, HYPE Staking, and Referral Rewards on Hyperliquid with 13 wallet-signed actions.",
+            "description": "Operational guide to Hyperliquid portfolio management across Spot, Perps (including HIP-3 multi-DEX read-only), Earn, Vaults/HLP, HYPE Staking, and Referral Rewards—covering /info API contracts, 4-tier liquidity classification, and 13 direct wallet-signed L1 actions.",
             "datePublished": "2026-12-07",
             "dateModified": "2026-12-25",
+            "proficiencyLevel": "Intermediate",
+            "about": [
+              "Hyperliquid Portfolio Management",
+              "Hyperliquid 6 Asset Layers",
+              "Hyperliquid L1 Actions",
+              "HIP-3 Multi-DEX Perpetuals",
+              "Hyperliquid Sub-Accounts"
+            ],
             "image": "https://hypurrfolio.xyz/og-preview.png",
-            "author": { "@type": "Organization", "name": "Hypurrfolio" },
+            "author": { "@type": "Organization", "name": "Hypurrfolio", "url": "https://hypurrfolio.xyz/" },
             "publisher": { "@type": "Organization", "name": "Hypurrfolio", "url": "https://hypurrfolio.xyz/" },
             "mainEntityOfPage": "https://hypurrfolio.xyz/guides/hyperliquid-portfolio-management/"
           },
@@ -75,6 +84,59 @@
                 "position": 3,
                 "name": "Hyperliquid Portfolio Management",
                 "item": "https://hypurrfolio.xyz/guides/hyperliquid-portfolio-management/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What are the 6 native Hyperliquid asset layers tracked in Hypurrfolio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hypurrfolio consolidates all six native HyperCore L1 layers into a single reconciled view: Spot (tokens, USDC, and open orders), Perps (main DEX plus read-only HIP-3 multi-DEX positions and Idle DEX Collateral), Earn (supply and borrow positions), Vaults (HLP and community vaults with lockup state), HYPE Staking (delegated, unstaked, and 7-day unbonding queue), and Referral Rewards (claimable USDC rebates)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to connect a wallet to inspect my Hyperliquid portfolio across all 6 layers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Hypurrfolio follows a Read First, Connect When Acting workflow. You can paste any public 0x address or Hyperliquid Explorer URL, or open a Live Mainnet Demo sample, to inspect all six asset layers, HIP-3 positions, and sub-account scopes read-only with zero wallet connection. Connect a wallet only when you want to sign one of the 13 direct L1 actions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which Hyperliquid accounts and markets support the 13 wallet-signed L1 actions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All 13 direct wallet-signed L1 actions execute on the Master account default DEX for confirmed Standard (default or disabled) and Unified Account (unifiedAccount) addresses. HIP-3 multi-DEX positions and Sub-Accounts are read-only in Hypurrfolio, and accounts using portfolioMargin or dexAbstraction fail closed rather than submitting unsafe write payloads."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How long do HLP vaults, user vaults, and unstaked HYPE stay locked before withdrawal?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hyperliquid enforces fixed protocol lockups at Layer 1: Hyperliquid Provider (HLP) deposits lock for 4 days, user and community vaults lock for 1 day, and withdrawing unstaked HYPE back to Spot enters a 7-day unbonding queue limited to 5 concurrent pending requests. No frontend or support agent can bypass these on-chain timers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Bridge Withdraw move USDC off Hyperliquid, and what fee applies?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hypurrfolio's Bridge Withdraw submits a wallet-signed Circle CCTP withdrawal (sendToEvmWithData) directly to Arbitrum One with a 1.00 USDC protocol fee, so the requested amount must exceed 1.00 USDC. Unified Accounts withdraw directly from Spot USDC, while Standard Accounts first transfer Spot USDC to Perps at zero fee before bridging to Arbitrum."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can Hypurrfolio replace app.hyperliquid.xyz for active orderbook trading?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No, and it is intentionally not built to compete with app.hyperliquid.xyz. Hypurrfolio is a zero-backend Hyperliquid portfolio and asset dashboard focused on reconciled net equity, capital liquidity visibility, and routine account maintenance—not K-line charting, orderbook depth, or high-frequency order entry. Keep using app.hyperliquid.xyz for active trading, HIP-3 execution, and sub-account writes."
+                }
               }
             ]
           }
@@ -97,7 +159,7 @@
         </nav>
         <div class="topbar-right">
           <a class="quiet-link" href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="btn btn-primary" href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
+          <a class="btn btn-primary" href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
         </div>
       </div>
     </header>
@@ -112,39 +174,596 @@
       </nav>
 
       <h1>Managing All 6 Hyperliquid Asset Layers in One Dashboard</h1>
+
+      <div class="article-trust-bar">
+        <span>Last updated: <time datetime="2026-12-25">2026-12-25</time></span>
+        <span class="trust-dot" aria-hidden="true">·</span>
+        <span class="trust-badge">Verified against Hyperliquid Mainnet /info API</span>
+        <span class="trust-dot" aria-hidden="true">·</span>
+        <span>10 min read</span>
+      </div>
+
       <p class="article-lead">
-        Active Hyperliquid accounts rarely live in a single perpetuals tab. Hypurrfolio consolidates Spot, Perps, Earn,
-        Vaults, Staking, and Rewards — and puts 13 direct on-chain actions beside every balance.
+        <strong>Hypurrfolio (<code>hypurrfolio.xyz</code>)</strong> is an independent, zero-backend Hyperliquid
+        portfolio and asset dashboard that consolidates all six native HyperCore L1 layers—Spot, Perps (including
+        read-only HIP-3 multi-DEXs), Earn, Vaults/HLP, HYPE Staking, and Referral Rewards—into one reconciled screen
+        paired with 13 direct wallet-signed L1 actions and ~0.4-second incremental state sync.
       </p>
 
-      <article class="article-body">
-        <h2>The Six Hyperliquid Account Layers</h2>
+      <aside class="tldr-box" aria-label="Answer-First Summary">
+        <span class="tldr-kicker">Answer-First Summary (Six-Layer Portfolio Playbook)</span>
+        <p>
+          Active Hyperliquid wallets rarely hold capital in one tab. To see true net equity and maintain an account
+          without switching across disconnected screens:
+        </p>
         <ul>
-          <li><strong>Spot (4 actions):</strong> View token balances, open orders, fills, and deposit/withdrawal history. Execute market sells, cancel orders, Spot ↔ Perps USDC transfers, and USDC withdrawals.</li>
-          <li><strong>Perps (2 actions):</strong> Monitor open positions, entry/mark price, margin, unrealized PnL, and trigger orders. Market close positions or cancel resting orders directly.</li>
-          <li><strong>Earn (3 actions):</strong> Track supply and borrow positions, cost basis, locked collateral, and debt. Deposit, withdraw, or repay directly from your wallet.</li>
-          <li><strong>Vaults (1 action):</strong> View active equity in Hyperliquid Provider (HLP) and community vaults along with unlock status, and redeem unlocked equity inline.</li>
-          <li><strong>Staking (2 actions):</strong> Inspect validator delegations, withdrawable HYPE, and the 7-day unbonding cooldown queue. Undelegate HYPE or withdraw unlocked stake back to Spot.</li>
-          <li><strong>Rewards (1 action):</strong> Check claimable referral rebates and cumulative referred volume, then claim rebates directly to your account.</li>
+          <li>
+            <strong>Reconcile all 6 L1 endpoints together:</strong> Spot, Perps (main + HIP-3), Earn, Vaults/HLP,
+            Staking, and Rewards live behind separate <code>/info</code> payloads with distinct lockups and debt rules.
+          </li>
+          <li>
+            <strong>Classify capital into 4 liquidity tiers:</strong> Separate immediately withdrawable
+            <strong>Liquid Cash</strong> from <strong>Active Collateral</strong>, <strong>Locked Vault/Earn Capital</strong>
+            (HLP 4-day / User Vault 1-day), and the <strong>7-day HYPE Unbonding Queue</strong>.
+          </li>
+          <li>
+            <strong>Read first, connect only to execute:</strong> Inspect any <code>0x</code> address or Live Mainnet
+            Demo read-only, then connect a wallet for 13 direct L1 actions scoped to the Master account default DEX.
+          </li>
+          <li>
+            <strong>Respect explicit boundaries:</strong> HIP-3 multi-DEX and Sub-Account views are read-only, and
+            <code>portfolioMargin</code> accounts fail closed rather than misreporting equity or submitting unsafe writes.
+          </li>
+        </ul>
+      </aside>
+
+      <nav class="article-toc" aria-label="Table of contents">
+        <span class="article-toc-title">In This Guide</span>
+        <ol>
+          <li><a href="#why-capital-fragments">Why Hyperliquid Capital Fragments</a></li>
+          <li><a href="#six-layer-contract">All 6 Native Asset Layers &amp; /info Contract</a></li>
+          <li><a href="#four-tier-liquidity">The 4-Tier Capital Liquidity Framework</a></li>
+          <li><a href="#thirteen-l1-actions">All 13 Wallet-Signed L1 Actions</a></li>
+          <li><a href="#operator-workflows">3 Everyday Portfolio Maintenance Workflows</a></li>
+          <li><a href="#capability-boundaries">Objective Scope &amp; Capability Boundaries</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+        </ol>
+      </nav>
+
+      <article class="article-body">
+        <h2 id="why-capital-fragments">1. Why Hyperliquid Capital Fragments Across Screens</h2>
+        <p>
+          Hyperliquid's Layer 1 clearing engine stores Spot balances, Perpetual margin, Earn lending reserves, Vault
+          shares, validator delegations, and referral rebates in separate protocol state domains. The official trading
+          interface optimizes for low-latency orderbook execution rather than cross-layer balance-sheet visibility,
+          forcing full-stack users to jump across six different pages just to calculate how much cash can actually leave
+          the account.
+        </p>
+        <p>
+          In practice, fragmentation creates three operational blind spots that hurt active Hyperliquid users far more
+          than casual single-position traders:
+        </p>
+        <ul>
+          <li>
+            <strong>Shared collateral illusions:</strong> On a Unified Account (<code>unifiedAccount</code>), Spot USDC
+            backs Perpetual positions across the main DEX and USDC-collateralized HIP-3 DEXs simultaneously. Generic
+            trackers that add Spot USDC plus Perps <code>accountValue</code> inflate reported equity by up to 2x—a bug
+            dissected in our <a class="inline-link" href="../unified-margin-accounting/">Unified Margin accounting guide</a>.
+          </li>
+          <li>
+            <strong>Trapped liquidity surprises:</strong> A wallet showing $250,000 in headline equity may have only
+            $18,000 immediately withdrawable once you subtract Perps maintenance margin, resting Spot limit holds, Earn
+            collateral, HLP's 4-day lockup, and HYPE sitting in the 7-day unbonding queue.
+          </li>
+          <li>
+            <strong>Tab-switching friction during risk events:</strong> When volatility spikes or you need to unwind
+            exposure quickly, bouncing between Perps, Spot orders, Earn debt, Vault redemptions, and Bridge Withdraw adds
+            avoidable latency and human error.
+          </li>
         </ul>
 
-        <h2>Read + Execute vs. Read-Only Trackers</h2>
+        <h2 id="six-layer-contract">2. All 6 Native Asset Layers and Their Official <code>/info</code> Contracts</h2>
         <p>
-          Standard portfolio trackers stop at read-only tables that often lag behind on-chain state. Hypurrfolio is
-          built for active portfolio operations: inspect where your capital sits, sign an action locally in your wallet,
-          and see affected balances refresh in ~0.4 seconds without reloading the page.
+          Every number shown in Hypurrfolio is queried directly from your browser against
+          <code>POST https://api.hyperliquid.xyz/info</code> with zero proprietary indexing backend. Understanding which
+          official request powers each of the six layers—and what accounting nuance applies to each response—lets you
+          verify your exact portfolio state down to the cent.
         </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Asset Layer</th>
+                <th>Official <code>/info</code> Request Body</th>
+                <th>Key Response Fields</th>
+                <th>Accounting &amp; Operational Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Spot</strong></td>
+                <td><code>{"type":"spotClearinghouseState","user":"0x..."}</code><br />+ <code>spotMeta</code>, <code>allMids</code>, <code>frontendOpenOrders</code></td>
+                <td><code>balances[].total</code>, <code>balances[].spotHold</code> / <code>hold</code>, <code>tokenToAvailableAfterMaintenance</code></td>
+                <td>Under <code>unifiedAccount</code>, USDC (token <code>0</code>) is the shared collateral pool and already includes live Perps uPnL on shared USDC DEXs. Prefer <code>tokenToAvailableAfterMaintenance</code> over <code>total - hold</code> for true free USDC.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Perps &amp; HIP-3</strong></td>
+                <td><code>{"type":"clearinghouseState","user":"0x...","dex":"..."}</code><br />+ <code>userAbstraction</code>, <code>perpDexs</code>, <code>allPerpMetas</code>, <code>subAccounts2</code></td>
+                <td><code>marginSummary.accountValue</code>, <code>totalMarginUsed</code>, <code>withdrawable</code>, <code>assetPositions[].position</code> (<code>szi</code>, <code>unrealizedPnl</code>)</td>
+                <td>Filter delisted HIP-3 DEXs via <code>universe[].isDelisted</code> and price collateral by <code>allPerpMetas[i].collateralToken</code>. Standard mode tracks <strong>Idle DEX Collateral</strong> (positive AV, 0 positions) per DEX; Unified mode never stacks USDC DEX AV onto Spot USDC.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Earn (Borrow/Lend)</strong></td>
+                <td><code>{"type":"borrowLendUserState","user":"0x..."}</code><br />+ <code>allBorrowLendReserveStates</code></td>
+                <td><code>tokenToState[].supply.value</code>, <code>borrow.value</code>, <code>health</code>, reserve <code>balance</code></td>
+                <td>Count supply as gross assets and deduct borrow liabilities cleanly from net equity. Earn withdrawals require confirmed healthy account status and available reserve liquidity.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Vaults (incl. HLP)</strong></td>
+                <td><code>{"type":"userVaultEquities","user":"0x..."}</code><br />+ <code>vaultDetails</code></td>
+                <td><code>vaultAddress</code>, <code>equity</code>, <code>lockedUntilTimestamp</code> / <code>lockupUntil</code>, <code>maxWithdrawable</code></td>
+                <td>HLP enforces a 4-day lockup and user vaults enforce a 1-day lockup. Never add <code>userVaultEquities</code> onto the official <code>portfolio</code> time series, which already includes Vault equity.</td>
+              </tr>
+              <tr>
+                <td><strong>5. HYPE Staking</strong></td>
+                <td><code>{"type":"delegatorSummary","user":"0x..."}</code><br />+ <code>delegations</code>, <code>validatorSummaries</code></td>
+                <td><code>delegated</code>, <code>undelegated</code>, <code>totalPendingWithdrawal</code>, <code>nPendingWithdrawals</code>, <code>lockedUntilTimestamp</code></td>
+                <td>Sum <code>delegated + undelegated + totalPendingWithdrawal</code> at live HYPE mid for total staking value, while keeping cooldown balances visually separate from liquid Spot HYPE.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Rewards</strong></td>
+                <td><code>{"type":"referral","user":"0x..."}</code></td>
+                <td><code>unclaimedRewards</code>, cumulative referred volume, claim history</td>
+                <td>Unclaimed referral rebates are claimable USDC that do not appear inside Spot USDC until explicitly settled via <code>claimRewards</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          You can independently verify these six endpoints from any terminal using our MIT-licensed, zero-dependency CLI
+          in the public repository (<code>node scripts/l1-snapshot.mjs 0xYOUR_ADDRESS --reconcile --subs</code>) and
+          cross-check every layer against the browser dashboard.
+        </p>
+
+        <h2 id="four-tier-liquidity">3. The 4-Tier Capital Liquidity Framework</h2>
+        <p>
+          Total net equity answers "how much am I worth?"—but operational risk management requires answering "how fast
+          can I mobilize cash?" Grouping Hyperliquid's six layers into four explicit liquidity tiers eliminates the
+          classic "$0 withdrawable" surprise when you need funds on Arbitrum or margin during a market drawdown.
+        </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Liquidity Tier</th>
+                <th>What Belongs Here</th>
+                <th>Time to Exit to Arbitrum USDC</th>
+                <th>Release Mechanism</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tier 1: Liquid Cash</strong></td>
+                <td>Spendable USDC after maintenance margin and holds (<code>tokenToAvailableAfterMaintenance[0]</code> on Unified; <code>Spot free USDC + clamped Perps withdrawable</code> on Standard).</td>
+                <td><strong>~1–3 minutes</strong></td>
+                <td>Immediate Bridge Withdraw via Arbitrum One Circle CCTP (Standard accounts transfer Spot → Perps first at zero fee).</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 2: Active Collateral &amp; Spot Assets</strong></td>
+                <td>Unified Margin shared USDC backing open Perps, resting limit-order holds, Standard Perps occupied margin, and non-USDC Spot tokens.</td>
+                <td><strong>Minutes (market-dependent)</strong></td>
+                <td>Cancel open orders, close Perps with Reduce-only protection, or market-sell Spot tokens into USDC before withdrawing.</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 3: Locked Yield Capital (Vaults &amp; Earn)</strong></td>
+                <td>HLP Vault shares, community/user Vault shares, and Earn supply (net of borrow debt and subject to reserve utilization).</td>
+                <td><strong>Instant to 4 days</strong></td>
+                <td>Repay Earn debt and withdraw supply if reserve liquidity permits; redeem Vaults once the <strong>4-day HLP lockup</strong> or <strong>1-day user-vault lockup</strong> elapses.</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 4: Staking &amp; 7-Day Unbonding Queue</strong></td>
+                <td>Delegated HYPE on validators, unstaked HYPE in staking balance, and pending withdrawals in the L1 unbonding queue.</td>
+                <td><strong>Up to 7+ days</strong></td>
+                <td>Undelegate after validator lockup elapses, submit <code>cWithdraw</code> (max 5 pending requests), wait out the protocol-enforced <strong>7-day unbonding queue</strong>, then sell Spot HYPE if desired.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-box">
+          <span class="callout-title">Exact Conservation Across Tiers (Including Rewards &amp; Debt)</span>
+          <p>
+            Hypurrfolio's Capital Allocation breakdown keeps gross assets strictly conserved:
+            <code>Liquid Cash + Active Collateral + Spot Assets + Vaults &amp; Earn Supply + HYPE Staking + Claimable Rewards</code>,
+            minus <code>Earn Borrow Debt</code> and any <code>Negative Equity Deficit</code>, equals
+            <strong>Reconciled Net Equity</strong>. Claimable referral rebates sit as a lightweight fifth annotation
+            that converts directly into Tier 1/Spot USDC in one wallet signature.
+          </p>
+        </div>
+
+        <h2 id="thirteen-l1-actions">4. Complete Reference: All 13 Wallet-Signed L1 Actions</h2>
+        <p>
+          Read-only trackers force you back into another app the moment you spot an issue. Hypurrfolio pairs full
+          six-layer visibility with 13 direct wallet-signed L1 actions constructed locally in your browser and submitted
+          directly to Hyperliquid's official exchange endpoint—updating only the affected modules in roughly 0.4 seconds
+          after settlement.
+        </p>
+        <p>
+          Every action below enforces pre-flight freshness checks (blocking stale snapshots or unconfirmed account
+          modes) and executes strictly on the <strong>Master account default DEX</strong> for confirmed Standard and
+          Unified Accounts:
+        </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Layer</th>
+                <th>Action Name</th>
+                <th>Preconditions &amp; Safety Checks</th>
+                <th>Scope &amp; Protocol Rules / Fees</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>Spot</strong></td>
+                <td>Market Sell Spot Token</td>
+                <td>Fresh Spot state, confirmed direct Spot/USDC pair, live mid price, notional ≥ 10 USDC.</td>
+                <td>Master default Spot/USDC; IOC limit order with configurable slippage cap (bps).</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>Spot</strong></td>
+                <td>Cancel Spot Open Order</td>
+                <td>Fresh <code>frontendOpenOrders</code> state and exact <code>asset</code> + <code>oid</code> match.</td>
+                <td>Master default Spot; zero protocol fee; frees held Spot tokens or USDC immediately.</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>Spot</strong></td>
+                <td>Spot ↔ Perps USDC Transfer</td>
+                <td>Confirmed Standard Account (<code>default</code> / <code>disabled</code>) and positive free USDC.</td>
+                <td>Master account; <code>usdClassTransfer</code>, zero fee. Automatically disabled (N/A) on Unified Accounts because USDC is already shared.</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><strong>Spot</strong></td>
+                <td>Bridge Withdraw USDC</td>
+                <td>Valid Arbitrum One <code>0x</code> destination address; requested amount &gt; 1.00 USDC.</td>
+                <td>Master account; routes via <strong>Arbitrum One Circle CCTP</strong> (<code>sendToEvmWithData</code>), <strong>1.00 USDC protocol fee</strong>. Unified withdraws from Spot USDC; Standard withdraws from Perps (transfer Spot → Perps first if needed).</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><strong>Perps</strong></td>
+                <td>Market Close Position</td>
+                <td>Open Master default-DEX position, live mid price, notional ≥ 10 USDC.</td>
+                <td>Master default DEX only; IOC order with <strong>Reduce-only enforced</strong> so a close can never flip your position direction.</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><strong>Perps</strong></td>
+                <td>Cancel Perps Order</td>
+                <td>Fresh open/trigger order state with exact <code>asset</code>, <code>oid</code>, and size verification.</td>
+                <td>Master default DEX only; zero protocol fee; releases order margin holds.</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><strong>Earn</strong></td>
+                <td>Deposit to Earn</td>
+                <td>Confirmed spendable Spot balance for supported Earn reserve token.</td>
+                <td>Master account; supplies Spot asset into Hyperliquid Earn lending pool.</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td><strong>Earn</strong></td>
+                <td>Withdraw Earn Supply</td>
+                <td>Confirmed healthy Earn account (<code>health === "healthy"</code>) and sufficient pool reserve liquidity.</td>
+                <td>Master account; <code>borrowLend</code> withdraw capped by supply value and reserve balance.</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td><strong>Earn</strong></td>
+                <td>Repay Earn Borrow</td>
+                <td>Confirmed debt balance and spendable Spot balance in the borrowed token.</td>
+                <td>Master account; <code>borrowLend</code> repay capped by lesser of debt (incl. accrued interest) and free Spot balance.</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td><strong>Vaults</strong></td>
+                <td>Redeem / Withdraw Vault Equity</td>
+                <td>Vault lockup confirmed elapsed (4-day HLP / 1-day user vault) and valid <code>maxWithdrawable</code>.</td>
+                <td>Master account; <code>vaultTransfer</code> (<code>isDeposit: false</code>). Full withdrawals send <code>usd: 0</code> so live HLP PnL ticks do not trigger insufficient-equity errors.</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td><strong>Staking</strong></td>
+                <td>Undelegate HYPE</td>
+                <td>Valid validator address and confirmed elapsed validator delegation lockup.</td>
+                <td>Master account; <code>tokenDelegate</code> (<code>isUndelegate: true</code>) moves HYPE from validator to staking balance.</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td><strong>Staking</strong></td>
+                <td>Withdraw Unstaked HYPE</td>
+                <td>Confirmed undelegated balance and fewer than 5 pending withdrawal requests in queue.</td>
+                <td>Master account; <code>cWithdraw</code> starts the protocol-enforced <strong>7-day unbonding cooldown</strong> back to Spot HYPE.</td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <td><strong>Rewards</strong></td>
+                <td>Claim Referral Rewards</td>
+                <td>Confirmed positive <code>unclaimedRewards</code> balance from <code>referral</code> endpoint.</td>
+                <td>Master account; <code>claimRewards</code> settles accrued USDC rebates directly to your account.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-box callout-warn">
+          <span class="callout-title">How Session Agents Protect Routine Actions vs. Capital Transfers</span>
+          <p>
+            Before executing routine maintenance actions (order cancels, market closes, spot sells, Earn operations,
+            vault redemptions, or reward claims), Hypurrfolio asks your wallet to sign a one-time ephemeral session
+            agent approval (<code>approveAgent</code>). By Hyperliquid L1 design, an agent can never withdraw funds out
+            of your wallet and clears automatically when you close or refresh the tab. Capital exits—including Bridge
+            Withdraw (<code>sendToEvmWithData</code>), Spot ↔ Perps transfers (<code>usdClassTransfer</code>), and HYPE
+            staking withdrawals (<code>cWithdraw</code> / <code>tokenDelegate</code>)—always require a direct EIP-712
+            signature from your owner wallet. See our
+            <a class="inline-link" href="../non-custodial-security/">Non-Custodial Security guide</a> for the full
+            payload inspection checklist.
+          </p>
+        </div>
+
+        <h2 id="operator-workflows">5. Three Everyday Portfolio Maintenance Workflows</h2>
+        <p>
+          Knowing the endpoints and actions is useful; chaining them in the right sequence prevents rejected
+          transactions, stranded margin, and misread balances. Below are the three highest-frequency workflows for
+          full-stack Hyperliquid accounts.
+        </p>
+
+        <h3>Workflow A: Full-Stack Daily Balance-Sheet Check (Watch-Only First)</h3>
+        <ol>
+          <li>
+            <strong>Open your address watch-only:</strong> Bookmark your shareable deep-link
+            (<code>https://app.hypurrfolio.xyz/?address=0xYOUR_ADDRESS</code>) so routine checks load immediately with
+            zero wallet connection and zero Web3 SDK overhead.
+          </li>
+          <li>
+            <strong>Audit liquidity ratio before net worth:</strong> Check the Capital Allocation donut first to confirm
+            what percentage of equity sits in <strong>Liquid Cash</strong> versus <strong>Active Collateral</strong>,
+            <strong>Vaults/Earn</strong>, and <strong>HYPE Staking</strong>.
+          </li>
+          <li>
+            <strong>Sweep low-friction housekeeping items:</strong> Note whether any HLP or community vault lockup has
+            expired, whether an unbonding HYPE slot has settled, or whether referral rebates are ready to claim—then
+            connect your wallet only if you decide to sign an action.
+          </li>
+        </ol>
+
+        <h3>Workflow B: Sub-Account &amp; HIP-3 Multi-DEX Exposure Reconciliation</h3>
+        <ol>
+          <li>
+            <strong>Switch scopes deliberately:</strong> Use the Account Scope Switcher to toggle between
+            <strong>Master</strong>, <strong>Combined (Master + Sub-Accounts)</strong>, and individual sub-accounts.
+            Remember that sub-accounts cover <strong>Perps and Spot only</strong>; Vaults, Earn, Staking, and Rewards
+            remain isolated to the Master account.
+          </li>
+          <li>
+            <strong>Verify per-sub-account abstraction modes:</strong> A Unified Master wallet frequently holds legacy
+            Standard sub-accounts. Hypurrfolio detects each sub-account's own <code>abstraction</code> field
+            independently so Combined Net Equity never mixes Standard and Unified formulas.
+          </li>
+          <li>
+            <strong>Inspect HIP-3 DEXs and Idle DEX Collateral:</strong> In the Perps tab, filter by active HIP-3 DEXs
+            (such as Trade[XYZ]) to spot open exposure or idle collateral left behind on a Standard DEX with zero open
+            positions. Whenever you need to trade or adjust positions on a sub-account or HIP-3 DEX, switch to
+            <code>app.hyperliquid.xyz</code> or the official SDK.
+          </li>
+        </ol>
+
+        <h3>Workflow C: Rapid De-Risking and Clean Arbitrum Exit Loop</h3>
+        <p>
+          Whether you are rotating capital off-chain or exiting during a frontend restriction (covered step by step with
+          screenshots in our
+          <a class="inline-link" href="../withdraw-from-hyperliquid-without-frontend/">Withdraw Without Frontend guide</a>),
+          always unwind in dependency order so each step unlocks the next:
+        </p>
+        <ol>
+          <li>
+            <strong>Free reserved margin first:</strong> Cancel all resting Perps and Spot limit orders so order holds
+            return to free balances.
+          </li>
+          <li>
+            <strong>Flatten directional risk:</strong> Use <strong>Close</strong> with <strong>MAX</strong> and
+            enforced <strong>Reduce-only</strong> protection on open Master Perps positions, then market-sell unwanted
+            Spot tokens into USDC.
+          </li>
+          <li>
+            <strong>Clear Earn liabilities and trigger time-locked exits:</strong> Repay any Earn borrow balance before
+            withdrawing Earn supply, redeem unlocked Vaults, and start HYPE undelegation/withdrawal early so protocol
+            timers (1-day user vault, 4-day HLP, 7-day HYPE unbonding) begin immediately.
+          </li>
+          <li>
+            <strong>Bridge USDC to Arbitrum One:</strong> On Standard accounts, click
+            <strong>Transfer Spot → Perps</strong> (zero fee) first; Unified Accounts skip this step. Open
+            <strong>Bridge Withdraw</strong>, paste your Arbitrum destination address, verify the
+            <strong>1.00 USDC</strong> Circle CCTP fee and net payout, and approve the EIP-712 signature in your wallet.
+          </li>
+        </ol>
+
+        <h2 id="capability-boundaries">6. Objective Scope and Capability Boundaries</h2>
+        <p>
+          Hypurrfolio is purpose-built as a Hyperliquid portfolio and asset dashboard—not an orderbook trading terminal
+          and not a multi-chain EVM tracker. Being explicit about what is live versus read-only or out of scope helps
+          you pick the right tool for each job.
+        </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Live in Hypurrfolio Today</th>
+                <th>Current Boundary / Recommended Companion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Master Default DEX (6 Layers)</strong></td>
+                <td>Full reconciled read view + 13 direct wallet-signed L1 actions + ~0.4s incremental post-action sync.</td>
+                <td>No K-line charts, orderbooks, or new leveraged entry orders; use <code>app.hyperliquid.xyz</code> for active trading.</td>
+              </tr>
+              <tr>
+                <td><strong>HIP-3 Multi-DEX Perps</strong></td>
+                <td>Read-only position tracking, DEX filtering, Standard Idle DEX Collateral detection, and Unified USDC reconciliation.</td>
+                <td>Write actions on HIP-3 DEXs are not supported; non-USDC collateral HIP-3 DEXs under Unified mode fail closed from net totals.</td>
+              </tr>
+              <tr>
+                <td><strong>Sub-Accounts</strong></td>
+                <td>Read-only Master, Combined, and individual sub-account switching for Perps &amp; Spot with per-sub-account mode detection.</td>
+                <td>Sub-account write actions remain on <code>app.hyperliquid.xyz</code>; Vaults, Earn, Staking, and Rewards are Master-only.</td>
+              </tr>
+              <tr>
+                <td><strong>Account Modes</strong></td>
+                <td>Full read + write support for Standard (<code>default</code> / <code>disabled</code>) and Unified Account (<code>unifiedAccount</code>).</td>
+                <td><code>portfolioMargin</code> and <code>dexAbstraction</code> fail closed (write actions disabled; Perps excluded from totals to prevent miscalculation).</td>
+              </tr>
+              <tr>
+                <td><strong>Architecture &amp; Source Scope</strong></td>
+                <td>Zero-backend browser client talking directly to official Hyperliquid APIs; open-source website, guides, <code>SECURITY.md</code>, and <code>l1-snapshot.mjs</code> CLI.</td>
+                <td>The production web client (<code>app.hypurrfolio.xyz</code>) is currently closed source and browser-verifiable via <code>SECURITY.md</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </article>
+
+      <section class="article-faq" id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What are the 6 native Hyperliquid asset layers tracked in Hypurrfolio?</summary>
+            <p>
+              Hypurrfolio consolidates all six native HyperCore L1 layers into a single reconciled view: Spot (tokens,
+              USDC, and open orders), Perps (main DEX plus read-only HIP-3 multi-DEX positions and Idle DEX Collateral),
+              Earn (supply and borrow positions), Vaults (HLP and community vaults with lockup state), HYPE Staking
+              (delegated, unstaked, and 7-day unbonding queue), and Referral Rewards (claimable USDC rebates).
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need to connect a wallet to inspect my Hyperliquid portfolio across all 6 layers?</summary>
+            <p>
+              No. Hypurrfolio follows a Read First, Connect When Acting workflow. You can paste any public
+              <code>0x</code> address or Hyperliquid Explorer URL, or open a Live Mainnet Demo sample, to inspect all
+              six asset layers, HIP-3 positions, and sub-account scopes read-only with zero wallet connection. Connect a
+              wallet only when you want to sign one of the 13 direct L1 actions.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Which Hyperliquid accounts and markets support the 13 wallet-signed L1 actions?</summary>
+            <p>
+              All 13 direct wallet-signed L1 actions execute on the Master account default DEX for confirmed Standard
+              (<code>default</code> or <code>disabled</code>) and Unified Account (<code>unifiedAccount</code>)
+              addresses. HIP-3 multi-DEX positions and Sub-Accounts are read-only in Hypurrfolio, and accounts using
+              <code>portfolioMargin</code> or <code>dexAbstraction</code> fail closed rather than submitting unsafe
+              write payloads.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How long do HLP vaults, user vaults, and unstaked HYPE stay locked before withdrawal?</summary>
+            <p>
+              Hyperliquid enforces fixed protocol lockups at Layer 1: Hyperliquid Provider (HLP) deposits lock for 4
+              days, user and community vaults lock for 1 day, and withdrawing unstaked HYPE back to Spot enters a 7-day
+              unbonding queue limited to 5 concurrent pending requests. No frontend or support agent can bypass these
+              on-chain timers.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How does Bridge Withdraw move USDC off Hyperliquid, and what fee applies?</summary>
+            <p>
+              Hypurrfolio's Bridge Withdraw submits a wallet-signed Circle CCTP withdrawal
+              (<code>sendToEvmWithData</code>) directly to Arbitrum One with a 1.00 USDC protocol fee, so the requested
+              amount must exceed 1.00 USDC. Unified Accounts withdraw directly from Spot USDC, while Standard Accounts
+              first transfer Spot USDC to Perps at zero fee before bridging to Arbitrum.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can Hypurrfolio replace app.hyperliquid.xyz for active orderbook trading?</summary>
+            <p>
+              No, and it is intentionally not built to compete with <code>app.hyperliquid.xyz</code>. Hypurrfolio is a
+              zero-backend Hyperliquid portfolio and asset dashboard focused on reconciled net equity, capital liquidity
+              visibility, and routine account maintenance—not K-line charting, orderbook depth, or high-frequency order
+              entry. Keep using <code>app.hyperliquid.xyz</code> for active trading, HIP-3 execution, and sub-account
+              writes.
+            </p>
+          </details>
+        </div>
+      </section>
 
       <div class="article-cta">
         <div>
-          <h3>Manage your full Hyperliquid account in one view</h3>
-          <p>6 asset classes · 13 wallet-signed actions · ~0.4s incremental sync.</p>
+          <h3>Inspect all 6 Hyperliquid layers read-only right now</h3>
+          <p>
+            Open a real mainnet Unified Account sample or paste any 0x address to check liquidity tiers, HIP-3
+            exposure, and sub-accounts—no wallet required until you act.
+          </p>
         </div>
-        <a class="btn btn-primary btn-lg" href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer"
-          >Launch App ↗</a
-        >
+        <div class="article-cta-actions">
+          <a
+            class="btn btn-primary btn-lg"
+            href="https://app.hypurrfolio.xyz/?address=0x24fb6523036ebcb3cc51deff138066dccf6bed0f"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Try Live Demo (Unified) ↗</a
+          >
+          <a class="btn btn-outline btn-lg" href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer"
+            >Watch-Only 0x Lookup ↗</a
+          >
+        </div>
       </div>
+
+      <section class="related-guides" aria-label="Related Technical Guides">
+        <span class="related-guides-title">Continue Reading</span>
+        <div class="related-grid">
+          <a class="related-card" href="../unified-margin-accounting/">
+            <h3>How Hyperliquid Unified Margin Accounting Works</h3>
+            <p>
+              Stop double-counting shared Spot/Perps USDC and unrealized PnL with mainnet-verified /info rules and
+              audited TypeScript formulas.
+            </p>
+            <span class="mint-link">Read guide →</span>
+          </a>
+          <a class="related-card" href="../non-custodial-security/">
+            <h3>Non-Custodial Security &amp; 60-Second Browser Verification</h3>
+            <p>
+              Verify zero-backend Hyperliquid API calls in browser DevTools, inspect EIP-712 signing payloads, and check
+              official domains safely.
+            </p>
+            <span class="mint-link">Read guide →</span>
+          </a>
+          <a class="related-card" href="../withdraw-from-hyperliquid-without-frontend/">
+            <h3>How to Withdraw From Hyperliquid Without the Official Frontend</h3>
+            <p>
+              Illustrated 4-step walkthrough to close perps, redeem HLP vaults, unstake HYPE, and bridge USDC to Arbitrum
+              via Circle CCTP.
+            </p>
+            <span class="mint-link">Read guide →</span>
+          </a>
+          <a class="related-card" href="../">
+            <h3>All Hyperliquid Technical Guides</h3>
+            <p>
+              Browse the full Hypurrfolio documentation hub covering L1 accounting, portfolio workflows, and browser
+              self-verification.
+            </p>
+            <span class="mint-link">View all guides →</span>
+          </a>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
@@ -153,10 +772,14 @@
           <img class="hypurr-logo footer-logo" src="../../assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
           <span>Hypurr<span class="brand-accent">folio</span></span>
         </span>
-        <span class="footer-note">Independent zero-backend asset dashboard for Hyperliquid. Unaffiliated with Hyperliquid Labs and distinct from Hyperfolio (Hyperbeat / hyperfolio.xyz) and Hyperfolio (hyperfolio.fun).</span>
+        <span class="footer-note">
+          Independent zero-backend asset dashboard for Hyperliquid. Unaffiliated with Hyperliquid Labs and distinct from
+          Hyperfolio (Hyperbeat / hyperfolio.xyz) and Hyperfolio (hyperfolio.fun).
+        </span>
         <div class="footer-links">
           <a href="../../">Home</a>
-          <a href="https://app.hypurrfolio.xyz" target="_blank" rel="noopener noreferrer">App ↗</a>
+          <a href="../">Guides</a>
+          <a href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer">App ↗</a>
           <a href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </div>
