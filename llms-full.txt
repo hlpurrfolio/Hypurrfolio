@@ -18,6 +18,7 @@
 - Unified Margin Accounting: https://hypurrfolio.xyz/guides/unified-margin-accounting/
 - Managing All 6 Hyperliquid Asset Layers: https://hypurrfolio.xyz/guides/hyperliquid-portfolio-management/
 - Non-Custodial Security & Browser Verification: https://hypurrfolio.xyz/guides/non-custodial-security/
+- Withdraw From Hyperliquid Without the Official Frontend (Flagged Address Guide): https://hypurrfolio.xyz/guides/withdraw-from-hyperliquid-without-frontend/
 
 ## Supported Hyperliquid Coverage (6 Asset Layers · 13 Direct L1 Actions)
 - **Spot (4 actions)**: Balances, open orders, fills, deposits & withdrawals. Direct actions: market sell, cancel open Spot order, Spot ↔ Perps USDC transfer, withdraw USDC.
@@ -37,7 +38,7 @@
 - **Zero-Backend & Browser-Verifiable**: Queries official Hyperliquid endpoints (`https://api.hyperliquid.xyz/info` and `https://rpc.hyperliquid.xyz/evm`) directly from the browser with no backend server or key custody.
 
 ## Repository Scope & Verification
-- Public repository (`github.com/hlpurrfolio/Hypurrfolio`): Website, technical guides, `SECURITY.md` network self-verification guide, and open-source zero-dependency Node.js L1 Snapshot & Reconciliation CLI (`scripts/l1-snapshot.mjs`, v1.1.0 with `--reconcile`, `--hip3`, `--subs`, `--json` and 10 offline unit tests).
+- Public repository (`github.com/hlpurrfolio/Hypurrfolio`): Website, technical guides, `SECURITY.md` network self-verification guide, and open-source zero-dependency Node.js L1 Snapshot & Reconciliation CLI (`scripts/l1-snapshot.mjs`, v1.1.0 with `--reconcile`, `--hip3`, `--subs`, `--json` and 12 offline unit tests).
 - Core web client (`app.hypurrfolio.xyz`): Currently closed source; runtime network requests can be verified in browser DevTools via `SECURITY.md`.
 
 ## Watch-Only Mode, Live Demo & URL Deep-Links

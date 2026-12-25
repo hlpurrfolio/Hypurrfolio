@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080f12" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <title>Withdraw From Hyperliquid Without Frontend (Flagged Fix)</title>
+    <meta
+      name="description"
+      content="How to withdraw from Hyperliquid without the official frontend: close perps, redeem HLP vaults, unstake HYPE, and bridge USDC to Arbitrum via Circle CCTP."
+    />
+    <link rel="canonical" href="https://hypurrfolio.xyz/guides/withdraw-from-hyperliquid-without-frontend/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Hypurrfolio" />
+    <meta
+      property="og:title"
+      content="How to Withdraw From Hyperliquid Without the Official Frontend (Flagged Address Guide)"
+    />
+    <meta
+      property="og:description"
+      content="Illustrated 4-step guide to closing Hyperliquid perps, redeeming HLP vaults, unstaking HYPE, and withdrawing USDC to a new Arbitrum wallet via Circle CCTP."
+    />
+    <meta property="og:url" content="https://hypurrfolio.xyz/guides/withdraw-from-hyperliquid-without-frontend/" />
+    <meta property="og:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Withdraw From Hyperliquid Without Frontend (Flagged Fix)" />
+    <meta
+      name="twitter:description"
+      content="Blocked on app.hyperliquid.xyz by high-risk screening (KuCoin, MEXC, HTX)? Close perps, redeem HLP, unstake HYPE, and withdraw USDC via Circle CCTP."
+    />
+    <meta name="twitter:image" content="https://hypurrfolio.xyz/og-preview.png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <link rel="stylesheet" href="../../styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "How to Withdraw From Hyperliquid Without the Official Frontend (Flagged Address Guide)",
+            "description": "Step-by-step illustrated guide to checking balances, closing perps, redeeming HLP vaults, unstaking HYPE, and withdrawing USDC to Arbitrum via Circle CCTP when app.hyperliquid.xyz blocks your wallet.",
+            "datePublished": "2026-12-25",
+            "dateModified": "2026-12-25",
+            "about": [
+              "Withdraw from Hyperliquid without frontend",
+              "Hyperliquid third-party screening restriction",
+              "Access restriction for Kucoin-related activity",
+              "Hyperliquid Circle CCTP USDC withdrawal"
+            ],
+            "image": "https://hypurrfolio.xyz/og-preview.png",
+            "author": { "@type": "Organization", "name": "Hypurrfolio", "url": "https://hypurrfolio.xyz/" },
+            "publisher": { "@type": "Organization", "name": "Hypurrfolio", "url": "https://hypurrfolio.xyz/" },
+            "mainEntityOfPage": "https://hypurrfolio.xyz/guides/withdraw-from-hyperliquid-without-frontend/"
+          },
+          {
+            "@type": "HowTo",
+            "name": "How to Withdraw From Hyperliquid Without the Official Frontend",
+            "description": "Four-step walkthrough to inspect your Hyperliquid L1 account, close open perps, release locked funds, and withdraw USDC to Arbitrum via Circle CCTP.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Inspect your wallet address first",
+                "text": "Open app.hypurrfolio.xyz and paste your 0x wallet address into the search bar (or click Connect wallet) to see your live on-chain positions and balances.",
+                "image": "https://hypurrfolio.xyz/assets/guides/withdraw-without-frontend/01-inspect-address.png"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Check all 6 asset tabs and withdrawable balance",
+                "text": "Review Perps, Spot, Earn, Vaults, Staking, and Rewards so you know whether open orders, margin, HLP lockups, or staked HYPE are holding back withdrawable USDC.",
+                "image": "https://hypurrfolio.xyz/assets/guides/withdraw-without-frontend/02-portfolio-overview.png"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Cancel open orders, close perps, and clear spot or earn",
+                "text": "Connect your wallet, cancel resting limit orders, use Close with MAX and Reduce-only protection to exit open perps, then sell spot tokens to USDC or repay Earn debt.",
+                "image": "https://hypurrfolio.xyz/assets/guides/withdraw-without-frontend/03-market-close-modal.png"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "Withdraw USDC to Arbitrum via Circle CCTP",
+                "text": "Click Withdraw, move Spot USDC to Perps first if prompted on a Standard account, enter your Arbitrum destination address, verify the 1.00 USDC fee and net amount, and confirm in your wallet.",
+                "image": "https://hypurrfolio.xyz/assets/guides/withdraw-without-frontend/04-bridge-withdraw-cctp.png"
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Hypurrfolio", "item": "https://hypurrfolio.xyz/" },
+              { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://hypurrfolio.xyz/guides/" },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Withdraw Without Frontend",
+                "item": "https://hypurrfolio.xyz/guides/withdraw-from-hyperliquid-without-frontend/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Are my funds frozen or lost if Hyperliquid flags my address as high risk?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The warning blocks access to the official app.hyperliquid.xyz web frontend, not your on-chain HyperCore L1 balance. However, any open perpetual positions remain live, continue accruing funding, and can still be liquidated if the market moves against you."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why was my wallet blocked over KuCoin even if I am not in the EU?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Following the EU 22nd sanctions package in December 2026, Hyperliquid announced on December 19, 2026 that wallets with KuCoin transfer history through December 17 were restricted on its web interface regardless of where the user lives. Earlier screening waves also flagged wallets with MEXC and HTX transfer history."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does my balance show money, but my withdrawable USDC is $0?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Funds cannot leave the account while tied up in open limit orders, active perpetual margin, non-USDC spot tokens, Earn positions, HLP vaults, or staked HYPE. On a Standard account, Spot USDC must also be transferred to Perps before withdrawing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "My funds are in the HLP vault or staked HYPE—can I withdraw them immediately?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. You can request a vault redemption or start unstaking right away, but HLP has a 4-day lockup, user vaults have a 1-day lockup, and staked HYPE has a 7-day unbonding queue enforced by the protocol. Anyone claiming they can unlock those early is running a scam."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I withdraw to a different Arbitrum wallet, and is Hypurrfolio safe to connect?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. In Bridge Withdraw you can paste any Arbitrum address you control and withdraw USDC via Circle CCTP with a 1.00 USDC protocol fee. Hypurrfolio never asks for your seed phrase or private key—every withdrawal must be reviewed and signed in your own wallet, and you can verify in browser DevTools that it talks directly to official Hyperliquid endpoints."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner rail">
+        <a class="brand" href="../../" aria-label="Hypurrfolio home">
+          <img class="hypurr-logo nav-logo" src="../../assets/brand/hypurrfolio-mark.svg" alt="Hypurrfolio" />
+          <span>Hypurr<span class="brand-accent">folio</span></span>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="../../#coverage">Coverage</a>
+          <a href="../../#architecture">Architecture</a>
+          <a href="../" class="active">Guides</a>
+          <a href="../../#faq">FAQ</a>
+        </nav>
+        <div class="topbar-right">
+          <a
+            class="quiet-link"
+            href="https://github.com/hlpurrfolio/Hypurrfolio"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub ↗</a
+          >
+          <a class="btn btn-primary" href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer"
+            >Launch App ↗</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="rail article-shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Home</a>
+        <span>/</span>
+        <a href="../">Guides</a>
+        <span>/</span>
+        <span>Withdraw Without Frontend</span>
+      </nav>
+
+      <div class="article-trust-bar">
+        <span>Last updated: 2026-12-25</span>
+        <span>·</span>
+        <span>Covers KuCoin (Dec 19), MEXC &amp; HTX frontend blocks</span>
+        <span>·</span>
+        <span>Arbitrum One via Circle CCTP</span>
+      </div>
+
+      <h1>How to Withdraw From Hyperliquid Without the Official Frontend (Flagged Address Guide)</h1>
+      <p class="article-lead">
+        First: <strong>your funds are not frozen on-chain.</strong> Whether you hit
+        <em>"Your address has been flagged as high risk by a third-party screening tool"</em> or the December 19
+        <em>"Access restriction for Kucoin-related activity"</em> notice, only the official
+        <code>app.hyperliquid.xyz</code> website is blocked—Hyperliquid Layer 1 is still live.
+      </p>
+
+      <article class="article-body">
+        <p>
+          Most recently, on <strong>December 19, 2026</strong>, Hyperliquid restricted web access for wallets that had
+          transfers to or from <strong>KuCoin</strong> through December 17 following EU sanctions—similar to earlier
+          waves that affected wallets linked to <strong>MEXC</strong> and <strong>HTX</strong>. Your balance is still on
+          HyperCore L1, which also means <strong>any open perpetual positions are still live</strong>: funding keeps
+          running and liquidations still trigger normally.
+        </p>
+
+        <div class="callout-box callout-warn">
+          <span class="callout-title">Watch out for fake support DMs</span>
+          <p>
+            Anyone messaging you on Discord, Telegram, or X offering to "unblock your Hyperliquid address" is a
+            scammer. Never enter your seed phrase or private key on any website or form.
+          </p>
+        </div>
+
+        <h2 id="appeal-or-withdraw">Should you appeal or withdraw first?</h2>
+        <ul>
+          <li>
+            <strong>No open leverage and not in a rush:</strong> Use the official support appeal link shown on the
+            Hyperliquid notice with your wallet address and funding transaction hashes. Some false positives (for
+            example during the MEXC wave) cleared within a day, though KuCoin-related reviews may take longer.
+          </li>
+          <li>
+            <strong>Open perp positions or want your funds back in your own wallet now:</strong> Follow the 4 steps
+            below to close risk and withdraw USDC to Arbitrum.
+          </li>
+        </ul>
+
+        <h2 id="step-1-inspect">Step 1: Check what is still open in your account</h2>
+        <p>
+          Open
+          <a class="inline-link" href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer"
+            >app.hypurrfolio.xyz</a
+          >
+          and paste your public <code>0x</code> wallet address into the search bar, then click
+          <strong>Inspect</strong>. You can check everything read-only first without connecting your wallet—or click
+          <strong>Connect wallet</strong> in the top-right corner if you already know you want to close positions right
+          away.
+        </p>
+
+        <figure class="guide-figure">
+          <img
+            src="../../assets/guides/withdraw-without-frontend/01-inspect-address.png"
+            alt="Hypurrfolio landing screen with the 0x address search bar, Inspect button, and Connect wallet button"
+            width="1280"
+            height="820"
+            loading="eager"
+          />
+          <figcaption>
+            Step 1 — Paste your 0x address and click Inspect to view live on-chain positions before connecting a wallet.
+          </figcaption>
+        </figure>
+
+        <h2 id="step-2-overview">Step 2: Check all 6 tabs and why withdrawable USDC may look lower</h2>
+        <p>
+          Once your wallet loads, check the six tabs across the top—<strong>Perps</strong>, <strong>Spot</strong>,
+          <strong>Earn</strong>, <strong>Vaults</strong>, <strong>Staking</strong>, and <strong>Rewards</strong>—and
+          compare your total portfolio value against your actually withdrawable USDC.
+        </p>
+        <p>
+          A common point of confusion is seeing money in your total balance while withdrawable USDC shows
+          <code>$0</code>. On Hyperliquid, USDC cannot be withdrawn while it is backing an open perp position, sitting
+          in an open limit order, held as a spot token, supplied to Earn, locked in HLP/Vaults, or staked as HYPE. (If
+          your account uses Unified Margin, see our
+          <a class="inline-link" href="../unified-margin-accounting/">Unified Margin accounting guide</a> for how shared
+          USDC works.)
+        </p>
+
+        <figure class="guide-figure">
+          <img
+            src="../../assets/guides/withdraw-without-frontend/02-portfolio-overview.png"
+            alt="Hypurrfolio portfolio overview showing all 6 Hyperliquid asset tabs, capital breakdown, and open Perps positions"
+            width="1280"
+            height="1020"
+            loading="lazy"
+          />
+          <figcaption>
+            Step 2 — Review all 6 asset tabs to spot open perps, limit orders, vault lockups, or staked HYPE before
+            withdrawing.
+          </figcaption>
+        </figure>
+
+        <h2 id="step-3-close">Step 3: Close perps, redeem HLP vaults, and unstake HYPE without the official frontend</h2>
+        <p>
+          Click <strong>Connect wallet</strong> and clear your account in this order so funds unlock cleanly:
+        </p>
+        <ol>
+          <li>
+            <strong>Cancel open orders:</strong> Check both <strong>Perps</strong> and <strong>Spot</strong> open orders
+            and cancel any resting limit orders so reserved USDC is freed.
+          </li>
+          <li>
+            <strong>Close open perp positions:</strong> In the <strong>Perps</strong> tab, click
+            <strong>Close</strong> on each position, click <strong>MAX</strong>, check the slippage cap, and confirm.
+            Closing orders enforce <strong>Reduce-only</strong> so you cannot accidentally open a reverse position.
+          </li>
+          <li>
+            <strong>Clear Spot, Earn, Vaults, and Staking:</strong> In <strong>Spot</strong>, sell tokens into USDC if
+            you want to bridge out. In <strong>Earn</strong>, repay any borrow balance and withdraw supply. In
+            <strong>Vaults</strong> and <strong>Staking</strong>, start redeeming or unstaking—note that HLP's 4-day
+            lockup, user vaults' 1-day lockup, and HYPE's 7-day unbonding period are enforced by the protocol and must
+            finish before those funds can be withdrawn.
+          </li>
+        </ol>
+
+        <figure class="guide-figure">
+          <img
+            src="../../assets/guides/withdraw-without-frontend/03-market-close-modal.png"
+            alt="Hypurrfolio Close Perps modal showing Reduce-only Enforced, MAX amount button, and slippage protection"
+            width="1280"
+            height="820"
+            loading="lazy"
+          />
+          <figcaption>
+            Step 3 — Close open perpetual positions with MAX and Reduce-only protection to release margin back into
+            withdrawable USDC.
+          </figcaption>
+        </figure>
+
+        <div class="callout-box">
+          <span class="callout-title">Two quick things to know before signing</span>
+          <ul>
+            <li>
+              <strong>One-time connection prompt:</strong> Before your first cancel, close, or spot sell, your wallet
+              will ask you to approve a temporary session agent. On Hyperliquid, an agent can only sign trades and
+              cancels—<strong>it cannot withdraw funds</strong>, and it clears automatically when you close or refresh
+              the tab.
+            </li>
+            <li>
+              <strong>Scope boundary:</strong> Hypurrfolio executes actions on your <strong>Master account default DEX</strong>.
+              If you have funds in <strong>Sub-Accounts</strong> or <strong>HIP-3 markets</strong>, Hypurrfolio displays
+              them read-only—use the official Hyperliquid SDK option below to manage those.
+            </li>
+          </ul>
+        </div>
+
+        <h2 id="step-4-withdraw">Step 4: Withdraw USDC to a new or existing Arbitrum wallet (Circle CCTP)</h2>
+        <p>
+          Once your USDC is unlocked, click <strong>Withdraw</strong> in the workspace toolbar to open the
+          <strong>Bridge Withdraw</strong> dialog:
+        </p>
+        <ol>
+          <li>
+            <strong>Standard accounts only:</strong> If your USDC is sitting in Spot, a banner at the top of the dialog
+            will offer a one-click <strong>Transfer Spot → Perps first</strong> button—run that first (zero fee).
+            Unified Accounts skip this step and withdraw directly from Spot USDC.
+          </li>
+          <li>
+            <strong>Enter your Arbitrum Recipient Address:</strong> Click <strong>My Wallet</strong> to send to the
+            same address, or paste a <strong>fresh Arbitrum wallet address</strong> you control (recommended if your
+            flagged address is linked to a restricted exchange—avoid withdrawing straight into a centralized exchange
+            deposit address).
+          </li>
+          <li>
+            <strong>Enter amount &amp; confirm in your wallet:</strong> Click <strong>MAX</strong> (must exceed the
+            <strong>1.00 USDC</strong> protocol fee), check that the route shows
+            <strong>Arbitrum One (Circle CCTP)</strong> and your net payout looks right, then submit. In your wallet
+            popup, double-check the recipient address and USDC amount before clicking confirm. Funds typically arrive on
+            Arbitrum in <strong>1–3 minutes</strong>.
+          </li>
+        </ol>
+
+        <figure class="guide-figure">
+          <img
+            src="../../assets/guides/withdraw-without-frontend/04-bridge-withdraw-cctp.png"
+            alt="Hypurrfolio Bridge Withdraw modal showing Arbitrum Recipient Address, MAX button, Arbitrum One Circle CCTP route, and 1.00 USDC protocol fee"
+            width="1280"
+            height="820"
+            loading="lazy"
+          />
+          <figcaption>
+            Step 4 — Enter your Arbitrum destination address, verify the Circle CCTP route and 1.00 USDC fee, and
+            approve the withdrawal directly in your wallet.
+          </figcaption>
+        </figure>
+
+        <h2 id="verify-safety">Want to double-check safety before connecting?</h2>
+        <p>
+          You should always be skeptical of third-party Web3 sites—especially when you are locked out of an official
+          frontend. Hypurrfolio's web client is currently closed source, so don't take our word for it:
+        </p>
+        <ul>
+          <li>
+            Open Chrome DevTools (<code>F12</code> → <strong>Network</strong> tab) on
+            <code>app.hypurrfolio.xyz</code> and confirm all account queries and signed requests go directly to official
+            Hyperliquid endpoints (<code>api.hyperliquid.xyz</code> / <code>rpc.hyperliquid.xyz/evm</code>) with no
+            third-party backend. See our
+            <a class="inline-link" href="../non-custodial-security/">60-second browser verification guide</a>.
+          </li>
+          <li>
+            Test a small withdrawal first (for example <code>5 USDC</code>) to confirm it lands in your Arbitrum wallet
+            before moving the rest.
+          </li>
+        </ul>
+
+        <details class="guide-details">
+          <summary>Prefer code, or need to exit Sub-Accounts / HIP-3 markets? (Official SDK option)</summary>
+          <p>
+            If you are comfortable running Node.js or Python—or need to close positions on a Sub-Account or HIP-3
+            DEX—you can interact directly with Hyperliquid's official API using
+            <a
+              class="inline-link"
+              href="https://github.com/nktkas/hyperliquid"
+              target="_blank"
+              rel="noopener noreferrer"
+              >@nktkas/hyperliquid</a
+            >
+            or the official Python SDK. To inspect your full 6-layer account state locally without a browser, you can
+            also run our MIT-licensed, zero-dependency CLI from GitHub:
+          </p>
+          <pre><code>node scripts/l1-snapshot.mjs 0xYOUR_ADDRESS --reconcile --hip3 --subs</code></pre>
+          <p>
+            If you run a local withdrawal script, never leave your private key saved in a <code>.env</code> file after
+            finishing, and always test with a small amount first.
+          </p>
+        </details>
+      </article>
+
+      <section class="article-faq" id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Are my funds frozen or lost if Hyperliquid flags my address as high risk?</summary>
+            <p>
+              No. The warning blocks access to the official <code>app.hyperliquid.xyz</code> web frontend, not your
+              on-chain HyperCore L1 balance. However, any open perpetual positions remain live, continue accruing
+              funding, and can still be liquidated if the market moves against you.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Why was my wallet blocked over KuCoin even if I am not in the EU?</summary>
+            <p>
+              Following the EU 22nd sanctions package in December 2026, Hyperliquid announced on December 19, 2026 that
+              wallets with KuCoin transfer history through December 17 were restricted on its web interface regardless
+              of where the user lives. Earlier screening waves also flagged wallets with MEXC and HTX transfer history.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Why does my balance show money, but my withdrawable USDC is $0?</summary>
+            <p>
+              Funds cannot leave the account while tied up in open limit orders, active perpetual margin, non-USDC spot
+              tokens, Earn positions, HLP vaults, or staked HYPE. On a Standard account, Spot USDC must also be
+              transferred to Perps before withdrawing.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>My funds are in the HLP vault or staked HYPE—can I withdraw them immediately?</summary>
+            <p>
+              No. You can request a vault redemption or start unstaking right away, but HLP has a 4-day lockup, user
+              vaults have a 1-day lockup, and staked HYPE has a 7-day unbonding queue enforced by the protocol. Anyone
+              claiming they can unlock those early is running a scam.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I withdraw to a different Arbitrum wallet, and is Hypurrfolio safe to connect?</summary>
+            <p>
+              Yes. In <strong>Bridge Withdraw</strong> you can paste any Arbitrum address you control and withdraw USDC
+              via Circle CCTP with a 1.00 USDC protocol fee. Hypurrfolio never asks for your seed phrase or private
+              key—every withdrawal must be reviewed and signed in your own wallet, and you can verify in browser
+              DevTools that it talks directly to official Hyperliquid endpoints.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <div class="article-cta">
+        <div>
+          <h3>Check your Hyperliquid balances read-only right now</h3>
+          <p>
+            Paste any 0x address to inspect open perps, spot, vaults, and withdrawable USDC—connect a wallet only if you
+            decide to act.
+          </p>
+        </div>
+        <div class="article-cta-actions">
+          <a class="btn btn-primary btn-lg" href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer"
+            >Inspect Address ↗</a
+          >
+          <a class="btn btn-outline btn-lg" href="../non-custodial-security/">Verify Security First</a>
+        </div>
+      </div>
+
+      <section class="related-guides" aria-label="Related Technical Guides">
+        <span class="related-guides-title">Related Guides</span>
+        <div class="related-grid">
+          <a class="related-card" href="../unified-margin-accounting/">
+            <h3>How Hyperliquid Unified Margin Accounting Works</h3>
+            <p>
+              Understand why shared Spot and Perps USDC behaves differently on Unified Accounts and how withdrawable
+              balance is calculated.
+            </p>
+            <span class="mint-link">Read guide →</span>
+          </a>
+          <a class="related-card" href="../non-custodial-security/">
+            <h3>Non-Custodial Security &amp; Browser Verification</h3>
+            <p>
+              Step-by-step DevTools checklist to confirm zero-backend direct Hyperliquid API calls before connecting
+              your wallet.
+            </p>
+            <span class="mint-link">Read guide →</span>
+          </a>
+        </div>
+      </section>
+
+      <p class="guide-footnote">
+        Note: This guide documents how Hyperliquid L1 account inspection and non-custodial asset management work for
+        informational purposes only. It is not legal advice. Users are solely responsible for complying with all
+        applicable laws and sanctions regulations in their jurisdiction.
+      </p>
+    </main>
+
+    <footer class="footer">
+      <div class="rail footer-inner">
+        <span class="footer-brand">
+          <img class="hypurr-logo footer-logo" src="../../assets/brand/hypurrfolio-mark.svg" alt="" aria-hidden="true" />
+          <span>Hypurr<span class="brand-accent">folio</span></span>
+        </span>
+        <span class="footer-note">
+          Independent zero-backend asset dashboard for Hyperliquid. Unaffiliated with Hyperliquid Labs and distinct from
+          Hyperfolio (Hyperbeat / hyperfolio.xyz) and Hyperfolio (hyperfolio.fun).
+        </span>
+        <div class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../">Guides</a>
+          <a href="https://app.hypurrfolio.xyz/" target="_blank" rel="noopener noreferrer">App ↗</a>
+          <a href="https://github.com/hlpurrfolio/Hypurrfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

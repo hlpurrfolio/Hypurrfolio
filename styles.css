@@ -1000,6 +1000,56 @@ section[id] {
   margin-bottom: 0;
 }
 
+.guide-figure {
+  margin: 18px 0 28px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-alt);
+  overflow: hidden;
+}
+
+.guide-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-figure figcaption {
+  padding: 11px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  background: var(--bg-surface);
+}
+
+.guide-details {
+  margin: 20px 0 24px;
+  padding: 14px 18px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+}
+
+.guide-details summary {
+  cursor: pointer;
+  font: 600 14px/1.4 var(--display);
+  color: var(--ink);
+}
+
+.guide-details[open] summary {
+  margin-bottom: 12px;
+}
+
+.guide-footnote {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
 .article-faq {
   margin-top: 48px;
 }
