@@ -110,7 +110,7 @@
                 "name": "Why is my Hyperliquid withdrawable USDC lower than Spot total minus hold?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "On a Unified Account, active Perpetual maintenance margin constrains how much shared Spot USDC can actually leave the account. Use the top-level tokenToAvailableAfterMaintenance field from spotClearinghouseState rather than total minus hold, and check for resting limit orders, Earn borrow collateral, HLP lockups, and the 7-day HYPE unbonding queue."
+                  "text": "On a Unified Account, active Perpetual maintenance margin constrains how much shared Spot USDC can actually leave the account. Use the top-level tokenToAvailableAfterMaintenance field from spotClearinghouseState rather than total - hold, and check for resting limit orders, Earn borrow collateral, HLP lockups, and the 7-day HYPE unbonding queue."
                 }
               },
               {

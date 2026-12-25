@@ -1155,11 +1155,17 @@ export function formatReportText(report, { reconcile = false } = {}) {
     lines.push('  --- Double-Count Check (Unified Margin Audit) ---');
     lines.push(`  Naive Sum (Spot+Perps):  ${padLeft(fmtUsd(r.naiveSumUsd), 16)}`);
     if (r.doubleCountDetected) {
+      const pctSign = r.doubleCountPct >= 0 ? '+' : '-';
+      const pctLabel = r.doubleCountDeltaUsd >= 0 ? 'OVERSTATED' : 'UNDERSTATED';
       lines.push(
-        `  Double-Count Delta:      ${padLeft(fmtSignedUsd(r.doubleCountDeltaUsd), 16)}   [OVERSTATED BY +${r.doubleCountPct.toFixed(2)}% in naive trackers]`
+        `  Double-Count Delta:      ${padLeft(fmtSignedUsd(r.doubleCountDeltaUsd), 16)}   [${pctLabel} BY ${pctSign}${Math.abs(r.doubleCountPct).toFixed(2)}% in naive trackers]`
       );
       lines.push(
         `  Why: Unified Account shares Spot USDC (${fmtUsd(r.spotUsdcTotalUsd)}) as Perps collateral (uPnL already reflected).`
+      );
+    } else if (report.accountMode.kind === 'unified') {
+      lines.push(
+        `  Double-Count Delta:      ${padLeft('$0.00', 16)}   (Unified mode: no active Perps AV overlap at snapshot time)`
       );
     } else if (report.accountMode.kind === 'standard') {
       lines.push(`  Double-Count Delta:      ${padLeft('$0.00', 16)}   (Standard mode: Spot & Perps pools are separate)`);

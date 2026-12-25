@@ -300,3 +300,47 @@ test('buildTokenPricer resolves USDC, paired spot mid, and HYPE price accurately
   assert.equal(pricer.hypeUsdPrice(), 25);
   assert.equal(pricer.tokenUsdPrice(999, 'NO_MKT'), null);
 });
+
+test('Unified Account with zero Perps AV prints clean $0.00 unified message instead of Fail-closed', () => {
+  const report = reconcileAccount({
+    address: '0x24fb6523036ebcb3cc51deff138066dccf6bed0f',
+    userAbstraction: 'unifiedAccount',
+    spotState: {
+      balances: [{ coin: 'USDC', token: 0, total: '50000', hold: '0' }],
+      tokenToAvailableAfterMaintenance: [[0, '50000']],
+    },
+    perpsByDex: {
+      '': { marginSummary: { accountValue: '0', totalMarginUsed: '0' }, withdrawable: '0', assetPositions: [] },
+    },
+    spotMeta: SAMPLE_SPOT_META,
+    allMids: SAMPLE_MIDS,
+  });
+
+  assert.equal(report.accountMode.kind, 'unified');
+  assert.equal(report.reconciliation.doubleCountDetected, false);
+  const text = formatReportText(report, { reconcile: true });
+  assert.match(text, /Unified mode: no active Perps AV overlap at snapshot time/);
+  assert.doesNotMatch(text, /Fail-closed: mode is unified/);
+});
+
+test('Unified Account with negative Perps AV formats UNDERSTATED without +- double sign', () => {
+  const report = reconcileAccount({
+    address: '0x24fb6523036ebcb3cc51deff138066dccf6bed0f',
+    userAbstraction: 'unifiedAccount',
+    spotState: {
+      balances: [{ coin: 'USDC', token: 0, total: '10000', hold: '0' }],
+      tokenToAvailableAfterMaintenance: [[0, '10000']],
+    },
+    perpsByDex: {
+      '': { marginSummary: { accountValue: '-500', totalMarginUsed: '0' }, withdrawable: '0', assetPositions: [] },
+    },
+    spotMeta: SAMPLE_SPOT_META,
+    allMids: SAMPLE_MIDS,
+  });
+
+  assert.equal(report.reconciliation.doubleCountDetected, true);
+  assert.equal(report.reconciliation.doubleCountDeltaUsd, -500);
+  const text = formatReportText(report, { reconcile: true });
+  assert.match(text, /UNDERSTATED BY -5\.00%/);
+  assert.doesNotMatch(text, /\+-/);
+});

@@ -1495,6 +1495,16 @@ section[id] {
     padding: 12px 20px;
   }
 
+  .article-trust-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .article-trust-bar .trust-dot {
+    display: none;
+  }
+
   .article-toc ol,
   .related-grid {
     grid-template-columns: 1fr;
