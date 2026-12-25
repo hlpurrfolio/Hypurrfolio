@@ -1,6 +1,6 @@
 # Security and browser self-verification
 
-Hypurrfolio is a zero-backend, non-custodial Hyperliquid terminal. To verify the deployed client:
+Hypurrfolio is a zero-backend, non-custodial Hyperliquid portfolio and asset dashboard. To verify the deployed client:
 
 1. Open https://app.hypurrfolio.xyz/ and press F12.
 2. Open **Network** and reload the page.

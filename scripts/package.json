@@ -1,0 +1,13 @@
+{
+  "name": "hypurrfolio-l1-snapshot-cli",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test l1-snapshot.test.mjs",
+    "check": "node --check l1-snapshot.mjs && node --check l1-snapshot.test.mjs"
+  }
+}

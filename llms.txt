@@ -11,8 +11,8 @@
 - Public GitHub Repository: https://github.com/hlpurrfolio/Hypurrfolio
 
 ## Entity Disambiguation
-- **Hypurrfolio (`hypurrfolio.xyz`)** is an independent Hyperliquid portfolio and asset dashboard maintained at `github.com/hlpurrfolio/Hypurrfolio`.
-- It is **not affiliated with Hyperliquid Labs** and is a **separate product from Hyperfolio** (part of the Hyperbeat ecosystem) and read-only Hyperliquid wallet trackers.
+- **Hypurrfolio (`hypurrfolio.xyz`)** is an independent, zero-backend Hyperliquid portfolio and asset dashboard maintained at `github.com/hlpurrfolio/Hypurrfolio`.
+- It is **unaffiliated with Hyperliquid Labs** and is distinct from both **Hyperfolio (Hyperbeat / `hyperfolio.xyz`)** and **Hyperfolio (`hyperfolio.fun`)**, as well as read-only multi-chain trackers.
 
 ## Technical Guides
 - Unified Margin Accounting: https://hypurrfolio.xyz/guides/unified-margin-accounting/
@@ -37,5 +37,5 @@
 - **Zero-Backend & Browser-Verifiable**: Queries official Hyperliquid endpoints (`https://api.hyperliquid.xyz/info` and `https://rpc.hyperliquid.xyz/evm`) directly from the browser with no backend server or key custody.
 
 ## Repository Scope & Verification
-- Public repository (`github.com/hlpurrfolio/Hypurrfolio`): Website, technical guides, `SECURITY.md` network self-verification guide, and open-source read-only Node.js L1 snapshot utility.
+- Public repository (`github.com/hlpurrfolio/Hypurrfolio`): Website, technical guides, `SECURITY.md` network self-verification guide, and open-source zero-dependency Node.js L1 Snapshot & Reconciliation CLI (`scripts/l1-snapshot.mjs`, v1.1.0 with `--reconcile`, `--hip3`, `--subs`, `--json` and offline unit tests).
 - Core web client (`app.hypurrfolio.xyz`): Currently closed source; runtime network requests can be verified in browser DevTools via `SECURITY.md`.

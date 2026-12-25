@@ -1,17 +1,17 @@
 /
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=0, must-revalidate
 
 /*.html
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=0, must-revalidate
 
 /guides/*
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=0, must-revalidate
 
 /styles.css
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=0, must-revalidate
 
 /app.js
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=0, must-revalidate
 
 /assets/*
   Cache-Control: public, max-age=86400

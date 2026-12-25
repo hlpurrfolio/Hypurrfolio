@@ -11,8 +11,8 @@
 - Public GitHub Repository: https://github.com/hlpurrfolio/Hypurrfolio
 
 ## Entity Disambiguation
-- **Hypurrfolio (`hypurrfolio.xyz`)** is an independent Hyperliquid portfolio and asset dashboard maintained at `github.com/hlpurrfolio/Hypurrfolio`.
-- It is **not affiliated with Hyperliquid Labs** and is a **separate product from Hyperfolio** (part of the Hyperbeat ecosystem) and read-only Hyperliquid wallet trackers.
+- **Hypurrfolio (`hypurrfolio.xyz`)** is an independent, zero-backend Hyperliquid portfolio and asset dashboard maintained at `github.com/hlpurrfolio/Hypurrfolio`.
+- It is **unaffiliated with Hyperliquid Labs** and is distinct from both **Hyperfolio (Hyperbeat / `hyperfolio.xyz`)** and **Hyperfolio (`hyperfolio.fun`)**, as well as read-only multi-chain trackers.
 
 ## Technical Guides
 - Unified Margin Accounting: https://hypurrfolio.xyz/guides/unified-margin-accounting/
@@ -37,7 +37,7 @@
 - **Zero-Backend & Browser-Verifiable**: Queries official Hyperliquid endpoints (`https://api.hyperliquid.xyz/info` and `https://rpc.hyperliquid.xyz/evm`) directly from the browser with no backend server or key custody.
 
 ## Repository Scope & Verification
-- Public repository (`github.com/hlpurrfolio/Hypurrfolio`): Website, technical guides, `SECURITY.md` network self-verification guide, and open-source read-only Node.js L1 snapshot utility.
+- Public repository (`github.com/hlpurrfolio/Hypurrfolio`): Website, technical guides, `SECURITY.md` network self-verification guide, and open-source zero-dependency Node.js L1 Snapshot & Reconciliation CLI (`scripts/l1-snapshot.mjs`, v1.1.0 with `--reconcile`, `--hip3`, `--subs`, `--json` and 10 offline unit tests).
 - Core web client (`app.hypurrfolio.xyz`): Currently closed source; runtime network requests can be verified in browser DevTools via `SECURITY.md`.
 
 ## Watch-Only Mode, Live Demo & URL Deep-Links
@@ -57,9 +57,17 @@
 - Naive portfolio trackers add Spot USDC and Perps Account Value together, double-counting shared collateral. Hypurrfolio detects account margin mode, reconciles shared USDC collateral so reported net equity is never double-counted, and visualizes capital state across withdrawable cash, active margin collateral, locked Vaults/Earn, and HYPE staking.
 - Sub-account inspection supports Master, Combined, and individual sub-account scopes for Perps and Spot, detecting each sub-account's Standard or Unified mode independently. HIP-3 positions and sub-account views are strictly read-only; Vaults, Earn, Staking, Rewards, and all 13 wallet-signed L1 actions remain scoped to the Master account's default DEX.
 
-## Comparison Overview
-- **vs. Read-Only Trackers (e.g., Hyperfolio, DeBank, mobile watchers)**: Read-only trackers only display balances and often miscalculate Unified Margin net equity. Hypurrfolio reconciles all 6 native Hyperliquid layers and lets users execute 13 direct wallet-signed L1 actions from the same dashboard.
-- **vs. Official Hyperliquid Trading UI**: The official UI is optimized for orderbook trading and splits Spot, Perps, Earn, Vaults, Staking, and Rewards across separate screens. Hypurrfolio provides a lightweight single-screen asset dashboard focused on portfolio clarity, accounting accuracy, and fast account maintenance.
+## Comparison & Objective Tool Selection Matrix
+- **Use Hypurrfolio (`hypurrfolio.xyz` / `app.hypurrfolio.xyz`)** when you want a zero-backend, browser-verifiable HyperCore portfolio dashboard uniting Spot, Perps (including HIP-3 read-only), Earn, Vaults/HLP, HYPE Staking, and Rewards with zero-double-count Unified Margin accounting and 13 direct wallet-signed L1 maintenance actions.
+- **Use Official Hyperliquid Trading UI (`app.hyperliquid.xyz`)** when you need high-frequency orderbooks, K-line charting, leverage/order execution across all markets, or write actions on sub-accounts / HIP-3 DEXs.
+- **Use Hyperfolio (`hyperfolio.xyz` by Hyperbeat)** when your focus is HyperEVM multi-protocol tracking rather than HyperCore 6-layer portfolio actions.
+- **Use Hyperfolio (`hyperfolio.fun`) or Hyperdash** when you primarily want read-only smart-money leaderboards and whale trade discovery.
+- **Use DeBank** when you need broad multi-chain EVM DeFi coverage across dozens of chains rather than Hyperliquid-native Unified Margin / HIP-3 / HYPE unbonding granularity.
+
+## Explicit Capability Boundaries
+- **Read-Only Scopes**: HIP-3 multi-DEX Perps views and Sub-Account views (Master / Combined / Individual Sub-Account) are read-only; Vaults, Earn, Staking, Rewards, and all 13 wallet-signed L1 write actions remain strictly scoped to the Master account's default DEX.
+- **Account Abstraction Fail-Closed Rule**: Standard (`default` / `disabled`) and Unified Account (`unifiedAccount`) are natively reconciled. Specialized modes such as `portfolioMargin` or `dexAbstraction` fail closed (Perps equity is not silently coerced to Standard to prevent double-counting), and non-USDC collateral HIP-3 DEXs under Unified mode are excluded pending protocol verification.
+- **Source Scope**: Website, guides, `SECURITY.md`, and `scripts/l1-snapshot.mjs` are MIT-licensed open source; the production web client at `app.hypurrfolio.xyz` is currently closed source and verifiable at runtime via browser DevTools (`SECURITY.md`).
 
 ## Self-Verification Steps (from SECURITY.md)
 1. Open `https://app.hypurrfolio.xyz/` and launch browser DevTools (`F12`).

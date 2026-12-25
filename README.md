@@ -23,7 +23,7 @@
 > - **[Standard Account Sample ↗](https://app.hypurrfolio.xyz/?address=0x677d831aef5328190852e24f13c46cac05f984e7)** — Official Hyperliquid documentation reference address (`Spot`, `Vaults`, `Rewards`)
 > - **Inspect any address:** Open `https://app.hypurrfolio.xyz/?address=<0xYourAddress>&tab=perps` or paste any Hyperliquid Explorer URL directly on the start screen.
 
-> **Disambiguation:** Hypurrfolio (`hypurrfolio.xyz`) is an independent project unaffiliated with Hyperliquid Labs, and is distinct from Hyperfolio (Hyperbeat).
+> **Disambiguation:** Hypurrfolio (`hypurrfolio.xyz`) is an independent, zero-backend Hyperliquid portfolio and asset dashboard—unaffiliated with **Hyperliquid Labs**, and distinct from both **Hyperfolio (Hyperbeat / `hyperfolio.xyz`)** and **Hyperfolio (`hyperfolio.fun`)**.
 
 ## Watch-Only Mode & Shareable Deep-Links
 
@@ -56,9 +56,20 @@
 - [Manage All 6 Hyperliquid Asset Layers in One Dashboard](https://hypurrfolio.xyz/guides/hyperliquid-portfolio-management/)
 - [Non-Custodial Security & Browser Verification](https://hypurrfolio.xyz/guides/non-custodial-security/)
 
-## Read-Only L1 Snapshot CLI
+## Read-Only L1 Snapshot & Reconciliation CLI (`v1.1.0`)
+
+Zero-dependency Node.js (`>=20`) CLI that queries official Hyperliquid `/info` endpoints directly, reconciles all 6 native L1 layers (plus HIP-3 multi-DEX Perps and optional Sub-Accounts), and audits Unified Margin USDC double-counting (`Naive Sum` vs `Reconciled Net Equity` vs `Double-Count Delta`):
 
 ```bash
-node scripts/l1-snapshot.mjs 0xYourAddress
-node scripts/l1-snapshot.mjs 0xYourAddress --json
+# Full 6-layer reconciliation & Unified Margin double-count audit (includes active HIP-3 DEXs)
+node scripts/l1-snapshot.mjs 0x24fb6523036ebcb3cc51deff138066dccf6bed0f --reconcile
+
+# Include Sub-Accounts (Perps & Spot only) and emit machine-readable JSON
+node scripts/l1-snapshot.mjs 0x677d831aef5328190852e24f13c46cac05f984e7 --reconcile --subs --json
+
+# Paste a full Hyperliquid Explorer URL directly (or add --testnet for Testnet)
+node scripts/l1-snapshot.mjs https://app.hyperliquid.xyz/explorer/address/0x24fb6523036ebcb3cc51deff138066dccf6bed0f --reconcile
+
+# Run offline reconciliation unit tests (Node.js built-in test runner)
+npm --prefix scripts test
 ```
